@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار</title>
+  <style>
+    :root {
+      --bg-start: #eef2ff;
+      --bg-mid: #f8fafc;
+      --bg-end: #ecfeff;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-ring: rgba(79, 70, 229, 0.18);
+      --accent: #0ea5e9;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(79, 70, 229, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-ar: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-en: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 16px 48px;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #c7d2fe;
+      top: -90px;
+      right: -80px;
+    }
+
+    .bg-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #bae6fd;
+      bottom: -80px;
+      left: -60px;
+      animation-delay: -6s;
+    }
+
+    .bg-orb-3 {
+      width: 220px;
+      height: 220px;
+      background: #ddd6fe;
+      top: 45%;
+      left: 55%;
+      opacity: 0.3;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.06); }
+      100% { transform: translate(-18px, 22px) scale(0.96); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardSwap {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Header: ONLY the word "اختبار" */
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .quiz-header h1 {
+      display: inline-block;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 4px 12px;
+    }
+
+    .status-bar {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .status-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill.neutral {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ar);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .view-btn.active {
+      background: var(--surface-solid);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-grid-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .q-dot {
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-muted);
+      font-family: var(--font-en);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-dot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .q-dot.answered {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+      color: var(--primary);
+    }
+
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.32);
+      transform: scale(1.06);
+    }
+
+    .question-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      animation: cardSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .q-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22);
+    }
+
+    .q-state-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+    }
+
+    .q-state-tag.done {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .q-text-ar {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+
+    .q-text-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-left: 3px solid #818cf8;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .q-code-box {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.6;
+      border: 1px solid #1e293b;
+    }
+
+    .inline-code {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface-solid);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: var(--font-ar);
+      color: var(--text-main);
+    }
+
+    .option-btn:hover {
+      border-color: #a5b4fc;
+      background: #fafbff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.08);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .option-ar {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .option-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .option-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.selected .option-check {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ar);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+      min-height: 46px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.36);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.26);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #047857, #059669);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.34);
+    }
+
+    /* Results Section */
+    .results-hero {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 18px;
+    }
+
+    .score-ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .score-ring-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 11;
+    }
+
+    .score-ring-progress {
+      fill: none;
+      stroke: #4f46e5;
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 408.4;
+      stroke-dashoffset: 408.4;
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .score-ring-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-percent {
+      font-family: var(--font-en);
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .score-fraction {
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .result-status-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .result-status-sub {
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+    }
+
+    .stat-val {
+      font-family: var(--font-en);
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-val.ok { color: var(--success); }
+    .stat-val.err { color: var(--danger); }
+    .stat-val.tot { color: var(--primary); }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .review-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .filter-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ar);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .review-card {
+      background: var(--surface-solid);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.35s ease both;
+    }
+
+    .review-card.is-correct {
+      border-right: 5px solid var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-right: 5px solid var(--danger);
+    }
+
+    .review-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .review-badge.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .review-badge.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .answer-compare {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ans-row {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .ans-row.correct-box {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .ans-row.wrong-box {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .ans-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .ans-row.correct-box .ans-label { color: var(--success); }
+    .ans-row.wrong-box .ans-label { color: var(--danger); }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      font-size: 0.9rem;
+    }
+
+    .explain-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+      color: #3730a3;
+      margin-top: 4px;
+      font-size: 0.86rem;
+    }
+
+    .empty-review {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface-solid);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .quiz-footer {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .unlock-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-soft);
+      font-family: var(--font-ar);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .unlock-trigger:hover {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-solid);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      transform: scale(0.94);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-en);
+      font-size: 1rem;
+      direction: ltr;
+      text-align: center;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .modal-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .modal-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 36px; }
+      .question-card { padding: 18px 16px; }
+      .status-bar { padding: 14px 14px; }
+      .stats-row { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .actions-bar { flex-direction: column-reverse; align-items: stretch; }
+      .actions-bar .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="quiz-header">
+      <h1>اختبار</h1>
+    </header>
+
+    <section id="quiz-section">
+      <div class="status-bar">
+        <div class="status-top">
+          <div class="status-metrics">
+            <span class="pill" id="progress-label">تمت الإجابة: 0 / 50</span>
+            <span class="pill neutral" id="current-label">السؤال 1 من 50</span>
+          </div>
+          <div class="view-switcher" role="tablist" aria-label="طريقة العرض">
+            <button type="button" class="view-btn active" id="mode-single-btn">سؤال بسؤال</button>
+            <button type="button" class="view-btn" id="mode-all-btn">عرض الكل</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="nav-grid-wrap" id="nav-grid"></div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="actions-bar" id="single-actions">
+        <button type="button" class="btn btn-secondary" id="prev-btn">السابق</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="next-btn">التالي</button>
+          <button type="button" class="btn btn-submit hidden" id="submit-btn">إنهاء الاختبار وعرض النتيجة</button>
+        </div>
+      </div>
+
+      <div class="actions-bar hidden" id="all-actions" style="justify-content:center;">
+        <button type="button" class="btn btn-submit" id="submit-all-btn">إنهاء الاختبار وعرض النتيجة</button>
+      </div>
+    </section>
+
+    <section id="results-section" class="hidden">
+      <div class="results-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 150 150">
+            <circle class="score-ring-bg" cx="75" cy="75" r="65"></circle>
+            <circle class="score-ring-progress" id="score-ring-circle" cx="75" cy="75" r="65"></circle>
+          </svg>
+          <div class="score-ring-text">
+            <span class="score-percent" id="score-percent">0%</span>
+            <span class="score-fraction" id="score-fraction">0 / 50</span>
+          </div>
+        </div>
+        <h2 class="result-status-title" id="result-title">تم إنهاء الاختبار</h2>
+        <p class="result-status-sub" id="result-sub">Exam Completed</p>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val ok" id="stat-correct">0</div>
+            <div class="stat-lbl">إجابات صحيحة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val err" id="stat-wrong">0</div>
+            <div class="stat-lbl">إجابات خاطئة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val tot" id="stat-total">50</div>
+            <div class="stat-lbl">إجمالي الأسئلة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-controls">
+        <h3 class="review-heading">مراجعة الإجابات / Answer Review</h3>
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">الكل</button>
+          <button type="button" class="filter-tab" data-filter="wrong">الأخطاء فقط</button>
+          <button type="button" class="filter-tab" data-filter="correct">الصحيحة</button>
+        </div>
+      </div>
+
+      <div id="review-container"></div>
+
+      <footer class="quiz-footer">
+        <button type="button" class="unlock-trigger" id="unlock-open-btn" title="إعادة فتح الاختبار">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>إعادة تعيين (للمعلم)</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <h3 class="modal-title" id="confirm-title">تأكيد إنهاء الاختبار</h3>
+      <p class="modal-desc" id="confirm-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">العودة للاختبار</button>
+        <button type="button" class="btn btn-submit" id="confirm-ok-btn">تسليم الإجابات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructor Unlock Modal -->
+  <div class="modal-backdrop" id="unlock-modal" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+    <div class="modal-box">
+      <h3 class="modal-title" id="unlock-title">فتح الاختبار للمعلم</h3>
+      <p class="modal-desc">أدخل رمز المعلم لمسح النتيجة المحفوظة وإعادة تفعيل الاختبار من جديد.</p>
+      <input type="password" class="modal-input" id="unlock-code-input" placeholder="••••" autocomplete="off" />
+      <div class="modal-error" id="unlock-error"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="unlock-cancel-btn">إلغاء</button>
+        <button type="button" class="btn btn-primary" id="unlock-confirm-btn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "python_turtle_pandas_50q_v1_state";
+      const INSTRUCTOR_PIN = "1234";
+      const LETTERS = ["A", "B", "C", "D"];
+
+      // 50 clear, easy bilingual questions covering:
+      // 1) Africa's Map (Turtle + Pandas)
+      // 2) File Handling & CSV (open, with open, modes, seek, pandas)
+      // 3) Turtles Race (Turtle, random, time)
+      const QUESTIONS = [
+        // --- Part 1: Africa's Map (Q1 - Q14) ---
+        {
+          id: 1,
+          ar: "ما وظيفة السطر التالي في بداية برنامج الرسم؟",
+          en: "What is the purpose of the following line at the start of the program?",
+          code: "from turtle import *",
+          options: [
+            { id: "a", ar: "استيراد جميع أدوات ودوال مكتبة turtle", en: "Importing all tools and functions from turtle" },
+            { id: "b", ar: "حذف جميع ملفات الصور من مكتبة turtle", en: "Deleting all image files from turtle library" },
+            { id: "c", ar: "إغلاق شاشة الرسم فوراً عند بدء التشغيل", en: "Closing the drawing screen right on startup" },
+            { id: "d", ar: "تحويل جميع ملفات CSV إلى ملفات نصية", en: "Converting all CSV files into text files" }
+          ],
+          correct: "a",
+          expAr: "السطر `from turtle import *` يستورد كل دوال وكائنات مكتبة `turtle` مثل `Screen` و `Turtle`.",
+          expEn: "`from turtle import *` imports all classes and functions from the `turtle` library."
+        },
+        {
+          id: 2,
+          ar: "ما وظيفة الكود التالي في مكتبة `turtle`؟",
+          en: "What does the following code do in the `turtle` library?",
+          code: "s = Screen()",
+          options: [
+            { id: "a", ar: "ينشئ ملفاً نصياً جديداً لحفظ البيانات", en: "Creates a new text file to save data" },
+            { id: "b", ar: "ينشئ نافذة الشاشة التي يظهر عليها الرسم", en: "Creates the screen window for drawing" },
+            { id: "c", ar: "ينشئ سلحفاة جديدة تتحرك نحو اليمين", en: "Creates a new turtle moving to the right" },
+            { id: "d", ar: "ينشئ قائمة فارغة لتخزين أسماء الدول", en: "Creates an empty list for country names" }
+          ],
+          correct: "b",
+          expAr: "`Screen()` تُنشئ نافذة الرسم الرئيسية وتخزنها في المتغير `s`.",
+          expEn: "`Screen()` creates the main drawing window and stores it in `s`."
+        },
+        {
+          id: 3,
+          ar: "ما وظيفة الدالة `bgpic` في السطر التالي؟",
+          en: "What is the role of the `bgpic` function in the line below?",
+          code: 's.bgpic("Africa\'s_Map/Africa 1.gif")',
+          options: [
+            { id: "a", ar: "حفظ لقطة شاشة للرسم على جهاز الكمبيوتر", en: "Saving a screenshot of the drawing to disk" },
+            { id: "b", ar: "تغيير لون خلفية السلحفاة إلى اللون الأخضر", en: "Changing the turtle fill color to green" },
+            { id: "c", ar: "وضع صورة كخلفية لنافذة الشاشة في البرنامج", en: "Setting an image as the screen background" },
+            { id: "d", ar: "قراءة جدول بيانات الدول من ملف الصورة", en: "Reading the countries table from the image" }
+          ],
+          correct: "c",
+          expAr: "الدالة `bgpic` (اختصار لـ Background Picture) تعرض صورة كخلفية لشاشة `turtle`.",
+          expEn: "`bgpic` (Background Picture) sets an image as the background of the `turtle` screen."
+        },
+        {
+          id: 4,
+          ar: "متى يتم استدعاء الدالة `countries_positions` في الكود التالي؟",
+          en: "When is the `countries_positions` function called in the code below?",
+          code: "def countries_positions(a, b):\n    print(f'{int(a)},{int(b)}')\n\ns.onclick(countries_positions)",
+          options: [
+            { id: "a", ar: "عند إغلاق نافذة البرنامج من زر الخروج", en: "When closing the program window exit button" },
+            { id: "b", ar: "عند الضغط على مفتاح المسافة في لوحة المفاتيح", en: "When pressing the Spacebar on the keyboard" },
+            { id: "c", ar: "عند كتابة اسم دولة غير موجودة في الملف", en: "When typing a country not found in file" },
+            { id: "d", ar: "عند الضغط بالماوس على أي مكان في الشاشة", en: "When clicking anywhere on the screen mouse" }
+          ],
+          correct: "d",
+          expAr: "الدالة `s.onclick(...)` تربط النقرة بالماوس على الشاشة باستدعاء الدالة وتمرير إحداثيات النقرة `(a, b)`.",
+          expEn: "`s.onclick(...)` triggers the function whenever the user clicks the screen, passing the `(a, b)` coordinates."
+        },
+        {
+          id: 5,
+          ar: "ما وظيفة `int(a)` و `int(b)` داخل الكود التالي؟",
+          en: "What is the purpose of `int(a)` and `int(b)` in the code below?",
+          code: "def countries_positions(a, b):\n    print(f'{int(a)},{int(b)}')",
+          options: [
+            { id: "a", ar: "تحويل إحداثيات النقرة إلى أرقام صحيحة بدون كسور", en: "Converting click coordinates to whole integers" },
+            { id: "b", ar: "تحويل أسماء الدول إلى حروف كبيرة بالكامل", en: "Converting country names into uppercase text" },
+            { id: "c", ar: "إضافة رقمين عشوائيين إلى موقع السلحفاة", en: "Adding two random numbers to turtle position" },
+            { id: "d", ar: "حذف الأرقام السالبة من ملف بيانات الخريطة", en: "Removing negative numbers from the map file" }
+          ],
+          correct: "a",
+          expAr: "الدالة `int()` تحول الأرقام العشرية (مثل `120.0`) إلى أعداد صحيحة (`120`).",
+          expEn: "`int()` converts floating-point coordinate values into whole integers."
+        },
+        {
+          id: 6,
+          ar: "ما وظيفة السطر التالي باستخدام مكتبة `pandas`؟",
+          en: "What does the following line do using the `pandas` library?",
+          code: 'data = pandas.read_csv("Africa\'s_Map/file.csv")',
+          options: [
+            { id: "a", ar: "إنشاء صورة خريطة جديدة بصيغة GIF", en: "Creating a new map image in GIF format" },
+            { id: "b", ar: "قراءة ملف البيانات CSV وتخزينه في `data`", en: "Reading the CSV data file into `data`" },
+            { id: "c", ar: "حذف جميع الصفوف الفارغة من ملف الخريطة", en: "Deleting all empty rows from the map file" },
+            { id: "d", ar: "طباعة أسماء الدول على شاشة turtle مباشرة", en: "Printing country names onto turtle screen" }
+          ],
+          correct: "b",
+          expAr: "الدالة `pandas.read_csv(...)` تقرأ ملف CSV وتحوله إلى جدول بيانات (DataFrame) في المتغير `data`.",
+          expEn: "`pandas.read_csv(...)` reads a CSV file and loads it into a DataFrame stored in `data`."
+        },
+        {
+          id: 7,
+          ar: "ماذا يفعل السطر التالي بعمود `country`؟",
+          en: "What does the following line do to the `country` column?",
+          code: "countries = data.country.tolist()",
+          options: [
+            { id: "a", ar: "يرتب أسماء الدول حسب عدد الحروف فقط", en: "Sorts country names by character length" },
+            { id: "b", ar: "يحذف عمود أسماء الدول من جدول البيانات", en: "Deletes the country column from the table" },
+            { id: "c", ar: "يحوّل عمود أسماء الدول إلى قائمة Python", en: "Converts the country column into a Python list" },
+            { id: "d", ar: "يكتب أسماء الدول داخل ملف نصي جديد", en: "Writes country names into a new text file" }
+          ],
+          correct: "c",
+          expAr: "الدالة `tolist()` تحوّل قيم العمود إلى قائمة بايثون عادية (`list`) ليسهل البحث فيها.",
+          expEn: "`tolist()` converts the column values into a standard Python list."
+        },
+        {
+          id: 8,
+          ar: "ما وظيفة الأمرين `t.penup()` و `t.ht()` في الكود التالي؟",
+          en: "What do `t.penup()` and `t.ht()` do in the code below?",
+          code: "t = Turtle()\nt.penup()\nt.ht()",
+          options: [
+            { id: "a", ar: "تلوين السلحفاة وتكبير حجمها على الشاشة", en: "Coloring the turtle and enlarging its size" },
+            { id: "b", ar: "تسريع حركة السلحفاة وتدويرها لليسار", en: "Speeding up the turtle and turning left" },
+            { id: "c", ar: "رسم مربع صغير وإظهار شكل السلحفاة", en: "Drawing a small square and showing turtle" },
+            { id: "d", ar: "رفع القلم لعدم الرسم وإخفاء شكل السلحفاة", en: "Lifting the pen and hiding the turtle shape" }
+          ],
+          correct: "d",
+          expAr: "`penup()` ترفع القلم حتى لا ترسم خطوطاً أثناء التنقل، و`ht()` اختصار لـ `hideturtle()` لإخفاء السلحفاة.",
+          expEn: "`penup()` lifts the pen so no line is drawn, and `ht()` (`hideturtle()`) hides the turtle icon."
+        },
+        {
+          id: 9,
+          ar: "ما وظيفة السطر التالي في برنامج خريطة أفريقيا؟",
+          en: "What is the purpose of the following line in the Africa map program?",
+          code: "user = s.textinput(title='Arab Countries', prompt='Enter a name of an arab country in africa')",
+          options: [
+            { id: "a", ar: "إظهار نافذة منبثقة ليُدخل المستخدم اسم دولة", en: "Showing a popup box for the user to type a country" },
+            { id: "b", ar: "طباعة أسماء جميع الدول العربية على الخريطة", en: "Printing all Arab country names on the map" },
+            { id: "c", ar: "تغيير عنوان ملف CSV إلى Arab Countries", en: "Renaming the CSV file to Arab Countries" },
+            { id: "d", ar: "إيقاف الحلقة التكرارية وإنهاء البرنامج فوراً", en: "Stopping the loop and ending the program" }
+          ],
+          correct: "a",
+          expAr: "الدالة `textinput` تفتح نافذة إدخال نصي بعنوان `title` ورسالة `prompt` وتعيد ما يكتبه المستخدم.",
+          expEn: "`textinput` opens a dialog box with a title and prompt, returning the text entered by the user."
+        },
+        {
+          id: 10,
+          ar: "ماذا يتحقق الشرط `if user in countries:` في الكود التالي؟",
+          en: "What does `if user in countries:` check in the code below?",
+          code: "if user in countries:\n    x_pos = data[data.country == user].x.iloc[0]",
+          options: [
+            { id: "a", ar: "هل اسم الدولة أطول من 10 حروف", en: "Whether the country name exceeds 10 letters" },
+            { id: "b", ar: "هل الاسم الذي كتبه المستخدم موجود بالقائمة", en: "Whether the user's input exists in the list" },
+            { id: "c", ar: "هل ملف الخريطة محفوظ بصيغة GIF", en: "Whether the map file is saved as GIF" },
+            { id: "d", ar: "هل شاشة البرنامج مفتوحة في وضع ملء الشاشة", en: "Whether the program window is fullscreen" }
+          ],
+          correct: "b",
+          expAr: "الشرط `if user in countries:` يتحقق من وجود النص المدخل من المستخدم داخل قائمة الدول `countries`.",
+          expEn: "`if user in countries:` checks whether the name entered by the user is in the `countries` list."
+        },
+        {
+          id: 11,
+          ar: "ماذا تستخرج التعليمة التالية من جدول البيانات `data`؟",
+          en: "What does the following statement extract from the `data` table?",
+          code: "x_pos = data[data.country == user].x.iloc[0]\ny_pos = data[data.country == user].y.iloc[0]",
+          options: [
+            { id: "a", ar: "عدد السكان والمساحة لكل دولة عربية", en: "The population and area of each Arab country" },
+            { id: "b", ar: "اسم العمود الأول واسم العمود الأخير فقط", en: "Only the first and last column headers" },
+            { id: "c", ar: "إحداثيات (x, y) الخاصة بالدولة التي كتبها المستخدم", en: "The (x, y) coordinates of the user's country" },
+            { id: "d", ar: "ألوان السلاحف المشاركة في سباق الخريطة", en: "The colors of turtles racing on the map" }
+          ],
+          correct: "c",
+          expAr: "يتم تصفية الجدول للصف الذي يطابق اسم الدولة `user` ثم أخذ أول قيمة من عمود `x` وعمود `y` باستخدام `iloc[0]`.",
+          expEn: "It filters the row matching `user`, then grabs the first value from columns `x` and `y` via `iloc[0]`."
+        },
+        {
+          id: 12,
+          ar: "ما وظيفة السطرين التاليين بعد معرفة إحداثيات الدولة؟",
+          en: "What do the following two lines do after getting the country coordinates?",
+          code: "t.goto(x_pos, y_pos)\nt.write(user, font=('algerian', 10, 'bold'), align='center')",
+          options: [
+            { id: "a", ar: "حذف اسم الدولة من ملف CSV وتحديث الخريطة", en: "Deleting the country from CSV and updating map" },
+            { id: "b", ar: "رسم دائرة حمراء حول موقع الدولة بدون نص", en: "Drawing a red circle around the country" },
+            { id: "c", ar: "فتح نافذة جديدة لكتابة اسم دولة أخرى", en: "Opening a new window to enter another name" },
+            { id: "d", ar: "الانتقال لموقع الدولة وكتابة اسمها بالمنتصف", en: "Moving to the country position and writing its name" }
+          ],
+          correct: "d",
+          expAr: "`t.goto(x_pos, y_pos)` تنقل السلحفاة لمكان الدولة، و`t.write(...)` تكتب اسمها بخط `algerian` ومحاذاة وسط.",
+          expEn: "`t.goto(x_pos, y_pos)` moves to the country location, and `t.write(...)` writes its name centered."
+        },
+        {
+          id: 13,
+          ar: "ما معنى الرقم `10` داخل خاصية `font` في السطر التالي؟",
+          en: "What does the number `10` mean inside `font` in the line below?",
+          code: "t.write(user, font=('algerian', 10, 'bold'), align='center')",
+          options: [
+            { id: "a", ar: "حجم الخط المستخدم لكتابة اسم الدولة", en: "The font size used to write the country name" },
+            { id: "b", ar: "عدد مرات تكرار كتابة اسم الدولة", en: "The number of times to repeat the name" },
+            { id: "c", ar: "سرعة حركة السلحفاة أثناء الانتقال", en: "The movement speed of the turtle pen" },
+            { id: "d", ar: "عدد الثواني قبل اختفاء النص المكتوب", en: "The seconds before the text disappears" }
+          ],
+          correct: "a",
+          expAr: "في `font=('algerian', 10, 'bold')` العنصر الأول نوع الخط، والثاني (`10`) حجم الخط، والثالث النمط (عريض).",
+          expEn: "In `font=('algerian', 10, 'bold')`, `10` sets the font size."
+        },
+        {
+          id: 14,
+          ar: "ما وظيفة السطر `s.mainloop()` في نهاية برامج `turtle`؟",
+          en: "What is the purpose of `s.mainloop()` at the end of `turtle` programs?",
+          code: "s.mainloop()",
+          options: [
+            { id: "a", ar: "مسح جميع الرسومات الموجودة على الشاشة", en: "Clearing all drawings currently on screen" },
+            { id: "b", ar: "إبقاء نافذة الشاشة مفتوحة وعدم إغلاقها فوراً", en: "Keeping the screen window open until closed" },
+            { id: "c", ar: "تغيير خلفية الشاشة إلى اللون الأبيض", en: "Changing the screen background to white" },
+            { id: "d", ar: "إعادة تشغيل حلقة السباق من البداية تلقائياً", en: "Restarting the race loop automatically" }
+          ],
+          correct: "b",
+          expAr: "`s.mainloop()` تُبقي نافذة `turtle` مفتوحة وتستجيب للأحداث حتى يغلقها المستخدم بنفسه.",
+          expEn: "`s.mainloop()` keeps the `turtle` window open and listening for events until closed."
+        },
+
+        // --- Part 2: File Handling & Pandas CSV (Q15 - Q28) ---
+        {
+          id: 15,
+          ar: "ماذا يفعل الكود التالي عند التعامل مع ملف نصي؟",
+          en: "What does the following code do when working with a text file?",
+          code: "file = open('file_handling/file.txt')\nprint(file.read())\nfile.close()",
+          options: [
+            { id: "a", ar: "يحذف محتوى الملف ويغلقه بدون قراءة", en: "Deletes the file content and closes it" },
+            { id: "b", ar: "ينشئ مجلداً جديداً باسم file_handling", en: "Creates a new folder named file_handling" },
+            { id: "c", ar: "يفتح الملف ويقرأ محتواه ويطبعه ثم يغلقه", en: "Opens the file, prints its content, and closes it" },
+            { id: "d", ar: "ينسخ الملف إلى قرص E تلقائياً", en: "Copies the file onto the E drive automatically" }
+          ],
+          correct: "c",
+          expAr: "`open()` تفتح الملف، و`file.read()` تقرأ محتواه، و`print()` تطبعه، ثم `file.close()` تغلق الملف.",
+          expEn: "`open()` opens the file, `read()` reads it, `print()` displays it, and `close()` closes the file."
+        },
+        {
+          id: 16,
+          ar: "ما نوع المسار المستخدم في السطر التالي؟",
+          en: "What type of file path is used in the following line?",
+          code: "file = open('E:/python/file2.txt')",
+          options: [
+            { id: "a", ar: "مسار نسبي (Relative Path) يبدأ من المجلد الحالي", en: "A relative path starting from current folder" },
+            { id: "b", ar: "مسار إنترنت (URL Path) يشير إلى موقع ويب", en: "A web URL path pointing to a website" },
+            { id: "c", ar: "مسار مؤقت (Temporary Path) يُحذف تلقائياً", en: "A temporary path deleted automatically" },
+            { id: "d", ar: "مسار مطلق (Absolute Path) يبدأ من القرص E", en: "An absolute path starting from drive E" }
+          ],
+          correct: "d",
+          expAr: "المسار الذي يبدأ من جذر القرص مثل `E:/python/file2.txt` يُسمى مساراً مطلقاً (Absolute Path).",
+          expEn: "A path starting from the root drive (`E:/...`) is an absolute path."
+        },
+        {
+          id: 17,
+          ar: "ما الميزة الأساسية لاستخدام `with open(...) as file:` بدل `open()` العادية؟",
+          en: "What is the main advantage of using `with open(...) as file:` over plain `open()`?",
+          code: "with open('file_handling/file.txt', mode='w') as file:\n    file.write('dog')",
+          options: [
+            { id: "a", ar: "يغلق الملف تلقائياً بعد الانتهاء دون الحاجة لـ `close()`", en: "It closes the file automatically without `close()`" },
+            { id: "b", ar: "يسمح بفتح ملفات الصور فقط دون الملفات النصية", en: "It only opens image files rather than text" },
+            { id: "c", ar: "يمنع الكتابة داخل الملف ويجعله للقراءة فقط", en: "It blocks writing and makes files read-only" },
+            { id: "d", ar: "يضاعف سرعة الطباعة على شاشة turtle", en: "It doubles printing speed on turtle screen" }
+          ],
+          correct: "a",
+          expAr: "عند استخدام جملة `with` تتولى بايثون إغلاق الملف تلقائياً بمجرد الخروج من الكتلة البرمجية.",
+          expEn: "Using `with` automatically closes the file once the indented block finishes."
+        },
+        {
+          id: 18,
+          ar: "ماذا يحدث لمحتوى `file.txt` القديم عند تنفيذ الكود التالي بوضع `mode='w'`؟",
+          en: "What happens to the old content of `file.txt` when running this code with `mode='w'`?",
+          code: "with open('file_handling/file.txt', mode='w') as file:\n    file.write('dog')",
+          options: [
+            { id: "a", ar: "تُضاف كلمة `dog` في نهاية المحتوى القديم", en: "The word `dog` is added after old content" },
+            { id: "b", ar: "يُمسح المحتوى القديم وتُكتب كلمة `dog` مكانه", en: "Old content is overwritten and replaced by `dog`" },
+            { id: "c", ar: "يُطبع المحتوى القديم ولا يتغير الملف أبداً", en: "Old content is printed and file stays unchanged" },
+            { id: "d", ar: "يظهر خطأ لأن الوضع `w` لا يقبل الكتابة", en: "An error occurs since `w` cannot write" }
+          ],
+          correct: "b",
+          expAr: "الوضع `mode='w'` (Write) يمسح محتوى الملف السابق ويكتب النص الجديد مكانه (أو ينشئ الملف إن لم يكن موجوداً).",
+          expEn: "`mode='w'` overwrites any existing file content with the new text."
+        },
+        {
+          id: 19,
+          ar: "ما وظيفة الوضع `mode='a'` في الكود التالي؟",
+          en: "What is the purpose of `mode='a'` in the following code?",
+          code: "with open('file_handling/file.txt', mode='a') as file:\n    file.write('\\ncat')",
+          options: [
+            { id: "a", ar: "مسح جميع محتويات الملف قبل الكتابة", en: "Erasing all file contents before writing" },
+            { id: "b", ar: "قراءة الملف فقط بدون السماح بالتعديل", en: "Reading the file only without modifying it" },
+            { id: "c", ar: "إضافة النص الجديد في نهاية الملف دون مسح القديم", en: "Appending new text to the end without erasing" },
+            { id: "d", ar: "حذف ملف `file.txt` نهائياً من الجهاز", en: "Permanently deleting `file.txt` from disk" }
+          ],
+          correct: "c",
+          expAr: "الحرف `a` اختصار لـ `append` ويُستخدم لإضافة بيانات جديدة في نهاية الملف مع الاحتفاظ بالمحتوى السابق.",
+          expEn: "`a` stands for `append`, adding new text to the end of the file while keeping existing content."
+        },
+        {
+          id: 20,
+          ar: "ما فائدة الرمز `\\n` قبل كلمة `cat` في السطر التالي؟",
+          en: "What is the effect of `\\n` before `cat` in the line below?",
+          code: "file.write('\\ncat')",
+          options: [
+            { id: "a", ar: "ترك مسافة فارغة بين الحروف", en: "Adding spaces between each letter" },
+            { id: "b", ar: "كتابة الكلمة بحروف كبيرة بالكامل", en: "Writing the word in capital letters" },
+            { id: "c", ar: "حذف آخر سطر موجود داخل الملف", en: "Deleting the last line in the file" },
+            { id: "d", ar: "النزول إلى سطر جديد قبل كتابة `cat`", en: "Moving to a new line before writing `cat`" }
+          ],
+          correct: "d",
+          expAr: "الرمز `\\n` يمثل سطراً جديداً (Newline) فيُكتب `cat` في سطر مستقل أسفل النص السابق.",
+          expEn: "`\\n` inserts a newline so `cat` is written on a new line."
+        },
+        {
+          id: 21,
+          ar: "ما الفرق الذي يقدمه الوضع `mode='a+'` في الكود التالي؟",
+          en: "What capability does `mode='a+'` provide in the code below?",
+          code: "with open('file_handling/file.txt', mode='a+') as file:\n    file.seek(0)\n    print(file.read())",
+          options: [
+            { id: "a", ar: "يسمح بالإضافة إلى الملف وقراءته معاً", en: "Allows both appending to and reading the file" },
+            { id: "b", ar: "يسمح بقراءة أول حرف فقط من الملف", en: "Allows reading only the first character" },
+            { id: "c", ar: "يسمح بحذف الملف وإنشاء ملف CSV بدله", en: "Allows deleting and creating a CSV file" },
+            { id: "d", ar: "يسمح بتشغيل كود turtle داخل الملف النصي", en: "Allows running turtle code inside text" }
+          ],
+          correct: "a",
+          expAr: "الوضع `a+` يفتح الملف للإضافة (`append`) والقراءة (`read`) في نفس الوقت.",
+          expEn: "`a+` opens the file for both appending and reading."
+        },
+        {
+          id: 22,
+          ar: "لماذا تم استخدام `file.seek(0)` قبل `print(file.read())` في وضع `a+`؟",
+          en: "Why is `file.seek(0)` used before `print(file.read())` in `a+` mode?",
+          code: "with open('file_handling/file.txt', mode='a+') as file:\n    file.seek(0)\n    print(file.read())",
+          options: [
+            { id: "a", ar: "لمسح الصفر الأول من داخل الملف", en: "To erase the first zero inside the file" },
+            { id: "b", ar: "لإرجاع مؤشر القراءة إلى بداية الملف قبل قراءته", en: "To move the cursor back to the file start" },
+            { id: "c", ar: "لإغلاق الملف بعد صفر ثانية تلقائياً", en: "To close the file after zero seconds" },
+            { id: "d", ar: "لإضافة الرقم 0 في نهاية كل سطر بالملف", en: "To append the number 0 to every line" }
+          ],
+          correct: "b",
+          expAr: "في وضع `a+` يكون المؤشر في نهاية الملف، لذا نستخدم `seek(0)` لإرجاعه إلى البداية حتى تقرأ `read()` المحتوى كله.",
+          expEn: "In `a+` mode the pointer starts at the end, so `seek(0)` moves it to the beginning before reading."
+        },
+        {
+          id: 23,
+          ar: "ماذا يعني اختصار `CSV` المذكور في الكود؟",
+          en: "What does the abbreviation `CSV` stand for as noted in the code?",
+          code: "# csv >> comma separated values",
+          options: [
+            { id: "a", ar: "ملف صور مضغوطة (Compressed Screen Visuals)", en: "Compressed Screen Visuals" },
+            { id: "b", ar: "متغيرات النظام الشائعة (Common System Variables)", en: "Common System Variables" },
+            { id: "c", ar: "قيم مفصولة بفواصل (Comma Separated Values)", en: "Comma Separated Values" },
+            { id: "d", ar: "أوامر برمجية مرئية (Code Syntax View)", en: "Code Syntax View" }
+          ],
+          correct: "c",
+          expAr: "`CSV` اختصار لـ `Comma Separated Values` أي ملف جدول بيانات تُفصل قيمه بفواصل.",
+          expEn: "`CSV` stands for Comma Separated Values."
+        },
+        {
+          id: 24,
+          ar: "ماذا يطبع السطر التالي عند قراءة ملف CSV بمكتبة `pandas`؟",
+          en: "What does the following line print when reading a CSV file with `pandas`?",
+          code: "file = pandas.read_csv('file_handling/file.csv')\nprint(file['name'])",
+          options: [
+            { id: "a", ar: "الصف الأول فقط من الجدول بالكامل", en: "Only the very first row of the table" },
+            { id: "b", ar: "عدد الأعمدة الموجودة في الملف فقط", en: "Only the total count of table columns" },
+            { id: "c", ar: "اسم الملف المحفوظ على القرص الصلب", en: "The filename saved on the hard drive" },
+            { id: "d", ar: "جميع القيم الموجودة في عمود `name`", en: "All values inside the `name` column" }
+          ],
+          correct: "d",
+          expAr: "استخدام `file['name']` يحدد عمود `name` ويعرض جميع القيم الموجودة فيه.",
+          expEn: "`file['name']` selects and prints the entire `name` column."
+        },
+        {
+          id: 25,
+          ar: "ما ناتج استخدام الأقواس المربعة المزدوجة في الكود التالي؟",
+          en: "What is the result of using double square brackets in the code below?",
+          code: "print(file[['name', 'english']])",
+          options: [
+            { id: "a", ar: "عرض عمودي `name` و `english` معاً من الجدول", en: "Displaying both `name` and `english` columns" },
+            { id: "b", ar: "جمع درجات اللغة الإنجليزية مع الأسماء", en: "Adding English scores to student names" },
+            { id: "c", ar: "حذف عمودي `name` و `english` من الملف", en: "Deleting `name` and `english` from the file" },
+            { id: "d", ar: "تغيير اسم عمود `name` إلى `english`", en: "Renaming the `name` column to `english`" }
+          ],
+          correct: "a",
+          expAr: "تمرير قائمة بأسماء الأعمدة داخل `file[['name', 'english']]` يعرض هذين العمودين معاً.",
+          expEn: "Passing a list of column names like `file[['name', 'english']]` selects both columns."
+        },
+        {
+          id: 26,
+          ar: "أي تعبيرين مما يلي يعطيان نفس النتيجة (عمود `name`) في `pandas`؟",
+          en: "Which two expressions return the same result (the `name` column) in `pandas`?",
+          code: "file = pandas.read_csv('file_handling/file.csv')",
+          options: [
+            { id: "a", ar: "`file.read()` و `file.close()`", en: "`file.read()` and `file.close()`" },
+            { id: "b", ar: "`file['name']` و `file.name`", en: "`file['name']` and `file.name`" },
+            { id: "c", ar: "`file.seek(0)` و `file.write()`", en: "`file.seek(0)` and `file.write()`" },
+            { id: "d", ar: "`file.tolist()` و `file.iloc[0]`", en: "`file.tolist()` and `file.iloc[0]`" }
+          ],
+          correct: "b",
+          expAr: "يمكن الوصول لعمود `name` في `pandas` بطريقتين: `file['name']` أو `file.name`.",
+          expEn: "In `pandas`, a column can be accessed via `file['name']` or dot notation `file.name`."
+        },
+        {
+          id: 27,
+          ar: "ماذا يطبع الكود التالي من جدول درجات الطلاب؟",
+          en: "What does the following code print from the student grades table?",
+          code: "print(file[file.name == 'ali'].math.iloc[0])",
+          options: [
+            { id: "a", ar: "جميع أسماء الطلاب في ملف CSV", en: "All student names in the CSV file" },
+            { id: "b", ar: "مجموع درجات الرياضيات لكل الطلاب", en: "The sum of math scores for everyone" },
+            { id: "c", ar: "درجة الطالب `ali` في مادة الرياضيات `math`", en: "The `math` score of the student `ali`" },
+            { id: "d", ar: "درجة الطالب `ali` في مادة الإنجليزي فقط", en: "Only the English score of `ali`" }
+          ],
+          correct: "c",
+          expAr: "يختار الكود الصف الذي يكون فيه `file.name == 'ali'` ثم يأخذ قيمة عمود `math` باستخدام `iloc[0]`.",
+          expEn: "It filters the row where `name == 'ali'` and extracts the value in the `math` column."
+        },
+        {
+          id: 28,
+          ar: "ما وظيفة `.iloc[0]` في الكود التالي؟",
+          en: "What is the role of `.iloc[0]` in the code below?",
+          code: "file[file.name == 'ali'].math.iloc[0]",
+          options: [
+            { id: "a", ar: "ضرب درجة الرياضيات في الرقم صفر", en: "Multiplying the math grade by zero" },
+            { id: "b", ar: "تغيير درجة الطالب إلى صفر في الملف", en: "Resetting the student grade to zero" },
+            { id: "c", ar: "حذف الصف الأول من جدول الدرجات", en: "Deleting the first row from the table" },
+            { id: "d", ar: "استخراج أول قيمة فعلية من النتيجة المصفّاة", en: "Extracting the first value from the filtered result" }
+          ],
+          correct: "d",
+          expAr: "`.iloc[0]` تعيد العنصر الأول (عند الفهرس 0) كقيمة مباشرة بدلاً من كائن Series كامل.",
+          expEn: "`.iloc[0]` grabs the first item (at index 0) directly as a single value."
+        },
+
+        // --- Part 3: Turtles Race (Q29 - Q50) ---
+        {
+          id: 29,
+          ar: "ما وظيفة استيراد `randint` و `sleep` في بداية كود سباق السلاحف؟",
+          en: "What is the purpose of importing `randint` and `sleep` at the top of the race code?",
+          code: "from random import randint\nfrom time import sleep",
+          options: [
+            { id: "a", ar: "توليد أرقام عشوائية وإيقاف التنفيذ لثوانٍ محددة", en: "Generating random numbers and pausing execution" },
+            { id: "b", ar: "قراءة ملفات CSV وفتح نافذة إدخال للمستخدم", en: "Reading CSV files and opening text inputs" },
+            { id: "c", ar: "تغيير شكل السلحفاة وتلوين خلفية الشاشة", en: "Changing turtle shape and screen background" },
+            { id: "d", ar: "حفظ نتيجة السباق في ملف نصي تلقائياً", en: "Saving the race winner into a text file" }
+          ],
+          correct: "a",
+          expAr: "`randint` تولد أرقاماً صحيحة عشوائية لحركة السلاحف، و`sleep` توقف البرنامج مؤقتاً لعدد محدد من الثواني.",
+          expEn: "`randint` generates random integers for movement, and `sleep` pauses the program for given seconds."
+        },
+        {
+          id: 30,
+          ar: "ماذا ترسم الدالة `draw_square()` في الكود التالي؟",
+          en: "What does the `draw_square()` function draw in the code below?",
+          code: "def draw_square():\n    d.begin_fill()\n    for x in range(4):\n        d.fd(10)\n        d.right(90)\n    d.end_fill()",
+          options: [
+            { id: "a", ar: "دائرة فارغة نصف قطرها 10 بكسل", en: "An empty circle with radius 10 pixels" },
+            { id: "b", ar: "مربعاً ممتلئاً طول ضلعه 10 بكسل", en: "A filled square with side length 10 pixels" },
+            { id: "c", ar: "مثلثاً ممتلئاً طول ضلعه 90 بكسل", en: "A filled triangle with side 90 pixels" },
+            { id: "d", ar: "خطاً مستقيماً طوله 40 بكسل فقط", en: "A straight line of length 40 pixels" }
+          ],
+          correct: "b",
+          expAr: "الحلقة تتكرر 4 مرات بتحرك 10 بكسل ثم دوران 90 درجة بين `begin_fill()` و`end_fill()`، فترسم مربعاً ممتلئاً.",
+          expEn: "Looping 4 times with `fd(10)` and `right(90)` inside `begin_fill()`/`end_fill()` draws a filled square."
+        },
+        {
+          id: 31,
+          ar: "ما وظيفة الأمرين `d.begin_fill()` و `d.end_fill()`؟",
+          en: "What do `d.begin_fill()` and `d.end_fill()` do?",
+          code: "d.begin_fill()\nfor x in range(4):\n    d.fd(10)\n    d.right(90)\nd.end_fill()",
+          options: [
+            { id: "a", ar: "رفع القلم ثم إنزاله على الشاشة", en: "Lifting the pen then putting it down" },
+            { id: "b", ar: "إخفاء السلحفاة ثم إظهارها من جديد", en: "Hiding the turtle then showing it again" },
+            { id: "c", ar: "تلوين (تعبئة) الشكل المرسوم بين الأمرين", en: "Filling the shape drawn between both calls" },
+            { id: "d", ar: "إيقاف السباق ثم إعادة تشغيله مجدداً", en: "Pausing the race then starting it again" }
+          ],
+          correct: "c",
+          expAr: "أي شكل مغلق يُرسم بين `begin_fill()` و`end_fill()` يتم تعبئته بلون التعبئة.",
+          expEn: "Any closed shape drawn between `begin_fill()` and `end_fill()` gets filled with color."
+        },
+        {
+          id: 32,
+          ar: "لماذا تم استخدام `s.tracer(0)` قبل رسم خط النهاية ثم `s.tracer(1)` بعده؟",
+          en: "Why is `s.tracer(0)` used before drawing the finish line and `s.tracer(1)` after it?",
+          code: "s.tracer(0)\n# رسم خط النهاية\ns.tracer(1)",
+          options: [
+            { id: "a", ar: "لإبطاء سرعة الرسم حتى يظهر ببطء شديد", en: "To slow down drawing so it moves slowly" },
+            { id: "b", ar: "لتغيير لون خط النهاية إلى اللون الأزرق", en: "To change the finish line color to blue" },
+            { id: "c", ar: "لحذف خط النهاية بمجرد اكتمال رسمه", en: "To erase the finish line once finished" },
+            { id: "d", ar: "لإيقاف الحركة ورسم خط النهاية فوراً ثم استئنافها", en: "To disable animation for instant drawing, then re-enable it" }
+          ],
+          correct: "d",
+          expAr: "`s.tracer(0)` توقف أنميشن الرسم فيظهر خط النهاية بسرعة فورية، و`s.tracer(1)` تعيد تشغيل الحركة الطبيعية.",
+          expEn: "`s.tracer(0)` turns off drawing animation for instant rendering, and `s.tracer(1)` turns it back on."
+        },
+        {
+          id: 33,
+          ar: "ماذا تعني القيمة `0` في الأمر `d.speed(0)`؟",
+          en: "What does the value `0` mean in `d.speed(0)`?",
+          code: "d = Turtle()\nd.speed(0)",
+          options: [
+            { id: "a", ar: "أقصى سرعة ممكنة لحركة السلحفاة", en: "The fastest possible turtle speed" },
+            { id: "b", ar: "توقف السلحفاة تماماً عن الحركة", en: "Stopping the turtle from moving completely" },
+            { id: "c", ar: "أبطأ سرعة ممكنة لحركة السلحفاة", en: "The slowest possible turtle speed" },
+            { id: "d", ar: "إخفاء السلحفاة من شاشة الرسم", en: "Hiding the turtle from the screen" }
+          ],
+          correct: "a",
+          expAr: "في مكتبة `turtle` السرعة `0` تعني أسرع حركة ممكنة (بدون تأخير).",
+          expEn: "In `turtle`, `speed(0)` sets the fastest possible speed."
+        },
+        {
+          id: 34,
+          ar: "ما وظيفة `d.penup()` ثم `d.goto(350, 360)` ثم `d.pendown()`؟",
+          en: "What is the purpose of `d.penup()`, `d.goto(350, 360)`, and `d.pendown()`?",
+          code: "d.penup()\nd.goto(350, 360)\nd.pendown()",
+          options: [
+            { id: "a", ar: "رسم خط طويل من المنتصف إلى النقطة `(350, 360)`", en: "Drawing a long line from center to `(350, 360)`" },
+            { id: "b", ar: "الانتقال إلى `(350, 360)` بدون رسم ثم إنزال القلم للرسم", en: "Moving to `(350, 360)` without drawing, then lowering pen" },
+            { id: "c", ar: "تكبير حجم القلم إلى 350 بكسل عند النقطة 360", en: "Resizing the pen to 350 pixels at point 360" },
+            { id: "d", ar: "إرسال جميع السلاحف إلى نقطة النهاية مباشرة", en: "Sending all racing turtles to the finish line" }
+          ],
+          correct: "b",
+          expAr: "يُرفع القلم حتى لا يترك أثراً أثناء الانتقال، ثم يُنزل (`pendown`) للبدء برسم إطار خط النهاية.",
+          expEn: "The pen is lifted to move cleanly without drawing, then lowered to start drawing the finish line."
+        },
+        {
+          id: 35,
+          ar: "ما الشكل الذي ترسمه الحلقة `for x in range(37):` مع استدعاء `draw_square()` مرتين؟",
+          en: "What pattern does `for x in range(37):` create by calling `draw_square()` twice?",
+          code: "for x in range(37):\n    draw_square()\n    d.fd(10)\n    d.right(90)\n    d.fd(10)\n    d.left(90)\n    draw_square()",
+          options: [
+            { id: "a", ar: "خريطة قارة أفريقيا بالكامل", en: "The full map of Africa" },
+            { id: "b", ar: "خمس دوائر ملونة للبداية", en: "Five colored starting circles" },
+            { id: "c", ar: "خط نهاية بمربعات متداخلة (شكل الشطرنج)", en: "A checkered finish line pattern" },
+            { id: "d", ar: "كلمة Winner بحجم كبير جداً", en: "The word Winner in huge letters" }
+          ],
+          correct: "c",
+          expAr: "الحلقة ترسم مربعات سوداء وبيضاء متبادلة لتكوين شكل خط النهاية (Checkered Finish Line).",
+          expEn: "The loop draws alternating filled squares to build a checkered finish line."
+        },
+        {
+          id: 36,
+          ar: "كم عدد السلاحف المتسابقة التي يتم إنشاؤها في الكود التالي؟",
+          en: "How many racing turtles are created in the code below?",
+          code: "turtles = []\ny_pos = [200, 100, 0, -100, -200]\ncolors = ['red', 'green', 'orange', 'blue', 'yellow']\nfor i in range(5):\n    t = Turtle('turtle')\n    turtles.append(t)",
+          options: [
+            { id: "a", ar: "3 سلاحف متسابقة فقط", en: "3 racing turtles only" },
+            { id: "b", ar: "4 سلاحف متسابقة فقط", en: "4 racing turtles only" },
+            { id: "c", ar: "6 سلاحف متسابقة فقط", en: "6 racing turtles only" },
+            { id: "d", ar: "5 سلاحف متسابقة فقط", en: "5 racing turtles only" }
+          ],
+          correct: "d",
+          expAr: "الحلقة `for i in range(5):` تعمل 5 مرات، فتُنشئ 5 سلاحف وتضيفها إلى القائمة `turtles`.",
+          expEn: "`for i in range(5):` runs 5 times, creating 5 turtles."
+        },
+        {
+          id: 37,
+          ar: "ما وظيفة كتابة `'turtle'` داخل القوسين في `t = Turtle('turtle')`؟",
+          en: "What does passing `'turtle'` inside `t = Turtle('turtle')` do?",
+          code: "t = Turtle('turtle')",
+          options: [
+            { id: "a", ar: "يجعل شكل المؤشر يظهر على هيئة سلحفاة", en: "Sets the cursor shape to look like a turtle" },
+            { id: "b", ar: "يجعل لون السلحفاة أخضر بشكل إجباري", en: "Forces the turtle color to be green" },
+            { id: "c", ar: "يسمي نافذة البرنامج باسم turtle", en: "Names the program window as turtle" },
+            { id: "d", ar: "يبطئ سرعة السلحفاة أثناء السباق", en: "Slows down the turtle during the race" }
+          ],
+          correct: "a",
+          expAr: "تمرير `'turtle'` لـ `Turtle()` يغيّر شكل الكائن من السهم الافتراضي إلى شكل سلحفاة.",
+          expEn: "Passing `'turtle'` sets the shape of the turtle object from the default arrow to a turtle."
+        },
+        {
+          id: 38,
+          ar: "ماذا تفعل السطور التالية عند تجهيز كل سلحفاة في خط البداية؟",
+          en: "What do the following lines do when setting up each turtle at the start?",
+          code: "t.fillcolor(colors[i])\nt.penup()\nt.setx(-350)\nt.sety(y_pos[i])",
+          options: [
+            { id: "a", ar: "تحرك السلحفاة عشوائياً نحو اليمين فوراً", en: "Move the turtle randomly right immediately" },
+            { id: "b", ar: "تلوّن السلحفاة وتضعها عند خط البداية يساراً", en: "Color the turtle and place it at the left start" },
+            { id: "c", ar: "تخفي السلحفاة وتكتب اسم لونها على الشاشة", en: "Hide the turtle and write its color name" },
+            { id: "d", ar: "ترسم مربعاً ملوناً حول كل سلحفاة متسابقة", en: "Draw a colored square around each turtle" }
+          ],
+          correct: "b",
+          expAr: "تعطي كل سلحفاة لونها من `colors[i]` وترفع القلم وتضعها عند `x = -350` وارتفاع `y_pos[i]`.",
+          expEn: "They assign each turtle's color, lift the pen, and position it at `x = -350` and `y_pos[i]`."
+        },
+        {
+          id: 39,
+          ar: "ما لون السلحفاة التي تبدأ عند الموضع `y = 0` في منتصف الشاشة؟",
+          en: "What is the color of the turtle that starts at `y = 0` in the middle?",
+          code: "y_pos = [200, 100, 0, -100, -200]\ncolors = ['red', 'green', 'orange', 'blue', 'yellow']",
+          options: [
+            { id: "a", ar: "الأحمر (`red`)", en: "Red (`red`)" },
+            { id: "b", ar: "الأخضر (`green`)", en: "Green (`green`)" },
+            { id: "c", ar: "البرتقالي (`orange`)", en: "Orange (`orange`)" },
+            { id: "d", ar: "الأزرق (`blue`)", en: "Blue (`blue`)" }
+          ],
+          correct: "c",
+          expAr: "القيمة `0` موجودة عند الفهرس `2` في `y_pos`، ويقابلها عند الفهرس `2` في `colors` اللون `'orange'`.",
+          expEn: "`0` is at index `2` in `y_pos`, which matches `'orange'` at index `2` in `colors`."
+        },
+        {
+          id: 40,
+          ar: "ما وظيفة السطر `turtles.append(t)` داخل الحلقة؟",
+          en: "What is the purpose of `turtles.append(t)` inside the loop?",
+          code: "turtles = []\nfor i in range(5):\n    t = Turtle('turtle')\n    turtles.append(t)",
+          options: [
+            { id: "a", ar: "حذف السلحفاة `t` من الشاشة بعد إنشائها", en: "Removing turtle `t` from the screen" },
+            { id: "b", ar: "تغيير اسم السلحفاة إلى كلمة turtles", en: "Renaming the turtle to the word turtles" },
+            { id: "c", ar: "تحريك السلحفاة للأمام بمقدار 5 خطوات", en: "Moving the turtle forward by 5 steps" },
+            { id: "d", ar: "إضافة السلحفاة `t` إلى القائمة `turtles` لتخزينها", en: "Adding turtle `t` to the `turtles` list" }
+          ],
+          correct: "d",
+          expAr: "`append(t)` تضيف كل سلحفاة جديدة إلى القائمة `turtles` حتى نتمكن من تحريكها جميعاً أثناء السباق.",
+          expEn: "`append(t)` adds each newly created turtle to the `turtles` list so we can move them in the race."
+        },
+        {
+          id: 41,
+          ar: "ماذا يطلب السطر التالي من المستخدم قبل بدء السباق؟",
+          en: "What does the following line ask the user before the race begins?",
+          code: "user = textinput(title='Turtles Race', prompt='Guess the color of winning turtle')",
+          options: [
+            { id: "a", ar: "تخمين لون السلحفاة التي ستفوز بالسباق", en: "Guessing the color of the winning turtle" },
+            { id: "b", ar: "إدخال عدد السلاحف المشاركة في السباق", en: "Entering the number of racing turtles" },
+            { id: "c", ar: "إدخال سرعة كل سلحفاة قبل الانطلاق", en: "Entering each turtle's speed before start" },
+            { id: "d", ar: "إدخال اسم دولة عربية في قارة أفريقيا", en: "Entering an Arab country name in Africa" }
+          ],
+          correct: "a",
+          expAr: "تفتح نافذة بعنوان `Turtles Race` تطلب من المستخدم تخمين لون السلحفاة الفائزة وتخزنه في `user`.",
+          expEn: "It pops up a dialog asking the user to guess the winning turtle's color and stores it in `user`."
+        },
+        {
+          id: 42,
+          ar: "ما وظيفة السطر `i.fd(randint(3, 10))` داخل حلقة السباق؟",
+          en: "What does `i.fd(randint(3, 10))` do inside the race loop?",
+          code: "while race:\n    for i in turtles:\n        i.fd(randint(3, 10))",
+          options: [
+            { id: "a", ar: "تدوير السلحفاة بزاوية بين 3 و 10 درجات", en: "Turning the turtle between 3 and 10 degrees" },
+            { id: "b", ar: "تحريك السلحفاة للأمام مسافة عشوائية بين 3 و 10", en: "Moving the turtle forward randomly by 3 to 10" },
+            { id: "c", ar: "إيقاف السلحفاة لمدة تتراوح بين 3 و 10 ثوانٍ", en: "Pausing the turtle for 3 to 10 seconds" },
+            { id: "d", ar: "تكبير حجم السلحفاة بمقدار بين 3 و 10 مرات", en: "Enlarging the turtle size by 3 to 10 times" }
+          ],
+          correct: "b",
+          expAr: "`fd` (اختصار لـ `forward`) تحرك السلحفاة للأمام بمسافة عشوائية بين 3 و10 في كل دورة، مما يجعل السباق غير متوقع.",
+          expEn: "`fd` moves each turtle forward by a random distance from 3 to 10 pixels each turn."
+        },
+        {
+          id: 43,
+          ar: "ما وظيفة الدالة `i.xcor()` في الكود التالي؟",
+          en: "What does the function `i.xcor()` return in the code below?",
+          code: "if i.xcor() > 330:\n    wincolor = i.fillcolor()",
+          options: [
+            { id: "a", ar: "إرجاع لون السلحفاة الحالية كـ نص", en: "Returning the current turtle's color string" },
+            { id: "b", ar: "إرجاع الإحداثي الرأسي (y) للسلحفاة", en: "Returning the vertical (y) coordinate" },
+            { id: "c", ar: "إرجاع الإحداثي الأفقي (x) للسلحفاة", en: "Returning the horizontal (x) coordinate" },
+            { id: "d", ar: "إرجاع زاوية اتجاه السلحفاة الحالية", en: "Returning the turtle's heading angle" }
+          ],
+          correct: "c",
+          expAr: "`xcor()` اختصار لـ X-Coordinate وتعيد الموقع الأفقي الحالي للسلحفاة لمعرفة هل تجاوزت خط النهاية (`330`).",
+          expEn: "`xcor()` returns the turtle's current horizontal x-coordinate to check if it crossed `330`."
+        },
+        {
+          id: 44,
+          ar: "ماذا يعني تحقق الشرط `if i.xcor() > 330:` في لعبة سباق السلاحف؟",
+          en: "What does `if i.xcor() > 330:` becoming true mean in the turtle race?",
+          code: "if i.xcor() > 330:\n    wincolor = i.fillcolor()",
+          options: [
+            { id: "a", ar: "أن السلحفاة عادت إلى خط البداية يساراً", en: "The turtle returned to the left start line" },
+            { id: "b", ar: "أن المستخدم أدخل لوناً غير موجود بالقائمة", en: "The user entered a color not in the list" },
+            { id: "c", ar: "أن جميع السلاحف تحركت بنفس السرعة بالضبط", en: "All turtles moved at the exact same speed" },
+            { id: "d", ar: "أن هذه السلحفاة وصلت لخط النهاية وفازت", en: "This turtle crossed the finish line and won" }
+          ],
+          correct: "d",
+          expAr: "تجاوز الإحداثي `x` للقيمة `330` يعني أن السلحفاة وصلت لخط النهاية وفازت بالسباق.",
+          expEn: "Crossing `x > 330` means that turtle has reached the finish line and won the race."
+        },
+        {
+          id: 45,
+          ar: "ماذا يخزن السطر `wincolor = i.fillcolor()`؟",
+          en: "What does the line `wincolor = i.fillcolor()` store?",
+          code: "wincolor = i.fillcolor()",
+          options: [
+            { id: "a", ar: "لون السلحفاة التي فازت بالسباق", en: "The color of the turtle that won the race" },
+            { id: "b", ar: "لون الخلفية المرسومة خلف السباق", en: "The background color behind the race" },
+            { id: "c", ar: "اللون الذي اختاره المستخدم في البداية", en: "The color guessed by the user at start" },
+            { id: "d", ar: "قائمة بجميع ألوان السلاحف الخاسرة", en: "A list of all losing turtle colors" }
+          ],
+          correct: "a",
+          expAr: "`i.fillcolor()` بدون معاملات تعيد اسم لون التعبئة الخاص بالسلحفاة الفائزة `i`.",
+          expEn: "Calling `i.fillcolor()` with no arguments returns the fill color name of the winning turtle `i`."
+        },
+        {
+          id: 46,
+          ar: "ما وظيفة السطر `sleep(5)` بعد فوز السلحفاة؟",
+          en: "What does `sleep(5)` do after a turtle wins?",
+          code: "sleep(5)\ni.goto(0, 150)",
+          options: [
+            { id: "a", ar: "تحريك السلحفاة الفائزة 5 خطوات للأمام", en: "Moving the winning turtle 5 steps forward" },
+            { id: "b", ar: "الانتظار لمدة 5 ثوانٍ قبل نقل السلحفاة للمنتصف", en: "Waiting 5 seconds before moving the turtle" },
+            { id: "c", ar: "إعادة السباق 5 مرات تلقائياً بعد الفوز", en: "Repeating the race 5 times automatically" },
+            { id: "d", ar: "تكبير حجم خط النتيجة بمقدار 5 درجات", en: "Increasing the result font size by 5" }
+          ],
+          correct: "b",
+          expAr: "`sleep(5)` توقف تنفيذ البرنامج لمدة 5 ثوانٍ قبل عرض السلحفاة الفائزة في وسط الشاشة.",
+          expEn: "`sleep(5)` pauses execution for 5 seconds before moving the winner to the center."
+        },
+        {
+          id: 47,
+          ar: "ما تأثير السطرين `i.shapesize(6)` و `i.setheading(90)` على السلحفاة الفائزة؟",
+          en: "What effect do `i.shapesize(6)` and `i.setheading(90)` have on the winning turtle?",
+          code: "i.goto(0, 150)\ni.shapesize(6)\ni.setheading(90)",
+          options: [
+            { id: "a", ar: "تصغير السلحفاة وتوجيهها نحو اليمين", en: "Shrinking the turtle and facing it right" },
+            { id: "b", ar: "إخفاء السلحفاة وتوجيهها نحو اليسار", en: "Hiding the turtle and facing it left" },
+            { id: "c", ar: "تكبير حجم السلحفاة وتوجيهها نحو الأعلى", en: "Enlarging the turtle and facing it upward" },
+            { id: "d", ar: "تغيير لون السلحفاة وتوجيهها نحو الأسفل", en: "Recoloring the turtle and facing it down" }
+          ],
+          correct: "c",
+          expAr: "`shapesize(6)` تكبّر حجم السلحفاة 6 أضعاف، و`setheading(90)` تجعل اتجاهها للأعلى (الزاوية 90 درجة).",
+          expEn: "`shapesize(6)` enlarges the turtle 6x, and `setheading(90)` points it upward (90 degrees)."
+        },
+        {
+          id: 48,
+          ar: "متى تظهر كلمة `Winner` باللون الأخضر في الكود التالي؟",
+          en: "When does the word `Winner` appear in green in the code below?",
+          code: "if wincolor == user:\n    t.pencolor('green')\n    t.write('Winner', align='center', font=('Comic Sans MS', 50, 'bold'))\nelse:\n    t.pencolor('red')\n    t.write('Loser', align='center', font=('Comic Sans MS', 50, 'bold'))",
+          options: [
+            { id: "a", ar: "عندما تفوز السلحفاة الخضراء فقط في السباق", en: "Only when the green turtle wins the race" },
+            { id: "b", ar: "عندما يترك المستخدم مربع الإدخال فارغاً", en: "When the user leaves the input box empty" },
+            { id: "c", ar: "عندما يختلف لون السلحفاة الفائزة عن تخمين المستخدم", en: "When the winning color differs from the guess" },
+            { id: "d", ar: "عندما يطابق لون السلحفاة الفائزة تخمين المستخدم", en: "When the winning color matches the user's guess" }
+          ],
+          correct: "d",
+          expAr: "إذا كان `wincolor == user` (أي أن تخمين المستخدم صحيح) يُضبط اللون للأخضر وتُكتب كلمة `Winner`.",
+          expEn: "When `wincolor == user`, the pen color is set to green and `Winner` is written."
+        },
+        {
+          id: 49,
+          ar: "ما وظيفة الحرف `f` قبل النص في السطر التالي؟",
+          en: "What is the purpose of the letter `f` before the string in the line below?",
+          code: "t.write(f'you have guessed the correct color {user}', align='center', font=('Comic Sans MS', 15, 'bold'))",
+          options: [
+            { id: "a", ar: "إدراج قيمة المتغير `user` داخل النص تلقائياً", en: "Inserting the value of `user` into the string" },
+            { id: "b", ar: "جعل النص يظهر باللون الأخضر دائماً", en: "Making the text always appear in green" },
+            { id: "c", ar: "حفظ النص المكتوب داخل ملف نصي خارجي", en: "Saving the written text to an external file" },
+            { id: "d", ar: "كتابة النص بشكل مقلوب من اليمين لليسار", en: "Writing the text backwards right-to-left" }
+          ],
+          correct: "a",
+          expAr: "الـ f-string (`f'...'`) تسمح بوضع قيمة المتغير `{user}` مباشرة داخل النص عند العرض.",
+          expEn: "An f-string (`f'...'`) inserts the value of `{user}` directly into the text."
+        },
+        {
+          id: 50,
+          ar: "ما وظيفة السطرين `race = False` و `break` في نهاية شرط الفوز؟",
+          en: "What is the role of `race = False` and `break` at the end of the win check?",
+          code: "race = False\nbreak",
+          options: [
+            { id: "a", ar: "تسريع السلاحف المتبقية لتصل لخط النهاية", en: "Speeding up remaining turtles to the finish" },
+            { id: "b", ar: "إيقاف حلقة السباق فوراً بعد إعلان الفائز", en: "Stopping the race loop right after a winner" },
+            { id: "c", ar: "إغلاق نافذة البرنامج وحذف النتيجة فوراً", en: "Closing the window and erasing the result" },
+            { id: "d", ar: "إعادة جميع السلاحف إلى خط البداية مجدداً", en: "Resetting all turtles back to the start line" }
+          ],
+          correct: "b",
+          expAr: "`break` تخرج من حلقة `for` فوراً و`race = False` توقف حلقة `while race:` حتى ينتهي السباق.",
+          expEn: "`break` exits the `for` loop immediately and `race = False` ends the `while` loop."
+        }
+      ];
+
+      // App State
+      let state = {
+        currentIndex: 0,
+        viewMode: "single", // "single" | "all"
+        answers: {}, // { questionId: optionId }
+        submitted: false,
+        filter: "all" // "all" | "wrong" | "correct"
+      };
+
+      // DOM References
+      const quizSection = document.getElementById("quiz-section");
+      const resultsSection = document.getElementById("results-section");
+      const progressLabel = document.getElementById("progress-label");
+      const currentLabel = document.getElementById("current-label");
+      const progressFill = document.getElementById("progress-fill");
+      const navGrid = document.getElementById("nav-grid");
+      const questionsContainer = document.getElementById("questions-container");
+      const singleActions = document.getElementById("single-actions");
+      const allActions = document.getElementById("all-actions");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitAllBtn = document.getElementById("submit-all-btn");
+      const modeSingleBtn = document.getElementById("mode-single-btn");
+      const modeAllBtn = document.getElementById("mode-all-btn");
+
+      const scoreCircle = document.getElementById("score-ring-circle");
+      const scorePercent = document.getElementById("score-percent");
+      const scoreFraction = document.getElementById("score-fraction");
+      const resultTitle = document.getElementById("result-title");
+      const resultSub = document.getElementById("result-sub");
+      const statCorrect = document.getElementById("stat-correct");
+      const statWrong = document.getElementById("stat-wrong");
+      const statTotal = document.getElementById("stat-total");
+      const reviewContainer = document.getElementById("review-container");
+
+      const confirmModal = document.getElementById("confirm-modal");
+      const confirmDesc = document.getElementById("confirm-desc");
+      const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+      const confirmOkBtn = document.getElementById("confirm-ok-btn");
+
+      const unlockOpenBtn = document.getElementById("unlock-open-btn");
+      const unlockModal = document.getElementById("unlock-modal");
+      const unlockCodeInput = document.getElementById("unlock-code-input");
+      const unlockError = document.getElementById("unlock-error");
+      const unlockCancelBtn = document.getElementById("unlock-cancel-btn");
+      const unlockConfirmBtn = document.getElementById("unlock-confirm-btn");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatText(str) {
+        const escaped = escapeHtml(str);
+        return escaped.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+      }
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveCompletedState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              submitted: true,
+              answers: state.answers
+            })
+          );
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function clearSavedState() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function renderStatus() {
+        const total = QUESTIONS.length;
+        const answeredCount = Object.keys(state.answers).length;
+        const pct = Math.round((answeredCount / total) * 100);
+
+        progressLabel.textContent = "تمت الإجابة: " + answeredCount + " / " + total;
+        currentLabel.textContent =
+          state.viewMode === "single"
+            ? "السؤال " + (state.currentIndex + 1) + " من " + total
+            : "عرض جميع الأسئلة (" + total + ")";
+        progressFill.style.width = pct + "%";
+
+        modeSingleBtn.classList.toggle("active", state.viewMode === "single");
+        modeAllBtn.classList.toggle("active", state.viewMode === "all");
+
+        navGrid.innerHTML = "";
+        QUESTIONS.forEach(function (q, idx) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "q-dot";
+          if (state.answers[q.id]) dot.classList.add("answered");
+          if (state.viewMode === "single" && idx === state.currentIndex) {
+            dot.classList.add("current");
+          }
+          dot.textContent = String(idx + 1);
+          dot.setAttribute("aria-label", "السؤال " + (idx + 1));
+          dot.addEventListener("click", function () {
+            if (state.viewMode === "all") {
+              const target = document.getElementById("q-card-" + q.id);
+              if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              state.currentIndex = idx;
+              renderQuiz();
+            }
+          });
+          navGrid.appendChild(dot);
+        });
+      }
+
+      function buildQuestionCard(q, index) {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = "q-card-" + q.id;
+
+        const chosen = state.answers[q.id] || null;
+        const codeHtml = q.code
+          ? '<pre class="q-code-box">' + escapeHtml(q.code) + "</pre>"
+          : "";
+
+        let optionsHtml = '<div class="options-list">';
+        q.options.forEach(function (opt, optIdx) {
+          const isSelected = chosen === opt.id;
+          optionsHtml +=
+            '<button type="button" class="option-btn' +
+            (isSelected ? " selected" : "") +
+            '" data-qid="' +
+            q.id +
+            '" data-oid="' +
+            opt.id +
+            '" aria-pressed="' +
+            (isSelected ? "true" : "false") +
+            '">' +
+            '<span class="option-letter">' +
+            LETTERS[optIdx] +
+            "</span>" +
+            '<span class="option-content">' +
+            '<span class="option-ar">' +
+            formatText(opt.ar) +
+            "</span>" +
+            '<span class="option-en">' +
+            formatText(opt.en) +
+            "</span>" +
+            "</span>" +
+            '<span class="option-check" aria-hidden="true">' +
+            (isSelected
+              ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+              : "") +
+            "</span>" +
+            "</button>";
+        });
+        optionsHtml += "</div>";
+
+        card.innerHTML =
+          '<div class="q-head">' +
+          '<span class="q-num-badge">سؤال ' +
+          (index + 1) +
+          " / " +
+          QUESTIONS.length +
+          "</span>" +
+          '<span class="q-state-tag' +
+          (chosen ? " done" : "") +
+          '">' +
+          (chosen ? "تم الاختيار" : "لم يُجب بعد") +
+          "</span>" +
+          "</div>" +
+          '<div class="q-text-ar">' +
+          formatText(q.ar) +
+          "</div>" +
+          '<div class="q-text-en">' +
+          formatText(q.en) +
+          "</div>" +
+          codeHtml +
+          optionsHtml;
+
+        return card;
+      }
+
+      function renderQuiz() {
+        renderStatus();
+        questionsContainer.innerHTML = "";
+
+        if (state.viewMode === "single") {
+          const q = QUESTIONS[state.currentIndex];
+          questionsContainer.appendChild(buildQuestionCard(q, state.currentIndex));
+          singleActions.classList.remove("hidden");
+          allActions.classList.add("hidden");
+
+          prevBtn.disabled = state.currentIndex === 0;
+          const isLast = state.currentIndex === QUESTIONS.length - 1;
+          nextBtn.classList.toggle("hidden", isLast);
+          submitBtn.classList.toggle("hidden", !isLast);
+        } else {
+          QUESTIONS.forEach(function (q, idx) {
+            questionsContainer.appendChild(buildQuestionCard(q, idx));
+          });
+          singleActions.classList.add("hidden");
+          allActions.classList.remove("hidden");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        const btn = e.target.closest(".option-btn");
+        if (!btn || state.submitted) return;
+        const qid = Number(btn.getAttribute("data-qid"));
+        const oid = btn.getAttribute("data-oid");
+        state.answers[qid] = oid;
+
+        const card = document.getElementById("q-card-" + qid);
+        if (card) {
+          const allBtns = card.querySelectorAll(".option-btn");
+          allBtns.forEach(function (b) {
+            const selected = b.getAttribute("data-oid") === oid;
+            b.classList.toggle("selected", selected);
+            b.setAttribute("aria-pressed", selected ? "true" : "false");
+            const checkEl = b.querySelector(".option-check");
+            if (checkEl) {
+              checkEl.innerHTML = selected
+                ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                : "";
+            }
+          });
+          const tag = card.querySelector(".q-state-tag");
+          if (tag) {
+            tag.textContent = "تم الاختيار";
+            tag.classList.add("done");
+          }
+        }
+        renderStatus();
+      });
+
+      prevBtn.addEventListener("click", function () {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuiz();
+        }
+      });
+
+      nextBtn.addEventListener("click", function () {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          renderQuiz();
+        }
+      });
+
+      modeSingleBtn.addEventListener("click", function () {
+        state.viewMode = "single";
+        renderQuiz();
+      });
+
+      modeAllBtn.addEventListener("click", function () {
+        state.viewMode = "all";
+        renderQuiz();
+      });
+
+      function requestSubmit() {
+        const total = QUESTIONS.length;
+        const answered = Object.keys(state.answers).length;
+        const missing = total - answered;
+
+        if (missing > 0) {
+          confirmDesc.textContent =
+            "لديك " +
+            missing +
+            " سؤال غير مُجاب عنه من أصل " +
+            total +
+            ". بمجرد التسليم سيتم قفل الاختبار وعرض النتيجة النهائية، هل تريد المتابعة؟";
+        } else {
+          confirmDesc.textContent =
+            "لقد أجبت عن جميع الأسئلة (" +
+            total +
+            " / " +
+            total +
+            "). هل تريد تسليم الاختبار الآن وعرض النتيجة النهائية؟";
+        }
+        confirmModal.classList.add("open");
+      }
+
+      submitBtn.addEventListener("click", requestSubmit);
+      submitAllBtn.addEventListener("click", requestSubmit);
+
+      confirmCancelBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+      });
+
+      confirmOkBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        finalizeQuiz(true);
+      });
+
+      function finalizeQuiz(playCelebrate) {
+        state.submitted = true;
+        saveCompletedState();
+
+        quizSection.classList.add("hidden");
+        resultsSection.classList.remove("hidden");
+
+        const total = QUESTIONS.length;
+        let correctCount = 0;
+
+        QUESTIONS.forEach(function (q) {
+          if (state.answers[q.id] === q.correct) {
+            correctCount++;
+          }
+        });
+
+        const wrongCount = total - correctCount;
+        const pct = Math.round((correctCount / total) * 100);
+
+        statCorrect.textContent = String(correctCount);
+        statWrong.textContent = String(wrongCount);
+        statTotal.textContent = String(total);
+        scoreFraction.textContent = correctCount + " / " + total;
+        scorePercent.textContent = pct + "%";
+
+        let color = "#dc2626";
+        if (pct >= 85) {
+          color = "#059669";
+          resultTitle.textContent = "ممتاز! أداء رائع";
+          resultSub.textContent = "Excellent work! Great mastery of the lessons.";
+        } else if (pct >= 65) {
+          color = "#4f46e5";
+          resultTitle.textContent = "جيد جداً! يمكنك مراجعة الأخطاء أدناه";
+          resultSub.textContent = "Very good! Review your mistakes below.";
+        } else {
+          color = "#dc2626";
+          resultTitle.textContent = "تحتاج لمراجعة الدروس مرة أخرى";
+          resultSub.textContent = "Keep practicing! Review the correct answers below.";
+        }
+
+        const circumference = 2 * Math.PI * 65;
+        scoreCircle.style.stroke = color;
+        scoreCircle.style.strokeDasharray = String(circumference);
+        scoreCircle.style.strokeDashoffset = String(circumference);
+
+        requestAnimationFrame(function () {
+          const offset = circumference - (pct / 100) * circumference;
+          scoreCircle.style.strokeDashoffset = String(offset);
+        });
+
+        renderReviewList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (playCelebrate && pct >= 70) {
+          launchConfetti();
+        }
+      }
+
+      function renderReviewList() {
+        reviewContainer.innerHTML = "";
+
+        const filtered = QUESTIONS.filter(function (q) {
+          const isOk = state.answers[q.id] === q.correct;
+          if (state.filter === "wrong") return !isOk;
+          if (state.filter === "correct") return isOk;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          reviewContainer.innerHTML =
+            '<div class="empty-review">لا توجد أسئلة في هذا التصنيف / No questions in this filter.</div>';
+          return;
+        }
+
+        filtered.forEach(function (q) {
+          const qIndex = QUESTIONS.indexOf(q);
+          const userAnsId = state.answers[q.id];
+          const isOk = userAnsId === q.correct;
+          const userOpt = q.options.find(function (o) { return o.id === userAnsId; });
+          const correctOpt = q.options.find(function (o) { return o.id === q.correct; });
+
+          const card = document.createElement("article");
+          card.className = "review-card " + (isOk ? "is-correct" : "is-wrong");
+
+          const userAnswerHtml = userOpt
+            ? '<div class="option-ar">' +
+              formatText(userOpt.ar) +
+              '</div><div class="option-en">' +
+              formatText(userOpt.en) +
+              "</div>"
+            : '<div class="option-ar">لم يتم اختيار إجابة</div><div class="option-en">No answer selected</div>';
+
+          const correctBlockHtml = !isOk && correctOpt
+            ? '<div class="ans-row correct-box">' +
+              '<div class="ans-label">الإجابة الصحيحة / Correct Answer</div>' +
+              '<div class="option-ar">' +
+              formatText(correctOpt.ar) +
+              "</div>" +
+              '<div class="option-en">' +
+              formatText(correctOpt.en) +
+              "</div>" +
+              "</div>"
+            : "";
+
+          const codeHtml = q.code
+            ? '<pre class="q-code-box">' + escapeHtml(q.code) + "</pre>"
+            : "";
+
+          card.innerHTML =
+            '<div class="q-head">' +
+            '<span class="q-num-badge">سؤال ' +
+            (qIndex + 1) +
+            "</span>" +
+            '<span class="review-badge ' +
+            (isOk ? "ok" : "err") +
+            '">' +
+            (isOk ? "إجابة صحيحة ✓" : "إجابة خاطئة ✕") +
+            "</span>" +
+            "</div>" +
+            '<div class="q-text-ar">' +
+            formatText(q.ar) +
+            "</div>" +
+            '<div class="q-text-en">' +
+            formatText(q.en) +
+            "</div>" +
+            codeHtml +
+            '<div class="answer-compare">' +
+            '<div class="ans-row ' +
+            (isOk ? "correct-box" : "wrong-box") +
+            '">' +
+            '<div class="ans-label">إجابتك / Your Answer</div>' +
+            userAnswerHtml +
+            "</div>" +
+            correctBlockHtml +
+            "</div>" +
+            '<div class="explain-box">' +
+            "<div><strong>التوضيح:</strong> " +
+            formatText(q.expAr) +
+            "</div>" +
+            '<div class="explain-en">' +
+            formatText(q.expEn) +
+            "</div>" +
+            "</div>";
+
+          reviewContainer.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".filter-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state.filter = tab.getAttribute("data-filter");
+          document.querySelectorAll(".filter-tab").forEach(function (t) {
+            t.classList.toggle("active", t === tab);
+          });
+          renderReviewList();
+        });
+      });
+
+      unlockOpenBtn.addEventListener("click", function () {
+        unlockCodeInput.value = "";
+        unlockError.textContent = "";
+        unlockModal.classList.add("open");
+        unlockCodeInput.focus();
+      });
+
+      unlockCancelBtn.addEventListener("click", function () {
+        unlockModal.classList.remove("open");
+      });
+
+      function attemptUnlock() {
+        if (unlockCodeInput.value.trim() === INSTRUCTOR_PIN) {
+          clearSavedState();
+          state = {
+            currentIndex: 0,
+            viewMode: "single",
+            answers: {},
+            submitted: false,
+            filter: "all"
+          };
+          unlockModal.classList.remove("open");
+          resultsSection.classList.add("hidden");
+          quizSection.classList.remove("hidden");
+          document.querySelectorAll(".filter-tab").forEach(function (t) {
+            t.classList.toggle("active", t.getAttribute("data-filter") === "all");
+          });
+          renderQuiz();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          unlockError.textContent = "رمز المعلم غير صحيح / Incorrect PIN";
+        }
+      }
+
+      unlockConfirmBtn.addEventListener("click", attemptUnlock);
+      unlockCodeInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") attemptUnlock();
+      });
+
+      let confettiAnimId = null;
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899"];
+        const pieces = [];
+        for (let i = 0; i < 85; i++) {
+          pieces.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 180,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2.5 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.2,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+        let frames = 0;
+        function tick() {
+          frames++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = 0;
+          pieces.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (frames > 95) p.life -= 0.02;
+            if (p.life > 0 && p.y < canvas.height + 30) {
+              alive++;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            }
+          });
+          if (alive > 0 && frames < 180) {
+            confettiAnimId = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiAnimId = null;
+          }
+        }
+        confettiAnimId = requestAnimationFrame(tick);
+      }
+
+      const saved = loadSavedState();
+      if (saved && saved.submitted) {
+        state.answers = saved.answers || {};
+        finalizeQuiz(false);
+      } else {
+        renderQuiz();
+      }
+    })();
+  </script>
+</body>
+</html>
