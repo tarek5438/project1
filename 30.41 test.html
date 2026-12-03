@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .start-card {
+      max-width: 600px;
+      margin: 28px auto;
+      text-align: center;
+    }
+
+    .start-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .start-title {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .start-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .info-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-label .en-label {
+      direction: ltr;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.02rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, opacity 0.18s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .q-topic {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-text-ar {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .q-text-en {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 16px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      border: 1px solid #1e293b;
+      white-space: pre;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      font-family: inherit;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .opt-ar {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .opt-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Question Map Grid */
+    .q-map-card {
+      padding: 18px 20px;
+    }
+
+    .q-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 7px;
+    }
+
+    .q-dot {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .q-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .q-dot.answered {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    /* Result Screen */
+    .lock-banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-box.stat-good .stat-value {
+      color: var(--success);
+    }
+
+    .stat-box.stat-bad .stat-value {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mistakes-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--danger);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .ans-row {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .ans-wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .ans-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .ans-explain {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .unlock-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .unlock-link:hover {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+      .app-header {
+        padding: 16px 18px;
+      }
+      .app-header h1 {
+        font-size: 1.45rem;
+      }
+      .q-text-ar {
+        font-size: 1.06rem;
+      }
+      .q-text-en {
+        font-size: 0.96rem;
+      }
+      .code-block {
+        font-size: 0.84rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>اختبار</h1>
+      <div class="header-meta" id="headerMeta">
+        <span class="pill" id="headerStudent" style="display:none;"></span>
+        <span class="pill" id="headerCount">50 سؤال | 50 Questions</span>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-card">
+      <div class="start-icon">📝</div>
+      <h2 class="start-title">تسجيل بيانات الطالب قبل البدء</h2>
+      <p class="start-sub" dir="ltr">Enter your name to begin the exam</p>
+
+      <div class="info-badges">
+        <span class="info-badge">50 سؤال اختيار من متعدد</span>
+        <span class="info-badge">عربي + English</span>
+        <span class="info-badge">محاولة واحدة فقط</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="studentNameInput">
+          <span>اسم الطالب:</span>
+          <span class="en-label">Student Name</span>
+        </label>
+        <input type="text" id="studentNameInput" class="text-input" placeholder="اكتب اسمك الثلاثي هنا... / Write your full name..." autocomplete="off">
+      </div>
+
+      <div id="startError" class="error-msg hidden">يرجى كتابة اسم الطالب أولاً قبل بدء الاختبار. / Please enter your name before starting.</div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-full">ابدأ الاختبار | Start Exam</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressText">السؤال 1 من 50</span>
+            <span id="answeredText">تمت الإجابة على 0 من 50</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 2%;"></div>
+          </div>
+        </div>
+
+        <div class="q-header">
+          <span class="q-badge" id="qNumberBadge">سؤال 1 | Q1</span>
+          <span class="q-topic" id="qTopicBadge">Tkinter</span>
+        </div>
+
+        <div class="q-text-ar" id="qTextAr"></div>
+        <div class="q-text-en" id="qTextEn"></div>
+        <pre class="code-block hidden" id="qCode"></pre>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="nav-bar">
+          <button type="button" id="prevBtn" class="btn btn-secondary">السابق | Previous</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="nextBtn" class="btn btn-primary">التالي | Next</button>
+            <button type="button" id="submitExamBtn" class="btn btn-success">تسليم الاختبار | Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card q-map-card">
+        <div class="q-map-header">
+          <span>خريطة الأسئلة | Question Navigator</span>
+          <span>الأزرق الفاتح = تمت الإجابة | Light blue = Answered</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <!-- RESULT / LOCKED SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="lock-banner">
+          <span>🔒 تم تسليم الاختبار وإغلاقه — لا يمكن إعادة المحاولة مرة أخرى.</span>
+          <span dir="ltr">Exam submitted &amp; locked — Retake disabled.</span>
+        </div>
+
+        <h2 style="font-size:1.35rem; margin-bottom:4px;" id="resStudentName"></h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;" id="resTimestamp"></p>
+
+        <div class="score-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="resScore">0 / 50</div>
+            <div class="stat-label">الدرجة النهائية | Final Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="resPercent">0%</div>
+            <div class="stat-label">النسبة المئوية | Percentage</div>
+          </div>
+          <div class="stat-box stat-good">
+            <div class="stat-value" id="resCorrect">0</div>
+            <div class="stat-label">إجابات صحيحة | Correct</div>
+          </div>
+          <div class="stat-box stat-bad">
+            <div class="stat-value" id="resWrong">0</div>
+            <div class="stat-label">إجابات خاطئة | Incorrect</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mistakes-heading">
+          <span>مراجعة الأسئلة الخاطئة والإجابات الصحيحة</span>
+          <span dir="ltr" style="font-size:0.95rem; color:var(--text-muted);">Wrong Questions &amp; Correct Answers</span>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONFIRM SUBMIT MODAL -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">تأكيد تسليم الاختبار | Confirm Submission</div>
+      <div class="modal-body" id="submitModalText"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">رجوع | Back</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-success">تأكيد التسليم | Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR UNLOCK MODAL -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">إعادة فتح الاختبار (للمعلم فقط) | Instructor Unlock</div>
+      <div class="modal-body">
+        أدخل رمز المعلم لمسح نتيجة هذا الجهاز والسماح لطالب جديد بالاختبار.<br>
+        <span dir="ltr" style="display:inline-block; margin-top:4px;">Enter the instructor PIN to reset this device.</span>
+      </div>
+      <div class="form-group">
+        <input type="password" id="unlockPinInput" class="text-input" placeholder="رمز المعلم / Instructor PIN" autocomplete="off">
+      </div>
+      <div id="unlockError" class="error-msg hidden">رمز المعلم غير صحيح. / Incorrect PIN.</div>
+      <div class="modal-actions">
+        <button type="button" id="cancelUnlockBtn" class="btn btn-secondary">إلغاء | Cancel</button>
+        <button type="button" id="confirmUnlockBtn" class="btn btn-danger">فتح الاختبار | Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <button type="button" id="openUnlockBtn" class="unlock-link">إعدادات المعلم | Instructor Reset</button>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tkinter_exam_50q_locked_v1';
+      const INSTRUCTOR_PIN = '2026';
+
+      const QUESTIONS = [
+        // --- Part 1: Tkinter Basics (main.py) ---
+        {
+          id: 1,
+          topic: 'Tkinter Basics',
+          ar: 'ما وظيفة السطر التالي في بداية برنامج بايثون؟',
+          en: 'What is the purpose of the following line at the start of a Python program?',
+          code: 'from tkinter import *',
+          options: [
+            { ar: 'استيراد جميع أدوات مكتبة tkinter للواجهات الرسومية', en: 'Import all GUI tools from the tkinter library' },
+            { ar: 'حذف جميع الملفات المؤقتة في مشروع بايثون', en: 'Delete all temporary files in the Python project' },
+            { ar: 'إنشاء قاعدة بيانات جديدة لتخزين الأرقام', en: 'Create a new database to store numbers' },
+            { ar: 'تشغيل المتصفح وفتح صفحة ويب جديدة', en: 'Launch the browser and open a new web page' }
+          ],
+          correct: 0,
+          explainAr: 'السطر from tkinter import * يستورد أدوات مكتبة Tkinter لبناء الواجهات الرسومية.',
+          explainEn: 'from tkinter import * imports the Tkinter widgets and tools used to build GUIs.'
+        },
+        {
+          id: 2,
+          topic: 'Tkinter Basics',
+          ar: 'ماذا يُنشئ السطر التالي في الكود؟',
+          en: 'What does the following line of code create?',
+          code: 'tk = Tk()',
+          options: [
+            { ar: 'زراً قابلاً للضغط داخل الشاشة', en: 'A clickable button inside the screen' },
+            { ar: 'النافذة الرئيسية للبرنامج الرسومي', en: 'The main window of the GUI application' },
+            { ar: 'مربع إدخال نصي لكتابة البيانات', en: 'A text entry box for typing data' },
+            { ar: 'قائمة منسدلة لاختيار الألوان', en: 'A dropdown list for picking colors' }
+          ],
+          correct: 1,
+          explainAr: 'الدالة Tk() تقوم بإنشاء النافذة الرئيسية للبرنامج.',
+          explainEn: 'Tk() creates the main root window of the application.'
+        },
+        {
+          id: 3,
+          topic: 'Tkinter Basics',
+          ar: 'ما فائدة الأمر tk.mainloop() في نهاية البرنامج؟',
+          en: 'What is the purpose of tk.mainloop() at the end of the program?',
+          code: 'tk = Tk()\n# ... widgets ...\ntk.mainloop()',
+          options: [
+            { ar: 'إغلاق النافذة تلقائياً بعد ثانية واحدة', en: 'Close the window automatically after one second' },
+            { ar: 'مسح جميع العناصر المرسومة على الشاشة', en: 'Clear all widgets drawn on the screen' },
+            { ar: 'إبقاء النافذة مفتوحة وتستجيب لأحداث المستخدم', en: 'Keep the window open and responsive to user events' },
+            { ar: 'حفظ الكود البرمجي في ملف نصي جديد', en: 'Save the source code into a new text file' }
+          ],
+          correct: 2,
+          explainAr: 'tk.mainloop() تشغل حلقة الأحداث لإبقاء النافذة مفتوحة ومستجيبة للنقرات.',
+          explainEn: 'tk.mainloop() runs the event loop so the window stays open and responds to user actions.'
+        },
+        {
+          id: 4,
+          topic: 'Tkinter Basics',
+          ar: 'في الكود التالي، ماذا تضيف الخصائص padx=50 و pady=50 للنافذة؟',
+          en: 'In the following code, what do padx=50 and pady=50 add to the window?',
+          code: 'tk = Tk()\ntk.config(padx=50, pady=50)',
+          options: [
+            { ar: 'تغيير لون الخط إلى اللون الأزرق الغامق', en: 'Change the font color to dark blue' },
+            { ar: 'إضافة خمسين زراً جديداً داخل النافذة', en: 'Add fifty new buttons inside the window' },
+            { ar: 'تحديد سرعة تحرك المؤشر على الشاشة', en: 'Set the mouse cursor movement speed' },
+            { ar: 'مسافة داخلية (هوامش) أفقية ورأسية حول العناصر', en: 'Horizontal and vertical internal padding around widgets' }
+          ],
+          correct: 3,
+          explainAr: 'padx تضيف هامشاً داخلياً أفقياً (يمين ويسار) و pady تضيف هامشاً داخلياً رأسياً (أعلى وأسفل).',
+          explainEn: 'padx adds horizontal padding and pady adds vertical padding inside the window.'
+        },
+        {
+          id: 5,
+          topic: 'Tkinter Basics',
+          ar: 'أي أداة (Widget) في Tkinter تُستخدم لعرض نص ثابت على الشاشة كما في الكود؟',
+          en: 'Which Tkinter widget is used to display static text on the screen as shown?',
+          code: "l = Label(text='Welcome', font=('Comic Sans MS', 50, 'bold'))\nl.pack()",
+          options: [
+            { ar: 'Label', en: 'Label' },
+            { ar: 'Entry', en: 'Entry' },
+            { ar: 'Button', en: 'Button' },
+            { ar: 'Canvas', en: 'Canvas' }
+          ],
+          correct: 0,
+          explainAr: 'الأداة Label تُستخدم لعرض النصوص الثابتة أو العناوين في النافذة.',
+          explainEn: 'The Label widget displays static text or titles inside the window.'
+        },
+        {
+          id: 6,
+          topic: 'Tkinter Basics',
+          ar: 'في الكود التالي، ماذا يمثل الرقم 50 داخل الخاصية font؟',
+          en: 'In the following code, what does the number 50 represent inside the font option?',
+          code: "l = Label(text='Welcome', font=('Comic Sans MS', 50, 'bold'))",
+          options: [
+            { ar: 'عرض النافذة الكلي بالبكسل', en: 'Total window width in pixels' },
+            { ar: 'حجم الخط المستخدم في النص', en: 'The font size of the text' },
+            { ar: 'عدد الحروف المسموح بكتابتها', en: 'Maximum number of allowed characters' },
+            { ar: 'درجة شفافية اللون الخلفي', en: 'Opacity level of the background color' }
+          ],
+          correct: 1,
+          explainAr: 'الترتيب في font هو (اسم الخط، حجم الخط، نمط الخط)، لذا 50 هو حجم الخط.',
+          explainEn: 'The font tuple format is (family, size, style), so 50 is the font size.'
+        },
+        {
+          id: 7,
+          topic: 'Tkinter Basics',
+          ar: 'ما وظيفة الأمر b.pack() في الكود التالي؟',
+          en: 'What does b.pack() do in the following code?',
+          code: "b = Button(text='Click', font=('Comic Sans MS', 30, 'bold'))\nb.pack()",
+          options: [
+            { ar: 'إخفاء الزر نهائياً من النافذة', en: 'Hide the button permanently from the window' },
+            { ar: 'تغيير نص الزر إلى كلمة جديدة', en: 'Change the button text to a new word' },
+            { ar: 'إظهار الزر وترتيبه داخل النافذة', en: 'Display and place the button inside the window' },
+            { ar: 'تعطيل الزر ومنع الضغط عليه', en: 'Disable the button to prevent clicking' }
+          ],
+          correct: 2,
+          explainAr: 'الدالة pack() هي مدير تخطيط يضع الأداة ويظهرها داخل النافذة.',
+          explainEn: 'pack() is a geometry manager that places and displays the widget in the window.'
+        },
+        {
+          id: 8,
+          topic: 'Tkinter Basics',
+          ar: 'عند تشغيل الكود التالي، كيف سيظهر الزر Click والنص Welcome؟',
+          en: 'When running the following code, how will the Click button and Welcome label appear?',
+          code: "b = Button(text='Click')\nb.pack()\nl = Label(text='Welcome')\nl.pack()",
+          options: [
+            { ar: 'يظهر النص Welcome فوق الزر Click', en: 'Welcome appears above the Click button' },
+            { ar: 'يظهر الزر والنص فوق بعضهما تماماً', en: 'The button and label overlap completely' },
+            { ar: 'يظهر النص Welcome فقط ويختفي الزر', en: 'Only Welcome appears and the button disappears' },
+            { ar: 'يظهر الزر Click في الأعلى وتحته النص Welcome', en: 'The Click button appears on top and Welcome below it' }
+          ],
+          correct: 3,
+          explainAr: 'الأمر pack() يرتب العناصر من الأعلى للأسفل حسب ترتيب استدعائها، لذا الزر أولاً ثم النص.',
+          explainEn: 'pack() stacks widgets top-to-bottom in the order called, so Click is above Welcome.'
+        },
+
+        // --- Part 2: Simple Calculator (simple calculator.py) ---
+        {
+          id: 9,
+          topic: 'Simple Calculator',
+          ar: 'ما وظيفة الأداة Entry في الكود التالي؟',
+          en: 'What is the purpose of the Entry widget in the following code?',
+          code: "e1 = Entry(font=('Comic Sans MS', 30, 'bold'), width=7)",
+          options: [
+            { ar: 'مربع نصي يسمح للمستخدم بكتابة قيمة فيه', en: 'A text box that allows the user to type input' },
+            { ar: 'زر لتنفيذ عملية الجمع عند الضغط عليه', en: 'A button that runs addition when clicked' },
+            { ar: 'عنوان ثابت لا يمكن للمستخدم تعديله', en: 'A static heading the user cannot edit' },
+            { ar: 'لوحة رسم لعرض الصور والأشكال الهندسية', en: 'A drawing area to display images and shapes' }
+          ],
+          correct: 0,
+          explainAr: 'الأداة Entry تُنشئ مربع إدخال من سطر واحد لكتابة المستخدم.',
+          explainEn: 'Entry creates a single-line text input box for the user.'
+        },
+        {
+          id: 10,
+          topic: 'Simple Calculator',
+          ar: 'ماذا تُرجع الدالة e1.get() في برنامج الآلة الحاسبة؟',
+          en: 'What does e1.get() return in the calculator program?',
+          code: 'val = e1.get()',
+          options: [
+            { ar: 'عرض مربع الإدخال e1 بالبكسل', en: 'The pixel width of the Entry widget e1' },
+            { ar: 'النص الذي كتبه المستخدم داخل المربع e1', en: 'The text typed by the user inside e1' },
+            { ar: 'رقم الصف الموجود فيه المربع e1', en: 'The row number where e1 is placed' },
+            { ar: 'لون الخلفية الخاص بالمربع e1', en: 'The background color of e1' }
+          ],
+          correct: 1,
+          explainAr: 'الدالة get() تقرأ وتُرجع النص المكتوب داخل مربع الإدخال Entry كسلسلة نصية.',
+          explainEn: 'get() retrieves the text currently entered inside the Entry widget as a string.'
+        },
+        {
+          id: 11,
+          topic: 'Simple Calculator',
+          ar: 'لماذا استخدمنا الدالة int() مع e1.get() و e2.get() في الكود التالي؟',
+          en: 'Why did we use int() with e1.get() and e2.get() in the following code?',
+          code: 'def plus():\n    result = int(e1.get()) + int(e2.get())\n    answer.config(text=result)',
+          options: [
+            { ar: 'لأن e1.get() تُرجع لوناً وليس رقماً', en: 'Because e1.get() returns a color instead of a number' },
+            { ar: 'لتكبير حجم الخط داخل مربع الإدخال', en: 'To increase the font size inside the input box' },
+            { ar: 'لتحويل النص إلى عدد صحيح حتى تتم عملية الجمع الحسابي', en: 'To convert text into an integer for arithmetic addition' },
+            { ar: 'لمسح النص المكتوب داخل المربعين تلقائياً', en: 'To automatically clear the text inside both boxes' }
+          ],
+          correct: 2,
+          explainAr: 'e1.get() تُرجع نصاً (str)، لذا نحوله إلى int لجمعه حسابياً بدلاً من دمج النصوص.',
+          explainEn: 'e1.get() returns a string; converting to int performs math addition instead of string concatenation.'
+        },
+        {
+          id: 12,
+          topic: 'Simple Calculator',
+          ar: 'في الكود التالي، إذا كتب المستخدم 8 في e1 و 5 في e2 ثم ضغط على زر +، ماذا سيعرض answer؟',
+          en: 'In the following code, if the user types 8 in e1 and 5 in e2 then clicks +, what will answer display?',
+          code: 'def plus():\n    result = int(e1.get()) + int(e2.get())\n    answer.config(text=result)',
+          options: [
+            { ar: '85', en: '85' },
+            { ar: '3', en: '3' },
+            { ar: '40', en: '40' },
+            { ar: '13', en: '13' }
+          ],
+          correct: 3,
+          explainAr: 'int("8") + int("5") يساوي 13، ويتم تحديث نص answer ليصبح 13.',
+          explainEn: 'int("8") + int("5") equals 13, which updates the answer label.'
+        },
+        {
+          id: 13,
+          topic: 'Simple Calculator',
+          ar: 'ما وظيفة السطر answer.config(text=result)؟',
+          en: 'What does the line answer.config(text=result) do?',
+          code: 'answer.config(text=result)',
+          options: [
+            { ar: 'تحديث النص المعروض في answer ليُظهر قيمة result', en: 'Update the text shown in answer to display result' },
+            { ar: 'إنشاء نافذة جديدة تماماً لعرض النتيجة', en: 'Create a brand-new window to show the result' },
+            { ar: 'حذف الأداة answer من الشبكة نهائياً', en: 'Delete the answer widget from the grid permanently' },
+            { ar: 'طباعة قيمة result في ملف خارجي فقط', en: 'Write the value of result to an external file only' }
+          ],
+          correct: 0,
+          explainAr: 'الدالة config() تُعدّل خصائص أداة موجودة، وهنا تُحدّث النص المعروض في Label.',
+          explainEn: 'config() modifies properties of an existing widget—here updating the Label text.'
+        },
+        {
+          id: 14,
+          topic: 'Simple Calculator',
+          ar: 'في السطر التالي، ماذا تفعل الخاصية columnspan=4؟',
+          en: 'In the following line, what does columnspan=4 do?',
+          code: 'title.grid(row=0, column=0, columnspan=4)',
+          options: [
+            { ar: 'تكرار العنوان أربع مرات متتالية', en: 'Repeat the title four times in a row' },
+            { ar: 'جعل العنوان يمتد عبر 4 أعمدة في الشبكة', en: 'Make the title stretch across 4 grid columns' },
+            { ar: 'وضع العنوان في الصف الرابع فقط', en: 'Place the title in the fourth row only' },
+            { ar: 'تغيير عدد صفوف النافذة إلى 4 صفوف', en: 'Change the total window rows to 4' }
+          ],
+          correct: 1,
+          explainAr: 'columnspan=4 تجعل العنصر يشغل عرض 4 أعمدة متجاورة في تخطيط grid.',
+          explainEn: 'columnspan=4 spans the widget across 4 adjacent columns in the grid layout.'
+        },
+        {
+          id: 15,
+          topic: 'Simple Calculator',
+          ar: 'ماذا تحدد الخاصية command=plus في الكود التالي؟',
+          en: 'What does command=plus specify in the following code?',
+          code: "b_plus = Button(text='+', font=('Comic Sans MS', 30, 'bold'), command=plus)",
+          options: [
+            { ar: 'لون الزر عندما يمر الفأرة فوقه', en: 'The button color when the mouse hovers over it' },
+            { ar: 'النص الذي يظهر فوق الزر للمستخدم', en: 'The label text displayed on the button' },
+            { ar: 'الدالة التي سيتم استدعاؤها عند الضغط على الزر', en: 'The function to be called when the button is clicked' },
+            { ar: 'حجم الهامش الخارجي حول الزر', en: 'The outer margin size around the button' }
+          ],
+          correct: 2,
+          explainAr: 'الخاصية command تربط الزر بالدالة التي تنفذ عند النقر عليه.',
+          explainEn: 'The command option links the button to the function executed on click.'
+        },
+        {
+          id: 16,
+          topic: 'Simple Calculator',
+          ar: 'حسب الكود التالي، في أي صف وعمود يقع زر الضرب b_multiply؟',
+          en: 'According to the following code, in which row and column is b_multiply placed?',
+          code: "b_plus.grid(row=3, column=0)\nb_minus.grid(row=3, column=1)\nb_multiply.grid(row=3, column=2)\nb_divide.grid(row=3, column=3)",
+          options: [
+            { ar: 'الصف 2 والعمود 3', en: 'Row 2, Column 3' },
+            { ar: 'الصف 3 والعمود 1', en: 'Row 3, Column 1' },
+            { ar: 'الصف 3 والعمود 3', en: 'Row 3, Column 3' },
+            { ar: 'الصف 3 والعمود 2', en: 'Row 3, Column 2' }
+          ],
+          correct: 3,
+          explainAr: 'السطر b_multiply.grid(row=3, column=2) يضعه في الصف 3 والعمود 2.',
+          explainEn: 'b_multiply.grid(row=3, column=2) places it at row 3, column 2.'
+        },
+        {
+          id: 17,
+          topic: 'Simple Calculator',
+          ar: 'في دالة القسمة التالية، إذا أدخل المستخدم 10 في e1 و 2 في e2، ما القيمة المخزنة في result؟',
+          en: 'In the divide function below, if the user enters 10 in e1 and 2 in e2, what value is stored in result?',
+          code: 'def divide():\n    result = int(e1.get()) / int(e2.get())\n    answer.config(text=result)',
+          options: [
+            { ar: '5.0', en: '5.0' },
+            { ar: '20', en: '20' },
+            { ar: '8', en: '8' },
+            { ar: '0.2', en: '0.2' }
+          ],
+          correct: 0,
+          explainAr: 'عامل القسمة / في بايثون يُرجع دائماً عدداً عشرياً (float)، لذا 10 / 2 يساوي 5.0.',
+          explainEn: 'The / division operator in Python always returns a float, so 10 / 2 is 5.0.'
+        },
+        {
+          id: 18,
+          topic: 'Simple Calculator',
+          ar: 'ماذا تحدد الخاصية width=7 في مربع الإدخال التالي؟',
+          en: 'What does width=7 set in the following Entry widget?',
+          code: "e1 = Entry(font=('Comic Sans MS', 30, 'bold'), width=7)",
+          options: [
+            { ar: 'ارتفاع المربع بسبعة سطور', en: 'Height of the box in seven lines' },
+            { ar: 'عرض مربع الإدخال بحوالي 7 أحرف', en: 'Width of the input box (about 7 characters)' },
+            { ar: 'الرقم الافتراضي المكتوب داخل المربع', en: 'The default number typed inside the box' },
+            { ar: 'سُمك الإطار الخارجي للمربع', en: 'Thickness of the outer border' }
+          ],
+          correct: 1,
+          explainAr: 'الخاصية width في Entry تحدد عرض مربع الإدخال بوحدة عدد الأحرف تقريباً.',
+          explainEn: 'The width option on an Entry widget sets its width in characters.'
+        },
+
+        // --- Part 3: Dollar to Riyal (dollar_to_riyal.py) ---
+        {
+          id: 19,
+          topic: 'Dollar to Riyal',
+          ar: 'لماذا استخدمنا float(e.get()) بدلاً من int(e.get()) في محول العملات؟',
+          en: 'Why did we use float(e.get()) instead of int(e.get()) in the currency converter?',
+          code: 'def convert():\n    d = float(e.get())\n    r = d * 3.75\n    riyal.config(text=r)',
+          options: [
+            { ar: 'لأن int() لا تعمل داخل الدوال في بايثون', en: 'Because int() does not work inside functions' },
+            { ar: 'لأن float() تغيّر لون النص إلى الأخضر', en: 'Because float() changes the text color to green' },
+            { ar: 'للسماح للمستخدم بإدخال أرقام عشرية مثل 10.5 دولار', en: 'To allow the user to enter decimal numbers like 10.5' },
+            { ar: 'لإجبار المستخدم على كتابة حروف فقط', en: 'To force the user to type letters only' }
+          ],
+          correct: 2,
+          explainAr: 'الدالة float() تقبل الأعداد الصحيحة والعشرية مثل 10.5، بينما int() تسبب خطأ مع الكسور.',
+          explainEn: 'float() accepts both whole and decimal values like 10.5, whereas int() fails on decimals.'
+        },
+        {
+          id: 20,
+          topic: 'Dollar to Riyal',
+          ar: 'في الكود التالي، إذا أدخل المستخدم الرقم 10 في e وضغط Convert، ماذا سيظهر في riyal؟',
+          en: 'In the code below, if the user enters 10 in e and clicks Convert, what will appear in riyal?',
+          code: 'def convert():\n    d = float(e.get())\n    r = d * 3.75\n    riyal.config(text=r)',
+          options: [
+            { ar: '13.75', en: '13.75' },
+            { ar: '3.75', en: '3.75' },
+            { ar: '375.0', en: '375.0' },
+            { ar: '37.5', en: '37.5' }
+          ],
+          correct: 3,
+          explainAr: '10.0 * 3.75 يساوي 37.5.',
+          explainEn: '10.0 * 3.75 equals 37.5.'
+        },
+        {
+          id: 21,
+          topic: 'Dollar to Riyal',
+          ar: 'ماذا تغيّر الخاصية bg=\'lightgreen\' في زر التحويل التالي؟',
+          en: "What does bg='lightgreen' change on the convert button below?",
+          code: "convert_button = Button(text='Convert', bg='lightgreen', command=convert)",
+          options: [
+            { ar: 'لون خلفية الزر إلى الأخضر الفاتح', en: 'The button background color to light green' },
+            { ar: 'لون نص الزر إلى الأخضر الفاتح', en: 'The button text color to light green' },
+            { ar: 'لون خلفية النافذة بالكامل', en: 'The background color of the entire window' },
+            { ar: 'حجم الزر إلى الحجم الكبير', en: 'The size of the button to large' }
+          ],
+          correct: 0,
+          explainAr: 'bg هي اختصار background وتتحكم في لون خلفية الأداة.',
+          explainEn: 'bg stands for background and sets the widget background color.'
+        },
+        {
+          id: 22,
+          topic: 'Dollar to Riyal',
+          ar: 'ما تأثير الخاصية pady=40 داخل السطر التالي؟',
+          en: 'What is the effect of pady=40 inside the following line?',
+          code: 'convert_button.grid(row=2, column=0, columnspan=2, pady=40)',
+          options: [
+            { ar: 'إضافة مسافة أفقية يمين ويسار الزر', en: 'Add horizontal space to the left and right' },
+            { ar: 'إضافة مسافة رأسية أعلى وأسفل الزر', en: 'Add vertical space above and below the button' },
+            { ar: 'جعل عرض الزر 40 بكسل فقط', en: 'Make the button width 40 pixels only' },
+            { ar: 'تحريك الزر إلى الصف رقم 40', en: 'Move the button to row number 40' }
+          ],
+          correct: 1,
+          explainAr: 'pady داخل grid() تضيف مسافة خارجية رأسية (أعلى وأسفل العنصر).',
+          explainEn: 'pady inside grid() adds external vertical spacing above and below the widget.'
+        },
+        {
+          id: 23,
+          topic: 'Dollar to Riyal',
+          ar: 'في الكود التالي، ما النص الذي يظهر في riyal عند فتح البرنامج قبل الضغط على Convert؟',
+          en: 'In the code below, what text is shown in riyal when the app opens before clicking Convert?',
+          code: "riyal = Label(text='0', font=('Comic Sans MS', 30, 'bold'))\nriyal.grid(row=3, column=0)",
+          options: [
+            { ar: 'SAR', en: 'SAR' },
+            { ar: 'Dollar', en: 'Dollar' },
+            { ar: '0', en: '0' },
+            { ar: 'فارغ بدون نص', en: 'Empty with no text' }
+          ],
+          correct: 2,
+          explainAr: 'القيمة الابتدائية للخاصية text في riyal هي \'0\'.',
+          explainEn: "The initial value of the text property on riyal is '0'."
+        },
+        {
+          id: 24,
+          topic: 'Dollar to Riyal',
+          ar: 'كيف سيتم ترتيب مربع الإدخال e وعلامة الدولار dollar في النافذة حسب الكود التالي؟',
+          en: 'How will the entry e and the dollar label be positioned according to the code below?',
+          code: "e = Entry(font=('Comic Sans MS', 30, 'bold'), width=10)\ne.grid(row=1, column=0)\ndollar = Label(text='$', font=('Comic Sans MS', 30, 'bold'))\ndollar.grid(row=1, column=1)",
+          options: [
+            { ar: 'تحت بعضهما في عمود واحد', en: 'Stacked vertically in one column' },
+            { ar: 'في صفين مختلفين تماماً', en: 'In two completely different rows' },
+            { ar: 'علامة الدولار فوق مربع الإدخال', en: 'The dollar sign on top of the entry' },
+            { ar: 'بجانب بعضهما في نفس الصف (row=1)', en: 'Side by side in the same row (row=1)' }
+          ],
+          correct: 3,
+          explainAr: 'كلاهما في row=1 ولكن في عمودين متجاورين (column=0 و column=1)، فيظهران بجانب بعضهما.',
+          explainEn: 'Both share row=1 with adjacent columns (0 and 1), placing them side by side.'
+        },
+        {
+          id: 25,
+          topic: 'Dollar to Riyal',
+          ar: 'في الكود التالي، ما موقع الأداة riyal_sign في الشبكة؟',
+          en: 'In the code below, where is riyal_sign placed in the grid?',
+          code: "riyal_sign = Label(text='SAR', font=('Comic Sans MS', 30, 'bold'))\nriyal_sign.grid(row=3, column=1)",
+          options: [
+            { ar: 'الصف 3 والعمود 1', en: 'Row 3, Column 1' },
+            { ar: 'الصف 1 والعمود 3', en: 'Row 1, Column 3' },
+            { ar: 'الصف 3 والعمود 0', en: 'Row 3, Column 0' },
+            { ar: 'الصف 2 والعمود 1', en: 'Row 2, Column 1' }
+          ],
+          correct: 0,
+          explainAr: 'السطر riyal_sign.grid(row=3, column=1) يضعها في الصف 3 والعمود 1.',
+          explainEn: 'riyal_sign.grid(row=3, column=1) places it at row 3, column 1.'
+        },
+        {
+          id: 26,
+          topic: 'Dollar to Riyal',
+          ar: 'لماذا نكتب command=convert بدون أقواس () في السطر التالي؟',
+          en: 'Why do we write command=convert without parentheses () in the line below?',
+          code: "convert_button = Button(text='Convert', command=convert)",
+          options: [
+            { ar: 'لأن بايثون لا تسمح باستخدام الأقواس مطلقاً', en: 'Because Python never allows parentheses' },
+            { ar: 'حتى تُنفذ الدالة عند الضغط فقط وليس فور إنشاء الزر', en: 'So the function runs only when clicked, not at creation' },
+            { ar: 'لأن الدالة convert تحتاج خمسة متغيرات', en: 'Because convert requires five parameters' },
+            { ar: 'لجعل الزر يضغط على نفسه تلقائياً', en: 'To make the button click itself automatically' }
+          ],
+          correct: 1,
+          explainAr: 'كتابة convert() بالأقواس تشغّل الدالة فوراً عند تشغيل البرنامج، أما بدون أقواس فتُشغّل عند النقر.',
+          explainEn: 'Adding () executes the function immediately on startup; omitting () passes it to run on click.'
+        },
+
+        // --- Part 4: Stop Watch (main1.py) ---
+        {
+          id: 27,
+          topic: 'Stop Watch',
+          ar: 'ما وظيفة الأداة Canvas في برنامج ساعة الإيقاف (Stop Watch)؟',
+          en: 'What is the role of the Canvas widget in the Stop Watch program?',
+          code: "c = Canvas(width=270, height=300, highlightthickness=0, bg='lightblue')",
+          options: [
+            { ar: 'كتابة المعادلات الرياضية وحسابها تلقائياً', en: 'Writing and evaluating math equations automatically' },
+            { ar: 'قراءة النصوص التي يدخلها المستخدم من لوحة المفاتيح', en: 'Reading text typed by the user from the keyboard' },
+            { ar: 'لوحة لعرض الصور ورسم النصوص فوقها بإحداثيات محددة', en: 'An area to display images and draw text at coordinates' },
+            { ar: 'إرسال البيانات عبر الإنترنت إلى الخادم', en: 'Sending data over the internet to a server' }
+          ],
+          correct: 2,
+          explainAr: 'الأداة Canvas تسمح بوضع صورة التفاحة ورسم نص المؤقت فوقها بإحداثيات (x, y).',
+          explainEn: 'Canvas lets you layer the apple image and draw the timer text on top at (x, y) coordinates.'
+        },
+        {
+          id: 28,
+          topic: 'Stop Watch',
+          ar: 'ما وظيفة السطر التالي في برنامج ساعة الإيقاف؟',
+          en: 'What does the following line do in the Stop Watch program?',
+          code: "img = PhotoImage(file='python2/Stop_Watch/apple-95-270x300.png')",
+          options: [
+            { ar: 'حذف ملف الصورة من جهاز الحاسوب', en: 'Delete the image file from the computer' },
+            { ar: 'تحويل الصورة إلى ملف نصي', en: 'Convert the image into a text file' },
+            { ar: 'تغيير اسم مجلد المشروع', en: 'Rename the project folder' },
+            { ar: 'تحميل ملف الصورة لتتمكن Tkinter من عرضه', en: 'Load the image file so Tkinter can display it' }
+          ],
+          correct: 3,
+          explainAr: 'PhotoImage تقوم بتحميل صورة PNG أو GIF في الذاكرة لعرضها داخل Tkinter.',
+          explainEn: 'PhotoImage loads an image file into memory so it can be displayed in Tkinter.'
+        },
+        {
+          id: 29,
+          topic: 'Stop Watch',
+          ar: 'في السطر التالي، ماذا يمثل الرقمان 135 و 150؟',
+          en: 'In the line below, what do the numbers 135 and 150 represent?',
+          code: 'c.create_image(135, 150, image=img)',
+          options: [
+            { ar: 'إحداثيات (x, y) لموضع الصورة داخل الـ Canvas', en: 'The (x, y) coordinates for placing the image on Canvas' },
+            { ar: 'عرض الصورة وارتفاعها الجديد بالبكسل', en: 'The new width and height of the image in pixels' },
+            { ar: 'عدد الدقائق والثواني في ساعة الإيقاف', en: 'The number of minutes and seconds in the stopwatch' },
+            { ar: 'رقم الصف والعمود في الشبكة', en: 'The row and column numbers in the grid' }
+          ],
+          correct: 0,
+          explainAr: '135 هو الإحداثي الأفقي x و 150 هو الإحداثي الرأسي y لمركز الصورة على الـ Canvas.',
+          explainEn: '135 is the x-coordinate and 150 is the y-coordinate of the image center on the Canvas.'
+        },
+        {
+          id: 30,
+          topic: 'Stop Watch',
+          ar: 'في السطر التالي، ماذا تحدد الخاصية fill=\'white\'؟',
+          en: "In the line below, what does fill='white' specify?",
+          code: "t = c.create_text(135, 160, text='00:00', font=('Comic Sans MS', 30, 'bold'), fill='white')",
+          options: [
+            { ar: 'لون خلفية الـ Canvas بالكامل', en: 'Background color of the entire Canvas' },
+            { ar: 'لون النص \'00:00\' المرسوم على الـ Canvas', en: "The color of the '00:00' text drawn on the Canvas" },
+            { ar: 'ملء النافذة بأزرار بيضاء', en: 'Filling the window with white buttons' },
+            { ar: 'مسح النص بعد ثانية واحدة', en: 'Erasing the text after one second' }
+          ],
+          correct: 1,
+          explainAr: 'الخاصية fill في create_text تحدد لون النص المرسوم على Canvas.',
+          explainEn: 'In create_text, fill sets the color of the drawn text.'
+        },
+        {
+          id: 31,
+          topic: 'Stop Watch',
+          ar: 'ما وظيفة الأمر c.itemconfig() في السطر التالي؟',
+          en: 'What is the purpose of c.itemconfig() in the line below?',
+          code: "c.itemconfig(t, text=f'{minutes}:{seconds}')",
+          options: [
+            { ar: 'إضافة عنصر نصي جديد فوق النص القديم', en: 'Add a brand-new text item over the old one' },
+            { ar: 'إيقاف النافذة عن العمل تماماً', en: 'Stop the entire window from running' },
+            { ar: 'تحديث خصائص عنصر موجود على Canvas مثل النص المعروض', en: 'Update properties of an existing Canvas item like its text' },
+            { ar: 'تغيير حجم صورة التفاحة تلقائياً', en: 'Automatically resize the apple image' }
+          ],
+          correct: 2,
+          explainAr: 'c.itemconfig(t, text=...) تقوم بتحديث النص الموجود في العنصر t على الـ Canvas دون إنشاء عنصر جديد.',
+          explainEn: 'c.itemconfig(t, text=...) updates the text of existing Canvas item t.'
+        },
+        {
+          id: 32,
+          topic: 'Stop Watch',
+          ar: 'في السطر التالي، كم تساوي المدة 1000 التي ينتظرها البرنامج قبل استدعاء stopwatch مرة أخرى؟',
+          en: 'In the line below, how long is the 1000 delay before calling stopwatch again?',
+          code: 'tk.after(1000, stopwatch, x+1)',
+          options: [
+            { ar: '1000 ثانية', en: '1000 seconds' },
+            { ar: '10 ثوانٍ', en: '10 seconds' },
+            { ar: 'دقيقة كاملة', en: 'One full minute' },
+            { ar: 'ثانية واحدة (1000 مللي ثانية)', en: 'One second (1000 milliseconds)' }
+          ],
+          correct: 3,
+          explainAr: 'الدالة tk.after تقيس الوقت بالمللي ثانية، وكل 1000 مللي ثانية تساوي ثانية واحدة.',
+          explainEn: 'tk.after measures time in milliseconds, so 1000 ms equals 1 second.'
+        },
+        {
+          id: 33,
+          topic: 'Stop Watch',
+          ar: 'في الكود التالي، إذا كانت قيمة x = 125، فما قيمة كل من minutes و seconds؟',
+          en: 'In the code below, if x = 125, what are the values of minutes and seconds?',
+          code: 'minutes = x // 60\nseconds = x % 60',
+          options: [
+            { ar: 'minutes = 2 و seconds = 5', en: 'minutes = 2 and seconds = 5' },
+            { ar: 'minutes = 5 و seconds = 2', en: 'minutes = 5 and seconds = 2' },
+            { ar: 'minutes = 1 و seconds = 65', en: 'minutes = 1 and seconds = 65' },
+            { ar: 'minutes = 2 و seconds = 25', en: 'minutes = 2 and seconds = 25' }
+          ],
+          correct: 0,
+          explainAr: 'القسمة الصحيحة 125 // 60 = 2، وباقي القسمة 125 % 60 = 5.',
+          explainEn: 'Integer division 125 // 60 is 2, and modulo 125 % 60 is 5.'
+        },
+        {
+          id: 34,
+          topic: 'Stop Watch',
+          ar: 'ما الهدف من شرط if في الكود التالي؟',
+          en: 'What is the purpose of the if statement in the code below?',
+          code: "if seconds < 10:\n    seconds = f'0{seconds}'",
+          options: [
+            { ar: 'إيقاف العداد عند الثانية العاشرة', en: 'Stop the timer at the tenth second' },
+            { ar: 'إضافة صفر على اليسار ليظهر الرقم مثل 05 بدلاً من 5', en: 'Add a leading zero so 5 displays as 05' },
+            { ar: 'ضرب عدد الثواني في الرقم 10', en: 'Multiply the seconds by 10' },
+            { ar: 'تحويل الثواني إلى ساعات', en: 'Convert seconds into hours' }
+          ],
+          correct: 1,
+          explainAr: 'إضافة 0 قبل الرقم الأقل من 10 تجعل تنسيق الوقت دائماً مكوناً من خانتين مثل 00:05.',
+          explainEn: 'Prefixing 0 for values under 10 keeps the timer formatted as two digits like 00:05.'
+        },
+        {
+          id: 35,
+          topic: 'Stop Watch',
+          ar: 'لماذا نكتب كلمة global run داخل الدالة stop() في الكود التالي؟',
+          en: 'Why do we write global run inside stop() in the code below?',
+          code: 'run = True\ndef stop():\n    global run\n    run = False',
+          options: [
+            { ar: 'لحذف المتغير run من البرنامج نهائياً', en: 'To delete the variable run permanently' },
+            { ar: 'لطباعة قيمة run على الشاشة', en: 'To print the value of run on screen' },
+            { ar: 'لتعديل المتغير العام run المعرّف خارج الدالة', en: 'To modify the global variable run defined outside the function' },
+            { ar: 'لتسريع عمل الدالة stop', en: 'To make the stop function run faster' }
+          ],
+          correct: 2,
+          explainAr: 'كلمة global تسمح للدالة بتعديل قيمة المتغير العام المعرّف خارجها بدلاً من إنشاء متغير محلي.',
+          explainEn: 'The global keyword allows the function to modify the outer variable instead of creating a local one.'
+        },
+        {
+          id: 36,
+          topic: 'Stop Watch',
+          ar: 'ماذا يحدث لزر Start عند تنفيذ السطر التالي؟',
+          en: 'What happens to the Start button when the following line runs?',
+          code: "b_start.config(state='disabled', cursor='no')",
+          options: [
+            { ar: 'يختفي الزر من النافذة بالكامل', en: 'The button disappears from the window' },
+            { ar: 'يتغير نص الزر إلى كلمة Stop', en: 'The button text changes to Stop' },
+            { ar: 'يتضاعف حجم الزر تلقائياً', en: 'The button automatically doubles in size' },
+            { ar: 'يصبح الزر معطلاً ولا يمكن الضغط عليه', en: 'The button becomes disabled and cannot be clicked' }
+          ],
+          correct: 3,
+          explainAr: "الخاصية state='disabled' تعطل الزر وتمنع المستخدم من النقر عليه.",
+          explainEn: "Setting state='disabled' disables the button so it cannot be clicked."
+        },
+        {
+          id: 37,
+          topic: 'Stop Watch',
+          ar: 'ماذا تفعل الخاصية cursor=\'hand2\' عند تمرير الفأرة فوق الزر؟',
+          en: "What does cursor='hand2' do when hovering the mouse over the button?",
+          code: "b_start = Button(text='Start', cursor='hand2', command=start)",
+          options: [
+            { ar: 'تغيّر شكل مؤشر الفأرة إلى شكل يد للإشارة لإمكانية النقر', en: 'Changes the mouse pointer to a hand icon to show clickability' },
+            { ar: 'تغيّر لون خلفية الزر إلى الأصفر', en: 'Changes the button background color to yellow' },
+            { ar: 'تُشغّل الزر تلقائياً بدون نقر', en: 'Clicks the button automatically without pressing' },
+            { ar: 'تمنع مؤشر الفأرة من الوصول إلى الزر', en: 'Blocks the mouse cursor from reaching the button' }
+          ],
+          correct: 0,
+          explainAr: "cursor='hand2' تغير شكل مؤشر الفأرة إلى علامة اليد فوق الزر النشط.",
+          explainEn: "cursor='hand2' turns the mouse pointer into a pointing hand over the button."
+        },
+        {
+          id: 38,
+          topic: 'Stop Watch',
+          ar: 'في الدالة pause() التالية، ماذا يحدث إذا كانت run تساوي True وضغط المستخدم على زر Pause؟',
+          en: 'In pause() below, what happens if run is True and the user clicks Pause?',
+          code: "def pause():\n    global run, a\n    if run:\n        run = False\n        b_pause.config(text='Resume')\n    else:\n        run = True\n        b_pause.config(text='Pause')\n        stopwatch(a-1)",
+          options: [
+            { ar: 'يتم تصفير العداد إلى 00:00 فوراً', en: 'The timer resets to 00:00 immediately' },
+            { ar: 'يتوقف العداد مؤقتاً ويتغير نص الزر إلى Resume', en: 'The timer pauses and the button text changes to Resume' },
+            { ar: 'تُغلق نافذة البرنامج تلقائياً', en: 'The program window closes automatically' },
+            { ar: 'يزداد العداد بمقدار دقيقة كاملة', en: 'The timer jumps ahead by one full minute' }
+          ],
+          correct: 1,
+          explainAr: "عندما تكون run = True، يتم تحويلها إلى False لإيقاف العداد مؤقتاً وتغيير نص الزر إلى 'Resume'.",
+          explainEn: "When run is True, it sets run to False (pausing) and changes the button text to 'Resume'."
+        },
+        {
+          id: 39,
+          topic: 'Stop Watch',
+          ar: 'في السطر التالي، ماذا تحدد الخاصية fg=\'brown\'؟',
+          en: "In the line below, what does fg='brown' set?",
+          code: "title = Label(text='Stop Watch', font=('algerian', 30, 'bold'), fg='brown', bg='lightblue')",
+          options: [
+            { ar: 'لون خلفية العنوان', en: 'The background color of the title' },
+            { ar: 'سمك إطار النافذة', en: 'The thickness of the window border' },
+            { ar: 'لون النص (الخط) الخاص بالعنوان', en: 'The text (foreground) color of the title' },
+            { ar: 'نوع الخط المستخدم في العنوان', en: 'The font family of the title' }
+          ],
+          correct: 2,
+          explainAr: 'fg هي اختصار foreground وتحدد لون النص داخل الأداة.',
+          explainEn: 'fg stands for foreground and sets the text color of the widget.'
+        },
+
+        // --- Part 5: Advanced Calculator (main1 (1).py) ---
+        {
+          id: 40,
+          topic: 'Advanced Calculator',
+          ar: 'في الكود التالي، ماذا تعني الكلمة END داخل e.insert(END, n)؟',
+          en: 'In the code below, what does END mean inside e.insert(END, n)?',
+          code: 'def b_number(n):\n    e.insert(END, n)',
+          options: [
+            { ar: 'إنهاء تشغيل البرنامج فوراً', en: 'End the program execution immediately' },
+            { ar: 'مسح جميع الأرقام الموجودة في المربع', en: 'Delete all numbers in the entry box' },
+            { ar: 'إدراج الرقم في بداية النص من اليسار', en: 'Insert the number at the very beginning' },
+            { ar: 'إدراج الرقم في نهاية النص الموجود حالياً في المربع', en: 'Insert the number at the end of the current text' }
+          ],
+          correct: 3,
+          explainAr: 'END تعني آخر موضع في مربع الإدخال، فيُضاف الرقم الجديد بعد الأرقام السابقة.',
+          explainEn: 'END refers to the end position of the Entry text, appending the new digit.'
+        },
+        {
+          id: 41,
+          topic: 'Advanced Calculator',
+          ar: 'ماذا تفعل الدالة b_clear التالية عند الضغط على زر c؟',
+          en: 'What does b_clear below do when the c button is clicked?',
+          code: 'def b_clear(x):\n    e.delete(0, END)',
+          options: [
+            { ar: 'تمسح كل النص الموجود داخل مربع الإدخال e', en: 'Clears all text inside the Entry widget e' },
+            { ar: 'تمسح أول رقم فقط وتترك الباقي', en: 'Deletes only the first digit and keeps the rest' },
+            { ar: 'تضيف الرقم 0 في نهاية مربع الإدخال', en: 'Appends the digit 0 at the end of the Entry' },
+            { ar: 'تُخفي مربع الإدخال e من الشاشة', en: 'Hides the Entry widget e from the screen' }
+          ],
+          correct: 0,
+          explainAr: 'e.delete(0, END) تحذف جميع الحروف من الموضع 0 وحتى نهاية النص (END).',
+          explainEn: 'e.delete(0, END) deletes all characters from index 0 to END.'
+        },
+        {
+          id: 42,
+          topic: 'Advanced Calculator',
+          ar: 'في الكود التالي، إذا كان مكتوباً داخل e التعبير \'5+3*2\'، ماذا ستُرجع eval(e.get())؟',
+          en: "In the code below, if e contains '5+3*2', what will eval(e.get()) return?",
+          code: 'def b_equal(x):\n    result = eval(e.get())\n    e.delete(0, END)\n    e.insert(END, result)',
+          options: [
+            { ar: '16', en: '16' },
+            { ar: '11', en: '11' },
+            { ar: '10', en: '10' },
+            { ar: '30', en: '30' }
+          ],
+          correct: 1,
+          explainAr: 'حسب أولوية العمليات، الضرب أولاً (3*2 = 6) ثم الجمع (5 + 6 = 11).',
+          explainEn: 'Following operator precedence, multiplication runs first (3*2 = 6), then 5 + 6 = 11.'
+        },
+        {
+          id: 43,
+          topic: 'Advanced Calculator',
+          ar: 'في دالة الحذف التالية، إذا كان النص في e هو \'1234\'، فما قيمة data؟',
+          en: "In the delete function below, if the text in e is '1234', what is the value of data?",
+          code: 'def b_delete(x):\n    data = e.get()[:-1]\n    e.delete(0, END)\n    e.insert(END, data)',
+          options: [
+            { ar: "'234'", en: "'234'" },
+            { ar: "'4321'", en: "'4321'" },
+            { ar: "'123'", en: "'123'" },
+            { ar: "'4'", en: "'4'" }
+          ],
+          correct: 2,
+          explainAr: 'التقطيع [:-1] يأخذ النص كاملاً ما عدا الحرف الأخير، فيصبح الناتج \'123\'.',
+          explainEn: "The slice [:-1] takes everything except the last character, leaving '123'."
+        },
+        {
+          id: 44,
+          topic: 'Advanced Calculator',
+          ar: 'ما نوع البيانات (Data Type) للمتغير buttons في السطر التالي؟',
+          en: 'What is the data type of the variable buttons in the line below?',
+          code: "buttons = ['7', '8', '9', '/', '4', '5', '6', '*']",
+          options: [
+            { ar: 'عدد صحيح (int)', en: 'Integer (int)' },
+            { ar: 'قاموس (dict)', en: 'Dictionary (dict)' },
+            { ar: 'قيمة منطقية (bool)', en: 'Boolean (bool)' },
+            { ar: 'قائمة (list)', en: 'List (list)' }
+          ],
+          correct: 3,
+          explainAr: 'الأقواس المربعة [...] في بايثون تُنشئ قائمة (list).',
+          explainEn: 'Square brackets [...] in Python define a list.'
+        },
+        {
+          id: 45,
+          topic: 'Advanced Calculator',
+          ar: 'كم عدد الأزرار التي تُنشئها حلقة التكرار for التالية؟',
+          en: 'How many buttons does the following for loop create?',
+          code: "for x in range(17):\n    b = Button(text=buttons[x], width=6)\n    b.grid(row=rows[x], column=columns[x])",
+          options: [
+            { ar: '17 زراً', en: '17 buttons' },
+            { ar: '16 زراً', en: '16 buttons' },
+            { ar: '18 زراً', en: '18 buttons' },
+            { ar: 'زر واحد فقط', en: 'Only 1 button' }
+          ],
+          correct: 0,
+          explainAr: 'range(17) تولّد الأرقام من 0 إلى 16، أي 17 تكراراً و17 زراً.',
+          explainEn: 'range(17) produces 0 through 16, which is 17 iterations and 17 buttons.'
+        },
+        {
+          id: 46,
+          topic: 'Advanced Calculator',
+          ar: 'في الكود التالي، عند x = 0، ما النص وموقع الشبكة لأول زر يتم إنشاؤه؟',
+          en: 'In the code below, when x = 0, what text and grid position does the first button get?',
+          code: "buttons = ['7', '8', '9', '/']\nrows = [1, 1, 1, 1]\ncolumns = [0, 1, 2, 3]\nb = Button(text=buttons[x])\nb.grid(row=rows[x], column=columns[x])",
+          options: [
+            { ar: "النص '8' في row=1, column=1", en: "Text '8' at row=1, column=1" },
+            { ar: "النص '7' في row=1, column=0", en: "Text '7' at row=1, column=0" },
+            { ar: "النص '7' في row=0, column=0", en: "Text '7' at row=0, column=0" },
+            { ar: "النص '/' في row=1, column=3", en: "Text '/' at row=1, column=3" }
+          ],
+          correct: 1,
+          explainAr: "العنصر رقم 0 في القوائم هو buttons[0]='7' و rows[0]=1 و columns[0]=0.",
+          explainEn: "Index 0 gives buttons[0]='7', rows[0]=1, and columns[0]=0."
+        },
+        {
+          id: 47,
+          topic: 'Advanced Calculator',
+          ar: 'في دالة b_equal التالية، لماذا نستدعي e.delete(0, END) قبل e.insert(END, result)؟',
+          en: 'In b_equal below, why do we call e.delete(0, END) before e.insert(END, result)?',
+          code: 'def b_equal(x):\n    result = eval(e.get())\n    e.delete(0, END)\n    e.insert(END, result)',
+          options: [
+            { ar: 'لإغلاق مربع الإدخال ومنع الكتابة', en: 'To lock the Entry box from typing' },
+            { ar: 'لأن eval() لا تعمل بدون delete()', en: 'Because eval() fails without delete()' },
+            { ar: 'لمسح العملية الحسابية القديمة قبل عرض الناتج النهائي', en: 'To clear the old expression before showing the final result' },
+            { ar: 'لحذف الناتج النهائي قبل ظهوره', en: 'To erase the final result before it shows' }
+          ],
+          correct: 2,
+          explainAr: 'بدون e.delete(0, END) سيظهر الناتج ملتصقاً بجوار العملية القديمة مثل 5+38.',
+          explainEn: 'Without e.delete(0, END), the result would be appended next to the old expression.'
+        },
+        {
+          id: 48,
+          topic: 'Advanced Calculator',
+          ar: 'لماذا استخدمنا lambda في خاصية command داخل حلقة for التالية؟',
+          en: 'Why did we use lambda in the command option inside the for loop below?',
+          code: 'b = Button(\n    text=buttons[x],\n    command=lambda i=x: buttons_functions[i](buttons[i])\n)',
+          options: [
+            { ar: 'لتغيير لون الأزرار بشكل عشوائي', en: 'To randomize button colors automatically' },
+            { ar: 'لإيقاف حلقة for بعد أول زر', en: 'To stop the for loop after the first button' },
+            { ar: 'لحساب الجذر التربيعي للأرقام', en: 'To calculate the square root of numbers' },
+            { ar: 'لإنشاء دالة صغيرة تسمح بتمرير قيمة الزر عند الضغط عليه', en: 'To create a small function that passes the button value on click' }
+          ],
+          correct: 3,
+          explainAr: 'lambda تتيح تمرير معاملات (مثل نص الزر buttons[i]) إلى الدالة عند النقر دون تنفيذها فوراً.',
+          explainEn: 'lambda wraps a function call with arguments (like buttons[i]) so it runs only on click.'
+        },
+        {
+          id: 49,
+          topic: 'Advanced Calculator',
+          ar: 'وفقاً للقائمتين التاليتين، ما لون خلفية زر علامة يساوي (=)؟',
+          en: 'According to the two lists below, what is the background color of the equals (=) button?',
+          code: "buttons = ['c', '0', '=', '+', 'DEL']\ncolors  = ['lightcoral', 'lightblue', 'lightgreen', 'lightsalmon', 'lightsalmon']",
+          options: [
+            { ar: 'lightgreen', en: 'lightgreen' },
+            { ar: 'lightcoral', en: 'lightcoral' },
+            { ar: 'lightblue', en: 'lightblue' },
+            { ar: 'lightsalmon', en: 'lightsalmon' }
+          ],
+          correct: 0,
+          explainAr: "الزر '=' يقع في الفهرس 2، ويقابله في قائمة colors اللون 'lightgreen'.",
+          explainEn: "The '=' button is at index 2, matching 'lightgreen' in the colors list."
+        },
+        {
+          id: 50,
+          topic: 'Advanced Calculator',
+          ar: 'في الكود التالي، أين يقع زر DEL (العنصر الأخير) في الشبكة؟',
+          en: 'In the code below, where is the DEL button (the last item) placed in the grid?',
+          code: "buttons = [..., '=', '+', 'DEL']\nrows    = [..., 4,   4,   5]\ncolumns = [..., 2,   3,   0]",
+          options: [
+            { ar: 'الصف 4 والعمود 3', en: 'Row 4, Column 3' },
+            { ar: 'الصف 5 والعمود 0', en: 'Row 5, Column 0' },
+            { ar: 'الصف 0 والعمود 5', en: 'Row 0, Column 5' },
+            { ar: 'الصف 5 والعمود 3', en: 'Row 5, Column 3' }
+          ],
+          correct: 1,
+          explainAr: "العنصر الأخير 'DEL' يقابله row=5 و column=0.",
+          explainEn: "The last item 'DEL' corresponds to row=5 and column=0."
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      // State
+      let studentName = '';
+      let currentIndex = 0;
+      let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+      // DOM elements
+      const startScreen = document.getElementById('startScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const headerStudent = document.getElementById('headerStudent');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const startError = document.getElementById('startError');
+      const startBtn = document.getElementById('startBtn');
+
+      const progressText = document.getElementById('progressText');
+      const answeredText = document.getElementById('answeredText');
+      const progressFill = document.getElementById('progressFill');
+      const qNumberBadge = document.getElementById('qNumberBadge');
+      const qTopicBadge = document.getElementById('qTopicBadge');
+      const qTextAr = document.getElementById('qTextAr');
+      const qTextEn = document.getElementById('qTextEn');
+      const qCode = document.getElementById('qCode');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const qMapGrid = document.getElementById('qMapGrid');
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitExamBtn = document.getElementById('submitExamBtn');
+
+      const resStudentName = document.getElementById('resStudentName');
+      const resTimestamp = document.getElementById('resTimestamp');
+      const resScore = document.getElementById('resScore');
+      const resPercent = document.getElementById('resPercent');
+      const resCorrect = document.getElementById('resCorrect');
+      const resWrong = document.getElementById('resWrong');
+      const mistakesContainer = document.getElementById('mistakesContainer');
+
+      const submitModal = document.getElementById('submitModal');
+      const submitModalText = document.getElementById('submitModalText');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      const unlockModal = document.getElementById('unlockModal');
+      const openUnlockBtn = document.getElementById('openUnlockBtn');
+      const unlockPinInput = document.getElementById('unlockPinInput');
+      const unlockError = document.getElementById('unlockError');
+      const cancelUnlockBtn = document.getElementById('cancelUnlockBtn');
+      const confirmUnlockBtn = document.getElementById('confirmUnlockBtn');
+
+      function loadSavedSubmission() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveSubmission(payload) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage quota / sandbox restrictions gracefully
+        }
+      }
+
+      function clearSubmission() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function countAnswered() {
+        return userAnswers.filter(function (a) { return a !== null; }).length;
+      }
+
+      function renderQuestionMap() {
+        qMapGrid.innerHTML = '';
+        QUESTIONS.forEach(function (q, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-dot';
+          if (userAnswers[idx] !== null) btn.classList.add('answered');
+          if (idx === currentIndex) btn.classList.add('current');
+          btn.textContent = String(idx + 1);
+          btn.addEventListener('click', function () {
+            currentIndex = idx;
+            renderQuestion();
+          });
+          qMapGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const total = QUESTIONS.length;
+        const answered = countAnswered();
+
+        progressText.textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + total + ' | Question ' + (currentIndex + 1) + ' of ' + total;
+        answeredText.textContent = 'تمت الإجابة على ' + answered + ' من ' + total + ' | Answered: ' + answered + '/' + total;
+        progressFill.style.width = (((currentIndex + 1) / total) * 100) + '%';
+
+        qNumberBadge.textContent = 'سؤال ' + q.id + ' | Q' + q.id;
+        qTopicBadge.textContent = q.topic;
+        qTextAr.textContent = q.ar;
+        qTextEn.textContent = q.en;
+
+        if (q.code) {
+          qCode.textContent = q.code;
+          qCode.classList.remove('hidden');
+        } else {
+          qCode.textContent = '';
+          qCode.classList.add('hidden');
+        }
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach(function (opt, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (userAnswers[currentIndex] === optIdx ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="option-letter">' + LETTERS[optIdx] + '</span>' +
+            '<span class="option-content">' +
+              '<span class="opt-ar">' + escapeHtml(opt.ar) + '</span>' +
+              '<span class="opt-en">' + escapeHtml(opt.en) + '</span>' +
+            '</span>';
+          btn.addEventListener('click', function () {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion();
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+        renderQuestionMap();
+      }
+
+      function showResultScreen(record) {
+        startScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        headerStudent.textContent = 'الطالب: ' + record.name;
+        headerStudent.style.display = 'inline-block';
+
+        resStudentName.textContent = 'الطالب / Student: ' + record.name;
+        resTimestamp.textContent = 'وقت التسليم / Submitted at: ' + record.timestamp;
+
+        const total = QUESTIONS.length;
+        const correctCount = record.score;
+        const wrongCount = total - correctCount;
+        const pct = Math.round((correctCount / total) * 100);
+
+        resScore.textContent = correctCount + ' / ' + total;
+        resPercent.textContent = pct + '%';
+        resCorrect.textContent = String(correctCount);
+        resWrong.textContent = String(wrongCount);
+
+        mistakesContainer.innerHTML = '';
+        const wrongIndices = [];
+        for (let i = 0; i < total; i++) {
+          if (record.answers[i] !== QUESTIONS[i].correct) {
+            wrongIndices.push(i);
+          }
+        }
+
+        if (wrongIndices.length === 0) {
+          mistakesContainer.innerHTML =
+            '<div class="perfect-box">🎉 أحسنت! جميع إجاباتك صحيحة (50 / 50) ولا توجد أخطاء.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">Excellent! All 50 answers are correct with zero mistakes.</span></div>';
+          return;
+        }
+
+        wrongIndices.forEach(function (idx) {
+          const q = QUESTIONS[idx];
+          const chosenIdx = record.answers[idx];
+          const correctOpt = q.options[q.correct];
+
+          const chosenHtml = chosenIdx === null || chosenIdx === undefined
+            ? 'لم تتم الإجابة | Not answered'
+            : LETTERS[chosenIdx] + ') ' + escapeHtml(q.options[chosenIdx].ar) + ' — <span dir="ltr">' + escapeHtml(q.options[chosenIdx].en) + '</span>';
+
+          const correctHtml = LETTERS[q.correct] + ') ' + escapeHtml(correctOpt.ar) + ' — <span dir="ltr">' + escapeHtml(correctOpt.en) + '</span>';
+
+          const codeHtml = q.code ? '<pre class="code-block" style="margin-top:10px; margin-bottom:10px;">' + escapeHtml(q.code) + '</pre>' : '';
+
+          const item = document.createElement('div');
+          item.className = 'mistake-item';
+          item.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+              '<span class="q-badge">سؤال ' + q.id + ' | Q' + q.id + '</span>' +
+              '<span class="q-topic">' + escapeHtml(q.topic) + '</span>' +
+            '</div>' +
+            '<div class="q-text-ar" style="font-size:1.03rem;">' + escapeHtml(q.ar) + '</div>' +
+            '<div class="q-text-en" style="font-size:0.94rem; margin-bottom:8px;">' + escapeHtml(q.en) + '</div>' +
+            codeHtml +
+            '<div class="ans-row ans-wrong"><strong>إجابتك / Your Answer:</strong> ' + chosenHtml + '</div>' +
+            '<div class="ans-row ans-correct"><strong>الإجابة الصحيحة / Correct Answer:</strong> ' + correctHtml + '</div>' +
+            '<div class="ans-explain"><strong>التوضيح:</strong> ' + escapeHtml(q.explainAr) + '<br><span dir="ltr" style="display:inline-block; margin-top:3px;"><strong>Explanation:</strong> ' + escapeHtml(q.explainEn) + '</span></div>';
+          mistakesContainer.appendChild(item);
+        });
+      }
+
+      function finalizeExam() {
+        let score = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          if (userAnswers[i] === QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+        const now = new Date();
+        const record = {
+          name: studentName,
+          score: score,
+          answers: userAnswers.slice(),
+          timestamp: now.toLocaleString('ar-EG')
+        };
+        saveSubmission(record);
+        submitModal.classList.add('hidden');
+        showResultScreen(record);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event Listeners
+      startBtn.addEventListener('click', function () {
+        const val = studentNameInput.value.trim();
+        if (!val) {
+          startError.classList.remove('hidden');
+          studentNameInput.focus();
+          return;
+        }
+        startError.classList.add('hidden');
+        studentName = val;
+        headerStudent.textContent = 'الطالب: ' + studentName;
+        headerStudent.style.display = 'inline-block';
+
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        currentIndex = 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      studentNameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          startBtn.click();
+        }
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      submitExamBtn.addEventListener('click', function () {
+        const answered = countAnswered();
+        const remaining = QUESTIONS.length - answered;
+        if (remaining > 0) {
+          submitModalText.innerHTML =
+            'أجبت على <strong>' + answered + '</strong> من أصل <strong>50</strong> سؤالاً (متبقي <strong>' + remaining + '</strong> بدون إجابة).<br>بمجرد التسليم لن تتمكن من تعديل الإجابات أو إعادة الاختبار.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered ' + answered + '/50 (' + remaining + ' unanswered). Once submitted, you cannot retake the exam.</span>';
+        } else {
+          submitModalText.innerHTML =
+            'أكملت الإجابة على جميع الأسئلة (50 / 50). هل أنت متأكد من تسليم الاختبار الآن؟<br>لن تتمكن من إعادة الاختبار بعد التسليم.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered all 50 questions. Are you sure you want to submit? Retaking is disabled.</span>';
+        }
+        submitModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', finalizeExam);
+
+      openUnlockBtn.addEventListener('click', function () {
+        unlockPinInput.value = '';
+        unlockError.classList.add('hidden');
+        unlockModal.classList.remove('hidden');
+        unlockPinInput.focus();
+      });
+
+      cancelUnlockBtn.addEventListener('click', function () {
+        unlockModal.classList.add('hidden');
+      });
+
+      confirmUnlockBtn.addEventListener('click', function () {
+        if (unlockPinInput.value.trim() === INSTRUCTOR_PIN) {
+          clearSubmission();
+          unlockModal.classList.add('hidden');
+          studentName = '';
+          userAnswers = new Array(QUESTIONS.length).fill(null);
+          currentIndex = 0;
+          studentNameInput.value = '';
+          headerStudent.style.display = 'none';
+          resultScreen.classList.add('hidden');
+          quizScreen.classList.add('hidden');
+          startScreen.classList.remove('hidden');
+        } else {
+          unlockError.classList.remove('hidden');
+        }
+      });
+
+      // Init: check if already submitted
+      const existing = loadSavedSubmission();
+      if (existing && Array.isArray(existing.answers)) {
+        showResultScreen(existing);
+      }
+    })();
+  </script>
+</body>
+</html>
