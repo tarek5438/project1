@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .start-card {
+      max-width: 600px;
+      margin: 28px auto;
+      text-align: center;
+    }
+
+    .start-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .start-title {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .start-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .info-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-label .en-label {
+      direction: ltr;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.02rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, opacity 0.18s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .q-topic {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-text-ar {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .q-text-en {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 16px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      border: 1px solid #1e293b;
+      white-space: pre;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      font-family: inherit;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .opt-ar {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .opt-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Question Map Grid */
+    .q-map-card {
+      padding: 18px 20px;
+    }
+
+    .q-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 10px;
+    }
+
+    .q-dot {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .q-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .q-dot.answered {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    /* Result Screen */
+    .lock-banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-box.stat-good .stat-value {
+      color: var(--success);
+    }
+
+    .stat-box.stat-bad .stat-value {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mistakes-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--danger);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .ans-row {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .ans-wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .ans-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .ans-explain {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .unlock-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .unlock-link:hover {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+      .app-header {
+        padding: 16px 18px;
+      }
+      .app-header h1 {
+        font-size: 1.45rem;
+      }
+      .q-text-ar {
+        font-size: 1.06rem;
+      }
+      .q-text-en {
+        font-size: 0.96rem;
+      }
+      .code-block {
+        font-size: 0.84rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>اختبار</h1>
+      <div class="header-meta" id="headerMeta">
+        <span class="pill" id="headerStudent" style="display:none;"></span>
+        <span class="pill" id="headerCount">10 أسئلة | 10 Questions</span>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-card">
+      <div class="start-icon">📝</div>
+      <h2 class="start-title">تسجيل بيانات الطالب قبل البدء</h2>
+      <p class="start-sub" dir="ltr">Enter your name to begin the exam</p>
+
+      <div class="info-badges">
+        <span class="info-badge">10 أسئلة متقدمة</span>
+        <span class="info-badge">عربي + English</span>
+        <span class="info-badge">محاولة واحدة فقط</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="studentNameInput">
+          <span>اسم الطالب:</span>
+          <span class="en-label">Student Name</span>
+        </label>
+        <input type="text" id="studentNameInput" class="text-input" placeholder="اكتب اسمك الثلاثي هنا... / Write your full name..." autocomplete="off">
+      </div>
+
+      <div id="startError" class="error-msg hidden">يرجى كتابة اسم الطالب أولاً قبل بدء الاختبار. / Please enter your name before starting.</div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-full">ابدأ الاختبار | Start Exam</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressText">السؤال 1 من 10</span>
+            <span id="answeredText">تمت الإجابة على 0 من 10</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="q-header">
+          <span class="q-badge" id="qNumberBadge">سؤال 1 | Q1</span>
+          <span class="q-topic" id="qTopicBadge">Advanced</span>
+        </div>
+
+        <div class="q-text-ar" id="qTextAr"></div>
+        <div class="q-text-en" id="qTextEn"></div>
+        <pre class="code-block hidden" id="qCode"></pre>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="nav-bar">
+          <button type="button" id="prevBtn" class="btn btn-secondary">السابق | Previous</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="nextBtn" class="btn btn-primary">التالي | Next</button>
+            <button type="button" id="submitExamBtn" class="btn btn-success">تسليم الاختبار | Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card q-map-card">
+        <div class="q-map-header">
+          <span>خريطة الأسئلة | Question Navigator</span>
+          <span>الأزرق الفاتح = تمت الإجابة | Light blue = Answered</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <!-- RESULT / LOCKED SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="lock-banner">
+          <span>🔒 تم تسليم الاختبار وإغلاقه — لا يمكن إعادة المحاولة مرة أخرى.</span>
+          <span dir="ltr">Exam submitted &amp; locked — Retake disabled.</span>
+        </div>
+
+        <h2 style="font-size:1.35rem; margin-bottom:4px;" id="resStudentName"></h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;" id="resTimestamp"></p>
+
+        <div class="score-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="resScore">0 / 10</div>
+            <div class="stat-label">الدرجة النهائية | Final Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="resPercent">0%</div>
+            <div class="stat-label">النسبة المئوية | Percentage</div>
+          </div>
+          <div class="stat-box stat-good">
+            <div class="stat-value" id="resCorrect">0</div>
+            <div class="stat-label">إجابات صحيحة | Correct</div>
+          </div>
+          <div class="stat-box stat-bad">
+            <div class="stat-value" id="resWrong">0</div>
+            <div class="stat-label">إجابات خاطئة | Incorrect</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mistakes-heading">
+          <span>مراجعة الأسئلة الخاطئة والإجابات الصحيحة</span>
+          <span dir="ltr" style="font-size:0.95rem; color:var(--text-muted);">Wrong Questions &amp; Correct Answers</span>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONFIRM SUBMIT MODAL -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">تأكيد تسليم الاختبار | Confirm Submission</div>
+      <div class="modal-body" id="submitModalText"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">رجوع | Back</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-success">تأكيد التسليم | Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR UNLOCK MODAL -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">إعادة فتح الاختبار (للمعلم فقط) | Instructor Unlock</div>
+      <div class="modal-body">
+        أدخل رمز المعلم لمسح نتيجة هذا الجهاز والسماح لطالب جديد بالاختبار.<br>
+        <span dir="ltr" style="display:inline-block; margin-top:4px;">Enter the instructor PIN to reset this device.</span>
+      </div>
+      <div class="form-group">
+        <input type="password" id="unlockPinInput" class="text-input" placeholder="رمز المعلم / Instructor PIN" autocomplete="off">
+      </div>
+      <div id="unlockError" class="error-msg hidden">رمز المعلم غير صحيح. / Incorrect PIN.</div>
+      <div class="modal-actions">
+        <button type="button" id="cancelUnlockBtn" class="btn btn-secondary">إلغاء | Cancel</button>
+        <button type="button" id="confirmUnlockBtn" class="btn btn-danger">فتح الاختبار | Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <button type="button" id="openUnlockBtn" class="unlock-link">إعدادات المعلم | Instructor Reset</button>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'tkinter_exam_10q_hard_locked_v1';
+      const INSTRUCTOR_PIN = '2026';
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          topic: 'Advanced Calculator — Closures',
+          ar: 'في حلقة إنشاء الأزرار التالية، ماذا سيحدث إذا حذفنا i=x وكتبنا lambda: buttons_functions[x](buttons[x]) بدلاً من lambda i=x؟',
+          en: 'In the button creation loop below, what bug occurs if we remove i=x and write lambda: buttons_functions[x](buttons[x]) instead?',
+          code: "for x in range(17):\n    b = Button(\n        text=buttons[x],\n        command=lambda: buttons_functions[x](buttons[x])\n    )\n    b.grid(row=rows[x], column=columns[x])",
+          options: [
+            { ar: 'سيعمل أول زر فقط وتتوقف بقية الأزرار عن الاستجابة', en: 'Only the first button will work and the rest stop responding' },
+            { ar: 'ستظهر رسالة SyntaxError فور تشغيل البرنامج', en: 'Python will raise a SyntaxError immediately on startup' },
+            { ar: 'ستنفذ جميع الأزرار وظيفة الزر الأخير فقط (DEL) لأن x تثبت على 16', en: 'Every button will trigger the last item (DEL) because x ends at 16' },
+            { ar: 'ستُنشئ الحلقة زراً واحداً فقط في الصف الخامس', en: 'The loop will create only a single button in row 5' }
+          ],
+          correct: 2,
+          explainAr: 'بدون حفظ قيمة x كقيمة افتراضية (i=x)، تحتفظ دالة lambda بمرجع للمتغير x الذي يصبح 16 بعد انتهاء الحلقة، فتنفذ كل الأزرار وظيفة DEL.',
+          explainEn: 'Without binding i=x as a default argument, all lambdas capture the loop variable x, which ends at 16 (DEL).'
+        },
+        {
+          id: 2,
+          topic: 'Stop Watch — Variable Scope',
+          ar: 'في كود ساعة الإيقاف التالي، إذا حذفنا السطر global run من داخل دالة stop()، ماذا يحدث عند الضغط على زر Stop أثناء عمل العداد؟',
+          en: 'In the stopwatch code below, if we remove global run from stop(), what happens when clicking Stop while the timer is running?',
+          code: "run = True\n\ndef stop():\n    run = False\n    b_start.config(state='normal', cursor='hand2')",
+          options: [
+            { ar: 'يستمر العداد في العمل لأن stop() أنشأت متغيراً محلياً ولم تعدّل run العام', en: 'The timer keeps running because stop() creates a local variable instead of updating global run' },
+            { ar: 'يتوقف العداد فوراً ويُعاد تصفيره إلى 00:00', en: 'The timer stops immediately and resets to 00:00' },
+            { ar: 'يتوقف البرنامج برسالة NameError داخل دالة stop()', en: 'The program crashes with a NameError inside stop()' },
+            { ar: 'يتعطل زر Start ولا يمكن الضغط عليه مجدداً', en: 'The Start button becomes disabled permanently' }
+          ],
+          correct: 0,
+          explainAr: 'بدون global run، يقوم السطر run = False بإنشاء متغير محلي داخل الدالة فقط، بينما يبقى المتغير العام run يساوي True فيستمر العداد.',
+          explainEn: 'Without global run, assigning run = False only creates a local variable; the global run stays True.'
+        },
+        {
+          id: 3,
+          topic: 'Simple Calculator — Type Casting',
+          ar: 'إذا حذفنا الدالة int() من دالة الجمع التالية، وأدخل المستخدم 12 في e1 و 8 في e2 ثم ضغط +، ماذا سيظهر في answer؟',
+          en: 'If we remove int() from plus() below, and the user enters 12 in e1 and 8 in e2 then clicks +, what appears in answer?',
+          code: 'def plus():\n    result = e1.get() + e2.get()\n    answer.config(text=result)',
+          options: [
+            { ar: '20', en: '20' },
+            { ar: 'خطأ TypeError في بايثون', en: 'A Python TypeError' },
+            { ar: '12+8', en: '12+8' },
+            { ar: '128', en: '128' }
+          ],
+          correct: 3,
+          explainAr: "الدالة get() تُرجع نصوصاً ('12' و '8')، وعامل + بين نصين يقوم بدمجهما فينتج '128'.",
+          explainEn: "get() returns strings ('12' and '8'), so + concatenates them into '128'."
+        },
+        {
+          id: 4,
+          topic: 'Stop Watch — Timer Tracing',
+          ar: 'في كود ساعة الإيقاف التالي، بعد عرض الثانية 00:05 وجدولة stopwatch(6)، تم الضغط على Pause فتوقفت الدالة عند a = 6. لماذا تستدعي pause() الأمر stopwatch(a-1) عند الضغط على Resume؟',
+          en: 'In the stopwatch below, after showing 00:05 and scheduling stopwatch(6), Pause is clicked so a becomes 6 while run is False. Why does Resume call stopwatch(a-1)?',
+          code: "def stopwatch(x):\n    global a\n    a = x\n    if run:\n        ...\n        tk.after(1000, stopwatch, x+1)\n\ndef pause():\n    global run, a\n    if run:\n        run = False\n        b_pause.config(text='Resume')\n    else:\n        run = True\n        b_pause.config(text='Pause')\n        stopwatch(a-1)",
+          options: [
+            { ar: 'لجعل العداد يعدّ تنازلياً نحو الصفر بعد الاستئناف', en: 'To make the timer count backwards toward zero after resuming' },
+            { ar: 'لتعويض أن a زادت بمقدار 1 مسبقاً من الاستدعاء المجدول فتُستأنف من 5 دون القفز لثانية إضافية', en: 'To compensate for a already being incremented to 6 by the scheduled call so it resumes cleanly from 5' },
+            { ar: 'لأن الدالة stopwatch() لا تقبل إلا أرقاماً زوجية فقط', en: 'Because stopwatch() only accepts even numbers as input' },
+            { ar: 'لإعادة تصفير الثواني مع الاحتفاظ بالدقائق فقط', en: 'To reset only the seconds while keeping the minutes' }
+          ],
+          correct: 1,
+          explainAr: 'الاستدعاء المجدول tk.after(1000, stopwatch, x+1) ينفذ a = x قبل التحقق من if run، فتصبح a متقدمة بثانية واحدة، لذا يعيد a-1 العداد بدقة.',
+          explainEn: 'The scheduled callback updates a = x before checking if run, so a is 1 ahead; a-1 prevents skipping a second.'
+        },
+        {
+          id: 5,
+          topic: 'Simple Calculator — Runtime Errors',
+          ar: 'في دالة الجمع التالية من برنامج Simple Calculator، ماذا يحدث إذا أدخل المستخدم الرقم العشري 2.5 في e1 و 3 في e2 ثم ضغط +؟',
+          en: 'In plus() from Simple Calculator below, what happens if the user enters the decimal 2.5 in e1 and 3 in e2 then clicks +?',
+          code: 'def plus():\n    result = int(e1.get()) + int(e2.get())\n    answer.config(text=result)',
+          options: [
+            { ar: 'يظهر الناتج 5.5 بشكل طبيعي في answer', en: '5.5 is displayed normally in answer' },
+            { ar: 'يُقرّب الرقم تلقائياً ويظهر الناتج 5', en: 'It automatically rounds down and shows 5' },
+            { ar: 'يحدث خطأ ValueError لأن int() لا تحول النص العشري "2.5" مباشرة', en: 'A ValueError occurs because int() cannot parse the decimal string "2.5"' },
+            { ar: 'يتحول النص في answer إلى "2.53"', en: 'The answer label displays "2.53"' }
+          ],
+          correct: 2,
+          explainAr: 'في بايثون، int("2.5") تسبب ValueError؛ لدعم الأعداد العشرية يجب استخدام float() أولاً.',
+          explainEn: 'In Python, int("2.5") raises ValueError; float() is required to parse decimal strings.'
+        },
+        {
+          id: 6,
+          topic: 'Advanced Calculator — eval() Precedence',
+          ar: 'في الآلة الحاسبة المتقدمة، إذا ضغط المستخدم على الأزرار بالترتيب: 8 ثم - ثم 6 ثم / ثم 2 ثم + ثم 1 ثم =، ما القيمة الدقيقة التي ستظهر في e؟',
+          en: 'In the Advanced Calculator, if the user clicks: 8, -, 6, /, 2, +, 1, then =, what exact value appears in e?',
+          code: 'def b_equal(x):\n    result = eval(e.get())\n    e.delete(0, END)\n    e.insert(END, result)',
+          options: [
+            { ar: '6.0', en: '6.0' },
+            { ar: '2.0', en: '2.0' },
+            { ar: '6', en: '6' },
+            { ar: '1.5', en: '1.5' }
+          ],
+          correct: 0,
+          explainAr: 'أولاً القسمة 6 / 2 = 3.0 (عدد عشري float)، ثم من اليسار لليمين: 8 - 3.0 + 1 = 6.0.',
+          explainEn: 'Division runs first (6 / 2 = 3.0, a float), then left-to-right: 8 - 3.0 + 1 = 6.0.'
+        },
+        {
+          id: 7,
+          topic: 'Stop Watch — Formatting Edge Case',
+          ar: 'في كود تنسيق الوقت التالي، ما النص الدقيق الذي سيظهر على الـ Canvas عندما تكون قيمة x = 609؟',
+          en: 'In the time-formatting code below, what exact text will appear on the Canvas when x = 609?',
+          code: "minutes = x // 60\nseconds = x % 60\nif minutes < 10:\n    minutes = f'0{minutes}'\nif seconds < 10:\n    seconds = f'0{seconds}'\nc.itemconfig(t, text=f'{minutes}:{seconds}')",
+          options: [
+            { ar: '010:09', en: '010:09' },
+            { ar: '10:9', en: '10:9' },
+            { ar: '09:10', en: '09:10' },
+            { ar: '10:09', en: '10:09' }
+          ],
+          correct: 3,
+          explainAr: '609 // 60 = 10 (ليس أقل من 10 فيبقى 10)، و 609 % 60 = 9 (أقل من 10 فيصبح "09")، فينتج 10:09.',
+          explainEn: '609 // 60 = 10 (not < 10, stays 10) and 609 % 60 = 9 (< 10, becomes "09"), yielding 10:09.'
+        },
+        {
+          id: 8,
+          topic: 'Dollar to Riyal — Callback Execution',
+          ar: 'في الكود التالي، إذا أخطأ المبرمج وكتب command=convert() بالأقواس عند إنشاء الزر بينما مربع الإدخال e ما زال فارغاً، ماذا يحدث لحظة تشغيل البرنامج؟',
+          en: 'In the code below, if the programmer mistakenly writes command=convert() with parentheses while e is still empty, what happens at startup?',
+          code: "def convert():\n    d = float(e.get())\n    r = d * 3.75\n    riyal.config(text=r)\n\ne = Entry(width=10)\ne.grid(row=1, column=0)\nconvert_button = Button(text='Convert', command=convert())",
+          options: [
+            { ar: 'تفتح النافذة طبيعياً ويُعرض الرقم 0.0 في riyal', en: 'The window opens normally and displays 0.0 in riyal' },
+            { ar: 'تُنفذ convert() فوراً على نص فارغ "" فيحدث ValueError قبل فتح النافذة', en: 'convert() runs immediately on empty text "", raising a ValueError before the window opens' },
+            { ar: 'يُحوّل الزر القيمة كل ثانية تلقائياً بدون ضغط', en: 'The button automatically converts every second without clicking' },
+            { ar: 'تتجاهل Tkinter الأقواس ويعمل الزر عند النقر كالمعتاد', en: 'Tkinter ignores the parentheses and the button works normally on click' }
+          ],
+          correct: 1,
+          explainAr: 'الأقواس تستدعي convert() فوراً أثناء إنشاء الزر، ويكون e.get() نصاً فارغاً ""، فتفشل float("") بخطأ ValueError.',
+          explainEn: 'The parentheses call convert() immediately during button creation; float("") then raises ValueError.'
+        },
+        {
+          id: 9,
+          topic: 'Advanced Calculator — Slicing Edge Case',
+          ar: 'في دالة الحذف b_delete التالية، ماذا يحدث إذا كان مربع الإدخال e فارغاً تماماً ("") وضغط المستخدم على زر DEL؟',
+          en: 'In b_delete below, what happens if the Entry widget e is completely empty ("") and the user clicks DEL?',
+          code: 'def b_delete(x):\n    data = e.get()[:-1]\n    e.delete(0, END)\n    e.insert(END, data)',
+          options: [
+            { ar: 'يتوقف البرنامج برسالة IndexError لعدم وجود حروف', en: 'The program crashes with an IndexError since there are no characters' },
+            { ar: 'يُدرج البرنامج الرقم -1 داخل مربع الإدخال', en: 'The program inserts -1 into the Entry box' },
+            { ar: 'لا يحدث أي خطأ؛ التقطيع ""[:-1] يُرجع نصاً فارغاً "" ويبقى المربع فارغاً', en: 'No error occurs; ""[:-1] safely returns "" and the Entry stays empty' },
+            { ar: 'تُحذف جميع الأزرار من نافذة الآلة الحاسبة', en: 'All buttons are deleted from the calculator window' }
+          ],
+          correct: 2,
+          explainAr: 'تقطيع النصوص (Slicing) في بايثون آمن مع النصوص الفارغة ولا يرمي IndexError، حيث ""[:-1] تساوي "".',
+          explainEn: 'String slicing in Python is safe on empty strings and never raises IndexError; ""[:-1] evaluates to "".'
+        },
+        {
+          id: 10,
+          topic: 'Tkinter Layout — Geometry Managers',
+          ar: 'ماذا يحدث عند تشغيل الكود التالي الذي يجمع بين pack() و grid() داخل نفس النافذة الرئيسية tk؟',
+          en: 'What happens when running the code below that mixes pack() and grid() inside the same parent window tk?',
+          code: "tk = Tk()\ntitle = Label(text='Calculator')\ntitle.pack()\ne1 = Entry(width=7)\ne1.grid(row=1, column=0)\ntk.mainloop()",
+          options: [
+            { ar: 'يحدث خطأ TclError لأن Tkinter تمنع خلط pack() و grid() في نفس الحاوية', en: 'Tkinter raises a TclError because pack() and grid() cannot be mixed in the same container' },
+            { ar: 'يظهر العنوان في الأعلى ومربع الإدخال تحته بدون مشاكل', en: 'The title appears on top and the Entry below it with no issues' },
+            { ar: 'يختفي العنوان فقط ويظهر مربع الإدخال e1', en: 'Only the title disappears while e1 is shown' },
+            { ar: 'تحوّل Tkinter الأمر pack() تلقائياً إلى grid(row=0, column=0)', en: 'Tkinter automatically converts pack() into grid(row=0, column=0)' }
+          ],
+          correct: 0,
+          explainAr: 'لا يسمح Tkinter باستخدام pack() و grid() معاً لإدارة عناصر داخل نفس النافذة أو الإطار نفسه، ويرمي TclError.',
+          explainEn: 'Tkinter forbids mixing pack() and grid() within the same parent container, raising a TclError.'
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      // State
+      let studentName = '';
+      let currentIndex = 0;
+      let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+      // DOM elements
+      const startScreen = document.getElementById('startScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const headerStudent = document.getElementById('headerStudent');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const startError = document.getElementById('startError');
+      const startBtn = document.getElementById('startBtn');
+
+      const progressText = document.getElementById('progressText');
+      const answeredText = document.getElementById('answeredText');
+      const progressFill = document.getElementById('progressFill');
+      const qNumberBadge = document.getElementById('qNumberBadge');
+      const qTopicBadge = document.getElementById('qTopicBadge');
+      const qTextAr = document.getElementById('qTextAr');
+      const qTextEn = document.getElementById('qTextEn');
+      const qCode = document.getElementById('qCode');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const qMapGrid = document.getElementById('qMapGrid');
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitExamBtn = document.getElementById('submitExamBtn');
+
+      const resStudentName = document.getElementById('resStudentName');
+      const resTimestamp = document.getElementById('resTimestamp');
+      const resScore = document.getElementById('resScore');
+      const resPercent = document.getElementById('resPercent');
+      const resCorrect = document.getElementById('resCorrect');
+      const resWrong = document.getElementById('resWrong');
+      const mistakesContainer = document.getElementById('mistakesContainer');
+
+      const submitModal = document.getElementById('submitModal');
+      const submitModalText = document.getElementById('submitModalText');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      const unlockModal = document.getElementById('unlockModal');
+      const openUnlockBtn = document.getElementById('openUnlockBtn');
+      const unlockPinInput = document.getElementById('unlockPinInput');
+      const unlockError = document.getElementById('unlockError');
+      const cancelUnlockBtn = document.getElementById('cancelUnlockBtn');
+      const confirmUnlockBtn = document.getElementById('confirmUnlockBtn');
+
+      function loadSavedSubmission() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveSubmission(payload) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      function clearSubmission() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function countAnswered() {
+        return userAnswers.filter(function (a) { return a !== null; }).length;
+      }
+
+      function renderQuestionMap() {
+        qMapGrid.innerHTML = '';
+        QUESTIONS.forEach(function (q, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-dot';
+          if (userAnswers[idx] !== null) btn.classList.add('answered');
+          if (idx === currentIndex) btn.classList.add('current');
+          btn.textContent = String(idx + 1);
+          btn.addEventListener('click', function () {
+            currentIndex = idx;
+            renderQuestion();
+          });
+          qMapGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const total = QUESTIONS.length;
+        const answered = countAnswered();
+
+        progressText.textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + total + ' | Question ' + (currentIndex + 1) + ' of ' + total;
+        answeredText.textContent = 'تمت الإجابة على ' + answered + ' من ' + total + ' | Answered: ' + answered + '/' + total;
+        progressFill.style.width = (((currentIndex + 1) / total) * 100) + '%';
+
+        qNumberBadge.textContent = 'سؤال ' + q.id + ' | Q' + q.id;
+        qTopicBadge.textContent = q.topic;
+        qTextAr.textContent = q.ar;
+        qTextEn.textContent = q.en;
+
+        if (q.code) {
+          qCode.textContent = q.code;
+          qCode.classList.remove('hidden');
+        } else {
+          qCode.textContent = '';
+          qCode.classList.add('hidden');
+        }
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach(function (opt, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (userAnswers[currentIndex] === optIdx ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="option-letter">' + LETTERS[optIdx] + '</span>' +
+            '<span class="option-content">' +
+              '<span class="opt-ar">' + escapeHtml(opt.ar) + '</span>' +
+              '<span class="opt-en">' + escapeHtml(opt.en) + '</span>' +
+            '</span>';
+          btn.addEventListener('click', function () {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion();
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+        renderQuestionMap();
+      }
+
+      function showResultScreen(record) {
+        startScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        headerStudent.textContent = 'الطالب: ' + record.name;
+        headerStudent.style.display = 'inline-block';
+
+        resStudentName.textContent = 'الطالب / Student: ' + record.name;
+        resTimestamp.textContent = 'وقت التسليم / Submitted at: ' + record.timestamp;
+
+        const total = QUESTIONS.length;
+        const correctCount = record.score;
+        const wrongCount = total - correctCount;
+        const pct = Math.round((correctCount / total) * 100);
+
+        resScore.textContent = correctCount + ' / ' + total;
+        resPercent.textContent = pct + '%';
+        resCorrect.textContent = String(correctCount);
+        resWrong.textContent = String(wrongCount);
+
+        mistakesContainer.innerHTML = '';
+        const wrongIndices = [];
+        for (let i = 0; i < total; i++) {
+          if (record.answers[i] !== QUESTIONS[i].correct) {
+            wrongIndices.push(i);
+          }
+        }
+
+        if (wrongIndices.length === 0) {
+          mistakesContainer.innerHTML =
+            '<div class="perfect-box">🎉 أحسنت! جميع إجاباتك صحيحة (10 / 10) ولا توجد أخطاء.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">Excellent! All 10 answers are correct with zero mistakes.</span></div>';
+          return;
+        }
+
+        wrongIndices.forEach(function (idx) {
+          const q = QUESTIONS[idx];
+          const chosenIdx = record.answers[idx];
+          const correctOpt = q.options[q.correct];
+
+          const chosenHtml = chosenIdx === null || chosenIdx === undefined
+            ? 'لم تتم الإجابة | Not answered'
+            : LETTERS[chosenIdx] + ') ' + escapeHtml(q.options[chosenIdx].ar) + ' — <span dir="ltr">' + escapeHtml(q.options[chosenIdx].en) + '</span>';
+
+          const correctHtml = LETTERS[q.correct] + ') ' + escapeHtml(correctOpt.ar) + ' — <span dir="ltr">' + escapeHtml(correctOpt.en) + '</span>';
+
+          const codeHtml = q.code ? '<pre class="code-block" style="margin-top:10px; margin-bottom:10px;">' + escapeHtml(q.code) + '</pre>' : '';
+
+          const item = document.createElement('div');
+          item.className = 'mistake-item';
+          item.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+              '<span class="q-badge">سؤال ' + q.id + ' | Q' + q.id + '</span>' +
+              '<span class="q-topic">' + escapeHtml(q.topic) + '</span>' +
+            '</div>' +
+            '<div class="q-text-ar" style="font-size:1.03rem;">' + escapeHtml(q.ar) + '</div>' +
+            '<div class="q-text-en" style="font-size:0.94rem; margin-bottom:8px;">' + escapeHtml(q.en) + '</div>' +
+            codeHtml +
+            '<div class="ans-row ans-wrong"><strong>إجابتك / Your Answer:</strong> ' + chosenHtml + '</div>' +
+            '<div class="ans-row ans-correct"><strong>الإجابة الصحيحة / Correct Answer:</strong> ' + correctHtml + '</div>' +
+            '<div class="ans-explain"><strong>التوضيح:</strong> ' + escapeHtml(q.explainAr) + '<br><span dir="ltr" style="display:inline-block; margin-top:3px;"><strong>Explanation:</strong> ' + escapeHtml(q.explainEn) + '</span></div>';
+          mistakesContainer.appendChild(item);
+        });
+      }
+
+      function finalizeExam() {
+        let score = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          if (userAnswers[i] === QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+        const now = new Date();
+        const record = {
+          name: studentName,
+          score: score,
+          answers: userAnswers.slice(),
+          timestamp: now.toLocaleString('ar-EG')
+        };
+        saveSubmission(record);
+        submitModal.classList.add('hidden');
+        showResultScreen(record);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event Listeners
+      startBtn.addEventListener('click', function () {
+        const val = studentNameInput.value.trim();
+        if (!val) {
+          startError.classList.remove('hidden');
+          studentNameInput.focus();
+          return;
+        }
+        startError.classList.add('hidden');
+        studentName = val;
+        headerStudent.textContent = 'الطالب: ' + studentName;
+        headerStudent.style.display = 'inline-block';
+
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        currentIndex = 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      studentNameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          startBtn.click();
+        }
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      submitExamBtn.addEventListener('click', function () {
+        const answered = countAnswered();
+        const remaining = QUESTIONS.length - answered;
+        if (remaining > 0) {
+          submitModalText.innerHTML =
+            'أجبت على <strong>' + answered + '</strong> من أصل <strong>10</strong> أسئلة (متبقي <strong>' + remaining + '</strong> بدون إجابة).<br>بمجرد التسليم لن تتمكن من تعديل الإجابات أو إعادة الاختبار.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered ' + answered + '/10 (' + remaining + ' unanswered). Once submitted, you cannot retake the exam.</span>';
+        } else {
+          submitModalText.innerHTML =
+            'أكملت الإجابة على جميع الأسئلة (10 / 10). هل أنت متأكد من تسليم الاختبار الآن؟<br>لن تتمكن من إعادة الاختبار بعد التسليم.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered all 10 questions. Are you sure you want to submit? Retaking is disabled.</span>';
+        }
+        submitModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', finalizeExam);
+
+      openUnlockBtn.addEventListener('click', function () {
+        unlockPinInput.value = '';
+        unlockError.classList.add('hidden');
+        unlockModal.classList.remove('hidden');
+        unlockPinInput.focus();
+      });
+
+      cancelUnlockBtn.addEventListener('click', function () {
+        unlockModal.classList.add('hidden');
+      });
+
+      confirmUnlockBtn.addEventListener('click', function () {
+        if (unlockPinInput.value.trim() === INSTRUCTOR_PIN) {
+          clearSubmission();
+          unlockModal.classList.add('hidden');
+          studentName = '';
+          userAnswers = new Array(QUESTIONS.length).fill(null);
+          currentIndex = 0;
+          studentNameInput.value = '';
+          headerStudent.style.display = 'none';
+          resultScreen.classList.add('hidden');
+          quizScreen.classList.add('hidden');
+          startScreen.classList.remove('hidden');
+        } else {
+          unlockError.classList.remove('hidden');
+        }
+      });
+
+      // Init: check if already submitted
+      const existing = loadSavedSubmission();
+      if (existing && Array.isArray(existing.answers)) {
+        showResultScreen(existing);
+      }
+    })();
+  </script>
+</body>
+</html>
