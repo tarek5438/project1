@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --border: #dbe3ef;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .start-card {
+      max-width: 600px;
+      margin: 28px auto;
+      text-align: center;
+    }
+
+    .start-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+
+    .start-title {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .start-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .info-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-label .en-label {
+      direction: ltr;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.02rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, opacity 0.18s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .q-topic {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-text-ar {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .q-text-en {
+      font-size: 1.03rem;
+      font-weight: 500;
+      color: #334155;
+      margin-bottom: 16px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 0 0 18px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      border: 1px solid #1e293b;
+      white-space: pre;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      font-family: inherit;
+      transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .opt-ar {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .opt-en {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Question Map Grid */
+    .q-map-card {
+      padding: 18px 20px;
+    }
+
+    .q-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+    }
+
+    .q-dot {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .q-dot:hover {
+      border-color: var(--primary);
+    }
+
+    .q-dot.answered {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    .q-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    /* Result Screen */
+    .lock-banner {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-box.stat-good .stat-value {
+      color: var(--success);
+    }
+
+    .stat-box.stat-bad .stat-value {
+      color: var(--danger);
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mistakes-heading {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mistake-item {
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--danger);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+
+    .ans-row {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .ans-wrong {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .ans-correct {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .ans-explain {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .unlock-link {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .unlock-link:hover {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+      .app-header {
+        padding: 16px 18px;
+      }
+      .app-header h1 {
+        font-size: 1.45rem;
+      }
+      .q-text-ar {
+        font-size: 1.06rem;
+      }
+      .q-text-en {
+        font-size: 0.96rem;
+      }
+      .code-block {
+        font-size: 0.84rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>اختبار</h1>
+      <div class="header-meta" id="headerMeta">
+        <span class="pill" id="headerStudent" style="display:none;"></span>
+        <span class="pill" id="headerCount">20 سؤال | 20 Questions</span>
+      </div>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-card">
+      <div class="start-icon">📝</div>
+      <h2 class="start-title">تسجيل بيانات الطالب قبل البدء</h2>
+      <p class="start-sub" dir="ltr">Enter your name to begin the exam</p>
+
+      <div class="info-badges">
+        <span class="info-badge">20 سؤال اختيار من متعدد</span>
+        <span class="info-badge">عربي + English</span>
+        <span class="info-badge">محاولة واحدة فقط</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="studentNameInput">
+          <span>اسم الطالب:</span>
+          <span class="en-label">Student Name</span>
+        </label>
+        <input type="text" id="studentNameInput" class="text-input" placeholder="اكتب اسمك الثلاثي هنا... / Write your full name..." autocomplete="off">
+      </div>
+
+      <div id="startError" class="error-msg hidden">يرجى كتابة اسم الطالب أولاً قبل بدء الاختبار. / Please enter your name before starting.</div>
+
+      <button type="button" id="startBtn" class="btn btn-primary btn-full">ابدأ الاختبار | Start Exam</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="card">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span id="progressText">السؤال 1 من 20</span>
+            <span id="answeredText">تمت الإجابة على 0 من 20</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <div class="q-header">
+          <span class="q-badge" id="qNumberBadge">سؤال 1 | Q1</span>
+          <span class="q-topic" id="qTopicBadge">HTML</span>
+        </div>
+
+        <div class="q-text-ar" id="qTextAr"></div>
+        <div class="q-text-en" id="qTextEn"></div>
+        <pre class="code-block hidden" id="qCode"></pre>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="nav-bar">
+          <button type="button" id="prevBtn" class="btn btn-secondary">السابق | Previous</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="nextBtn" class="btn btn-primary">التالي | Next</button>
+            <button type="button" id="submitExamBtn" class="btn btn-success">تسليم الاختبار | Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card q-map-card">
+        <div class="q-map-header">
+          <span>خريطة الأسئلة | Question Navigator</span>
+          <span>الأزرق الفاتح = تمت الإجابة | Light blue = Answered</span>
+        </div>
+        <div class="q-map-grid" id="qMapGrid"></div>
+      </div>
+    </section>
+
+    <!-- RESULT / LOCKED SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="lock-banner">
+          <span>🔒 تم تسليم الاختبار وإغلاقه — لا يمكن إعادة المحاولة مرة أخرى.</span>
+          <span dir="ltr">Exam submitted &amp; locked — Retake disabled.</span>
+        </div>
+
+        <h2 style="font-size:1.35rem; margin-bottom:4px;" id="resStudentName"></h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;" id="resTimestamp"></p>
+
+        <div class="score-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="resScore">0 / 20</div>
+            <div class="stat-label">الدرجة النهائية | Final Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="resPercent">0%</div>
+            <div class="stat-label">النسبة المئوية | Percentage</div>
+          </div>
+          <div class="stat-box stat-good">
+            <div class="stat-value" id="resCorrect">0</div>
+            <div class="stat-label">إجابات صحيحة | Correct</div>
+          </div>
+          <div class="stat-box stat-bad">
+            <div class="stat-value" id="resWrong">0</div>
+            <div class="stat-label">إجابات خاطئة | Incorrect</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mistakes-heading">
+          <span>مراجعة الأسئلة الخاطئة والإجابات الصحيحة</span>
+          <span dir="ltr" style="font-size:0.95rem; color:var(--text-muted);">Wrong Questions &amp; Correct Answers</span>
+        </div>
+        <div id="mistakesContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONFIRM SUBMIT MODAL -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">تأكيد تسليم الاختبار | Confirm Submission</div>
+      <div class="modal-body" id="submitModalText"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">رجوع | Back</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-success">تأكيد التسليم | Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR UNLOCK MODAL -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">إعادة فتح الاختبار (للمعلم فقط) | Instructor Unlock</div>
+      <div class="modal-body">
+        أدخل رمز المعلم لمسح نتيجة هذا الجهاز والسماح لطالب جديد بالاختبار.<br>
+        <span dir="ltr" style="display:inline-block; margin-top:4px;">Enter the instructor PIN to reset this device.</span>
+      </div>
+      <div class="form-group">
+        <input type="password" id="unlockPinInput" class="text-input" placeholder="رمز المعلم / Instructor PIN" autocomplete="off">
+      </div>
+      <div id="unlockError" class="error-msg hidden">رمز المعلم غير صحيح. / Incorrect PIN.</div>
+      <div class="modal-actions">
+        <button type="button" id="cancelUnlockBtn" class="btn btn-secondary">إلغاء | Cancel</button>
+        <button type="button" id="confirmUnlockBtn" class="btn btn-danger">فتح الاختبار | Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <button type="button" id="openUnlockBtn" class="unlock-link">إعدادات المعلم | Instructor Reset</button>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'html_exam_20q_locked_v1';
+      const INSTRUCTOR_PIN = '2026';
+
+      const QUESTIONS = [
+        {
+          id: 1,
+          topic: 'HTML Structure',
+          ar: 'ما وظيفة السطر الأول التالي في ملف HTML؟',
+          en: 'What is the purpose of the following first line in an HTML file?',
+          code: '<!DOCTYPE html>',
+          options: [
+            { ar: 'إخبار المتصفح بأن هذه الصفحة مكتوبة بلغة HTML5', en: 'Tells the browser this document uses HTML5' },
+            { ar: 'إضافة عنوان كبير في أعلى الصفحة', en: 'Adds a large heading at the top of the page' },
+            { ar: 'تغيير لون خلفية الصفحة إلى الأبيض', en: 'Changes the page background color to white' },
+            { ar: 'إنشاء جدول جديد داخل الصفحة', en: 'Creates a new table inside the page' }
+          ],
+          correct: 0,
+          explainAr: 'السطر <!DOCTYPE html> يخبر المتصفح أن نوع المستند هو HTML5.',
+          explainEn: '<!DOCTYPE html> declares to the browser that the document is HTML5.'
+        },
+        {
+          id: 2,
+          topic: 'HTML Structure',
+          ar: 'ماذا تحدد الخاصية lang="en" في الوسم التالي؟',
+          en: 'What does lang="en" specify in the tag below?',
+          code: '<html lang="en">',
+          options: [
+            { ar: 'إنهاء الصفحة وإغلاق المتصفح', en: 'Ends the page and closes the browser' },
+            { ar: 'أن لغة محتوى الصفحة هي اللغة الإنجليزية', en: 'That the language of the page is English' },
+            { ar: 'تفعيل الألوان في الجدول', en: 'Enables colors inside the table' },
+            { ar: 'تكبير حجم الخط في الصفحة', en: 'Increases the font size on the page' }
+          ],
+          correct: 1,
+          explainAr: 'الخاصية lang="en" تعني أن اللغة الأساسية لمحتوى الصفحة هي الإنجليزية.',
+          explainEn: 'lang="en" specifies that the primary language of the page is English.'
+        },
+        {
+          id: 3,
+          topic: 'HTML Structure',
+          ar: 'ما الذي يوضع داخل الوسم <head> في الكود التالي؟',
+          en: 'What is placed inside the <head> tag in the code below?',
+          code: '<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>Document</title>\n</head>',
+          options: [
+            { ar: 'الجدول والصور الظاهرة للمستخدم', en: 'Tables and images visible to the user' },
+            { ar: 'الأزرار والفقرات النصية فقط', en: 'Buttons and text paragraphs only' },
+            { ar: 'معلومات وإعدادات الصفحة مثل العنوان والترميز', en: 'Page settings and metadata like title and charset' },
+            { ar: 'الصفوف والأعمدة الخاصة بالجدول', en: 'The rows and columns of the table' }
+          ],
+          correct: 2,
+          explainAr: 'وسم <head> يحتوي على إعدادات ومعلومات الصفحة مثل <title> و <meta>.',
+          explainEn: 'The <head> section holds page metadata and settings such as <title> and <meta>.'
+        },
+        {
+          id: 4,
+          topic: 'HTML Structure',
+          ar: 'أين تظهر كلمة Document المكتوبة داخل الوسم <title> التالي؟',
+          en: 'Where does the word Document inside the <title> tag below appear?',
+          code: '<title>Document</title>',
+          options: [
+            { ar: 'داخل أول خلية في الجدول', en: 'Inside the first cell of the table' },
+            { ar: 'في أسفل الصفحة كملاحظة', en: 'At the bottom of the page as a note' },
+            { ar: 'فوق الجدول بخط كبير جداً', en: 'Above the table in very large text' },
+            { ar: 'في عنوان التبويب (Tab) أعلى المتصفح', en: 'In the browser tab title at the top' }
+          ],
+          correct: 3,
+          explainAr: 'وسم <title> يحدد النص الذي يظهر في شريط التبويب (Tab) الخاص بالمتصفح.',
+          explainEn: 'The <title> tag sets the text shown on the browser tab.'
+        },
+        {
+          id: 5,
+          topic: 'HTML Structure',
+          ar: 'أي وسم يحتوي على كل المحتوى المرئي الذي يظهر للمستخدم داخل الصفحة؟',
+          en: 'Which tag contains all the visible content displayed to the user on the page?',
+          code: '<body>\n    <!-- page content -->\n</body>',
+          options: [
+            { ar: '<body>', en: '<body>' },
+            { ar: '<head>', en: '<head>' },
+            { ar: '<meta>', en: '<meta>' },
+            { ar: '<title>', en: '<title>' }
+          ],
+          correct: 0,
+          explainAr: 'كل ما نريد عرضه للمستخدم داخل صفحة الويب يُكتب داخل الوسم <body>.',
+          explainEn: 'Everything visible on the web page is placed inside the <body> tag.'
+        },
+        {
+          id: 6,
+          topic: 'HTML Comments',
+          ar: 'ما وظيفة الرموز <!-- ... --> في كود HTML التالي؟',
+          en: 'What is the purpose of <!-- ... --> in the HTML code below?',
+          code: '<!-- Table -->',
+          options: [
+            { ar: 'إنشاء رابط ينتقل لصفحة أخرى', en: 'Create a link to another page' },
+            { ar: 'كتابة تعليق توضيحي لا يظهر في الصفحة', en: 'Write a comment that is not shown on the page' },
+            { ar: 'إضافة خط فاصل أسفل العنوان', en: 'Add a horizontal line under the heading' },
+            { ar: 'تغيير لون النص إلى اللون الأخضر', en: 'Change the text color to green' }
+          ],
+          correct: 1,
+          explainAr: '<!-- ... --> تُستخدم لكتابة التعليقات في HTML ويتجاهلها المتصفح عند العرض.',
+          explainEn: '<!-- ... --> defines an HTML comment that the browser ignores.'
+        },
+        {
+          id: 7,
+          topic: 'HTML Comments',
+          ar: 'في الكود التالي، لماذا لا تظهر كلمة Hello على الصفحة عند فتحها في المتصفح؟',
+          en: 'In the code below, why does the word Hello not appear when opened in the browser?',
+          code: '<!-- <span>Hello</span>\n<span>Hello</span> -->',
+          options: [
+            { ar: 'لأن الوسم <span> لا يدعم الكلمات الإنجليزية', en: 'Because <span> does not support English words' },
+            { ar: 'لأن كلمة Hello مكتوبة مرتين متتاليتين', en: 'Because Hello is written twice in a row' },
+            { ar: 'لأن الوسمين موضوعان داخل تعليق HTML', en: 'Because both tags are wrapped inside an HTML comment' },
+            { ar: 'لأن المتصفح لا يقرأ الوسم <body>', en: 'Because the browser cannot read <body>' }
+          ],
+          correct: 2,
+          explainAr: 'أي كود يوضع بين <!-- و --> يصبح تعليقاً ولا يعرضه المتصفح.',
+          explainEn: 'Any code placed between <!-- and --> is commented out and hidden by the browser.'
+        },
+        {
+          id: 8,
+          topic: 'Inline vs Block',
+          ar: 'ما نوع العنصر <span> في لغة HTML؟',
+          en: 'What type of element is <span> in HTML?',
+          code: '<span>Hello</span>',
+          options: [
+            { ar: 'عنصر جدول (Table element)', en: 'Table element' },
+            { ar: 'عنصر عنوان (Heading element)', en: 'Heading element' },
+            { ar: 'عنصر كتلة (Block element)', en: 'Block element' },
+            { ar: 'عنصر سطري (Inline element)', en: 'Inline element' }
+          ],
+          correct: 3,
+          explainAr: 'العنصر <span> هو عنصر سطري (Inline element) يأخذ مساحة محتواه فقط.',
+          explainEn: '<span> is an inline element that only takes up as much width as its content.'
+        },
+        {
+          id: 9,
+          topic: 'Inline vs Block',
+          ar: 'إذا أزلنا التعليق عن السطرين التاليين، كيف ستظهر كلمتا Hello في الصفحة؟',
+          en: 'If we uncomment the two lines below, how will the two Hello words appear on the page?',
+          code: '<span>Hello</span>\n<span>Hello</span>',
+          options: [
+            { ar: 'بجانب بعضهما في نفس السطر', en: 'Side by side on the same line' },
+            { ar: 'كل كلمة في سطر مستقل وتحت بعضهما', en: 'Each word on its own separate line' },
+            { ar: 'داخل خلايا جدول تلقائياً', en: 'Inside table cells automatically' },
+            { ar: 'تظهر الكلمة الأولى فقط وتختفي الثانية', en: 'Only the first word appears' }
+          ],
+          correct: 0,
+          explainAr: 'لأن <span> عنصر سطري (Inline)، فإن العنصرين يظهران بجانب بعضهما في نفس السطر.',
+          explainEn: 'Because <span> is an inline element, both appear side by side on the same line.'
+        },
+        {
+          id: 10,
+          topic: 'Inline vs Block',
+          ar: 'ما نوع العنصر <h1> في لغة HTML؟',
+          en: 'What type of element is <h1> in HTML?',
+          code: '<h1>Hello</h1>',
+          options: [
+            { ar: 'عنصر سطري (Inline element)', en: 'Inline element' },
+            { ar: 'عنصر كتلة (Block element)', en: 'Block element' },
+            { ar: 'عنصر تعليق (Comment element)', en: 'Comment element' },
+            { ar: 'عنصر خلية جدول (Cell element)', en: 'Table cell element' }
+          ],
+          correct: 1,
+          explainAr: 'العنصر <h1> هو عنصر كتلة (Block element) يأخذ عرض السطر بالكامل ويبدأ في سطر جديد.',
+          explainEn: '<h1> is a block-level element that starts on a new line and takes full width.'
+        },
+        {
+          id: 11,
+          topic: 'Inline vs Block',
+          ar: 'إذا أزلنا التعليق عن السطرين التاليين، كيف ستظهر كلمتا Hello في الصفحة؟',
+          en: 'If we uncomment the two lines below, how will the two Hello headings appear?',
+          code: '<h1>Hello</h1>\n<h1>Hello</h1>',
+          options: [
+            { ar: 'بجانب بعضهما في نفس السطر', en: 'Side by side on the same line' },
+            { ar: 'بخط صغير جداً لا يُرى', en: 'In very tiny unreadable text' },
+            { ar: 'كل كلمة في سطر جديد وتحت بعضهما', en: 'Each on a new line, stacked vertically' },
+            { ar: 'تظهر كلمة واحدة فقط في المتصفح', en: 'Only one word appears in the browser' }
+          ],
+          correct: 2,
+          explainAr: 'لأن <h1> عنصر كتلة (Block)، فإن كل عنوان يبدأ في سطر جديد تحت الآخر.',
+          explainEn: 'Because <h1> is a block element, each heading starts on a new line.'
+        },
+        {
+          id: 12,
+          topic: 'HTML Tables',
+          ar: 'أي وسم في HTML يُستخدم لإنشاء جدول؟',
+          en: 'Which HTML tag is used to create a table?',
+          code: '<table border="2">\n    ...\n</table>',
+          options: [
+            { ar: '<span>', en: '<span>' },
+            { ar: '<head>', en: '<head>' },
+            { ar: '<h1>', en: '<h1>' },
+            { ar: '<table>', en: '<table>' }
+          ],
+          correct: 3,
+          explainAr: 'الوسم <table> هو الوسم الأساسي لإنشاء جدول في HTML.',
+          explainEn: 'The <table> tag is the main container tag for creating an HTML table.'
+        },
+        {
+          id: 13,
+          topic: 'HTML Tables',
+          ar: 'ماذا تضيف الخاصية border="2" في السطر التالي؟',
+          en: 'What does border="2" add in the line below?',
+          code: '<table border="2">',
+          options: [
+            { ar: 'إطاراً (حدوداً) ظاهراً للجدول وخلاياه بسُمك 2', en: 'A visible border of width 2 around the table and cells' },
+            { ar: 'صفين إضافيين فارغين داخل الجدول', en: 'Two extra empty rows inside the table' },
+            { ar: 'عمودين إضافيين في نهاية الجدول', en: 'Two extra columns at the end of the table' },
+            { ar: 'تغيير لون النص إلى اللون الأزرق', en: 'Changes the text color to blue' }
+          ],
+          correct: 0,
+          explainAr: 'الخاصية border="2" تُظهر حدوداً (إطاراً) حول الجدول والخلايا بسُمك 2 بكسل.',
+          explainEn: 'border="2" displays borders with thickness 2 around the table and its cells.'
+        },
+        {
+          id: 14,
+          topic: 'HTML Tables',
+          ar: 'ما وظيفة الوسم <thead> في الجدول التالي؟',
+          en: 'What is the purpose of <thead> in the table below?',
+          code: '<thead>\n    <tr>\n        <th>Homework1</th>\n        <th>Homework2</th>\n        <th>Homework3</th>\n    </tr>\n</thead>',
+          options: [
+            { ar: 'إخفاء عناوين الجدول من الصفحة', en: 'Hides the table headers from the page' },
+            { ar: 'تجميع صف أو صفوف رأس (عناوين) الجدول', en: 'Groups the header row(s) of the table' },
+            { ar: 'حذف الصف الأول من الجدول', en: 'Deletes the first row of the table' },
+            { ar: 'وضع عنوان للصفحة في شريط المتصفح', en: 'Sets the page title in the browser tab' }
+          ],
+          correct: 1,
+          explainAr: '<thead> يجمع الجزء العلوي (رأس الجدول) الذي يحتوي على عناوين الأعمدة.',
+          explainEn: '<thead> groups the header content (column titles) at the top of the table.'
+        },
+        {
+          id: 15,
+          topic: 'HTML Tables',
+          ar: 'ما وظيفة الوسم <tbody> في الجدول التالي؟',
+          en: 'What is the purpose of <tbody> in the table below?',
+          code: '<tbody>\n    <tr>\n        <td>Completed</td>\n        <td>Incomplete</td>\n        <td>Incomplete</td>\n    </tr>\n</tbody>',
+          options: [
+            { ar: 'إنشاء عنوان رئيسي فوق الجدول', en: 'Creates a main heading above the table' },
+            { ar: 'تغيير نوع الخط في الصفحة كلها', en: 'Changes the font family of the whole page' },
+            { ar: 'تجميع صفوف البيانات الأساسية داخل جسم الجدول', en: 'Groups the main data rows in the table body' },
+            { ar: 'إضافة حدود خارجية للصفحة', en: 'Adds outer borders to the entire page' }
+          ],
+          correct: 2,
+          explainAr: '<tbody> يُستخدم لتجميع صفوف البيانات الفعلية في جسم الجدول.',
+          explainEn: '<tbody> groups the main body data rows of an HTML table.'
+        },
+        {
+          id: 16,
+          topic: 'HTML Tables',
+          ar: 'ماذا يُنشئ الوسم <tr> داخل الجدول؟',
+          en: 'What does the <tr> tag create inside a table?',
+          code: '<tr>\n    <td>Completed</td>\n    <td>Incomplete</td>\n    <td>Incomplete</td>\n</tr>',
+          options: [
+            { ar: 'عموداً واحداً فقط', en: 'A single column only' },
+            { ar: 'إطاراً حول الجدول', en: 'A border around the table' },
+            { ar: 'تعليقاً مخفياً في الكود', en: 'A hidden comment in the code' },
+            { ar: 'صفاً واحداً في الجدول (Table Row)', en: 'One row in the table (Table Row)' }
+          ],
+          correct: 3,
+          explainAr: 'tr هي اختصار Table Row وتُستخدم لإنشاء صف واحد داخل الجدول.',
+          explainEn: 'tr stands for Table Row and defines a single row in a table.'
+        },
+        {
+          id: 17,
+          topic: 'HTML Tables',
+          ar: 'ما وظيفة الوسم <th> في الكود التالي؟',
+          en: 'What is the purpose of the <th> tag in the code below?',
+          code: '<th>Homework1</th>',
+          options: [
+            { ar: 'إنشاء خلية عنوان للعمود (تظهر عادةً بخط عريض)', en: 'Creates a table header cell (usually bold and centered)' },
+            { ar: 'إنشاء سطر فارغ أسفل الجدول', en: 'Creates a blank line below the table' },
+            { ar: 'إضافة صورة داخل الجدول', en: 'Inserts an image inside the table' },
+            { ar: 'إغلاق وسم الجدول بالكامل', en: 'Closes the entire table tag' }
+          ],
+          correct: 0,
+          explainAr: 'th هي اختصار Table Header وتُنشئ خلية عنوان لعمود في الجدول.',
+          explainEn: 'th stands for Table Header and defines a header cell in a table.'
+        },
+        {
+          id: 18,
+          topic: 'HTML Tables',
+          ar: 'ما وظيفة الوسم <td> في الكود التالي؟',
+          en: 'What is the purpose of the <td> tag in the code below?',
+          code: '<td>Completed</td>',
+          options: [
+            { ar: 'حذف الجدول من الصفحة', en: 'Deletes the table from the page' },
+            { ar: 'إنشاء خلية بيانات عادية داخل صف الجدول (Table Data)', en: 'Creates a standard data cell inside a table row (Table Data)' },
+            { ar: 'تغيير عنوان تبويب المتصفح', en: 'Changes the browser tab title' },
+            { ar: 'إنشاء صف جديد بالكامل', en: 'Creates a whole new row' }
+          ],
+          correct: 1,
+          explainAr: 'td هي اختصار Table Data وتُستخدم لإنشاء خلية بيانات عادية داخل الصف.',
+          explainEn: 'td stands for Table Data and defines a regular data cell in a row.'
+        },
+        {
+          id: 19,
+          topic: 'HTML Tables',
+          ar: 'حسب الكود التالي، كم عدد الأعمدة الموجودة في هذا الجدول؟',
+          en: 'According to the code below, how many columns does this table have?',
+          code: '<thead>\n    <tr>\n        <th>Homework1</th>\n        <th>Homework2</th>\n        <th>Homework3</th>\n    </tr>\n</thead>',
+          options: [
+            { ar: 'عمود واحد (1)', en: '1 column' },
+            { ar: 'عمودان (2)', en: '2 columns' },
+            { ar: '3 أعمدة', en: '3 columns' },
+            { ar: '6 أعمدة', en: '6 columns' }
+          ],
+          correct: 2,
+          explainAr: 'يحتوي الصف على 3 خلايا (Homework1 و Homework2 و Homework3)، أي 3 أعمدة.',
+          explainEn: 'The row has 3 cells (Homework1, Homework2, Homework3), so there are 3 columns.'
+        },
+        {
+          id: 20,
+          topic: 'HTML Tables',
+          ar: 'وفقاً للجدول التالي، ما القيمة التي ستظهر أسفل العمود Homework1؟',
+          en: 'According to the table below, what value will appear under the Homework1 column?',
+          code: '<thead>\n    <tr>\n        <th>Homework1</th>\n        <th>Homework2</th>\n        <th>Homework3</th>\n    </tr>\n</thead>\n<tbody>\n    <tr>\n        <td>Completed</td>\n        <td>Incomplete</td>\n        <td>Incomplete</td>\n    </tr>\n</tbody>',
+          options: [
+            { ar: 'Incomplete', en: 'Incomplete' },
+            { ar: 'Homework2', en: 'Homework2' },
+            { ar: 'Document', en: 'Document' },
+            { ar: 'Completed', en: 'Completed' }
+          ],
+          correct: 3,
+          explainAr: 'الخلية الأولى في <tbody> هي Completed وتقابل العمود الأول Homework1.',
+          explainEn: 'The first cell in <tbody> is Completed, aligning under the first column Homework1.'
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      // State
+      let studentName = '';
+      let currentIndex = 0;
+      let userAnswers = new Array(QUESTIONS.length).fill(null);
+
+      // DOM elements
+      const startScreen = document.getElementById('startScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const resultScreen = document.getElementById('resultScreen');
+
+      const headerStudent = document.getElementById('headerStudent');
+      const studentNameInput = document.getElementById('studentNameInput');
+      const startError = document.getElementById('startError');
+      const startBtn = document.getElementById('startBtn');
+
+      const progressText = document.getElementById('progressText');
+      const answeredText = document.getElementById('answeredText');
+      const progressFill = document.getElementById('progressFill');
+      const qNumberBadge = document.getElementById('qNumberBadge');
+      const qTopicBadge = document.getElementById('qTopicBadge');
+      const qTextAr = document.getElementById('qTextAr');
+      const qTextEn = document.getElementById('qTextEn');
+      const qCode = document.getElementById('qCode');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const qMapGrid = document.getElementById('qMapGrid');
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitExamBtn = document.getElementById('submitExamBtn');
+
+      const resStudentName = document.getElementById('resStudentName');
+      const resTimestamp = document.getElementById('resTimestamp');
+      const resScore = document.getElementById('resScore');
+      const resPercent = document.getElementById('resPercent');
+      const resCorrect = document.getElementById('resCorrect');
+      const resWrong = document.getElementById('resWrong');
+      const mistakesContainer = document.getElementById('mistakesContainer');
+
+      const submitModal = document.getElementById('submitModal');
+      const submitModalText = document.getElementById('submitModalText');
+      const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      const unlockModal = document.getElementById('unlockModal');
+      const openUnlockBtn = document.getElementById('openUnlockBtn');
+      const unlockPinInput = document.getElementById('unlockPinInput');
+      const unlockError = document.getElementById('unlockError');
+      const cancelUnlockBtn = document.getElementById('cancelUnlockBtn');
+      const confirmUnlockBtn = document.getElementById('confirmUnlockBtn');
+
+      function loadSavedSubmission() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveSubmission(payload) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      function clearSubmission() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function countAnswered() {
+        return userAnswers.filter(function (a) { return a !== null; }).length;
+      }
+
+      function renderQuestionMap() {
+        qMapGrid.innerHTML = '';
+        QUESTIONS.forEach(function (q, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-dot';
+          if (userAnswers[idx] !== null) btn.classList.add('answered');
+          if (idx === currentIndex) btn.classList.add('current');
+          btn.textContent = String(idx + 1);
+          btn.addEventListener('click', function () {
+            currentIndex = idx;
+            renderQuestion();
+          });
+          qMapGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const total = QUESTIONS.length;
+        const answered = countAnswered();
+
+        progressText.textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + total + ' | Question ' + (currentIndex + 1) + ' of ' + total;
+        answeredText.textContent = 'تمت الإجابة على ' + answered + ' من ' + total + ' | Answered: ' + answered + '/' + total;
+        progressFill.style.width = (((currentIndex + 1) / total) * 100) + '%';
+
+        qNumberBadge.textContent = 'سؤال ' + q.id + ' | Q' + q.id;
+        qTopicBadge.textContent = q.topic;
+        qTextAr.textContent = q.ar;
+        qTextEn.textContent = q.en;
+
+        if (q.code) {
+          qCode.textContent = q.code;
+          qCode.classList.remove('hidden');
+        } else {
+          qCode.textContent = '';
+          qCode.classList.add('hidden');
+        }
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach(function (opt, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (userAnswers[currentIndex] === optIdx ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="option-letter">' + LETTERS[optIdx] + '</span>' +
+            '<span class="option-content">' +
+              '<span class="opt-ar">' + escapeHtml(opt.ar) + '</span>' +
+              '<span class="opt-en">' + escapeHtml(opt.en) + '</span>' +
+            '</span>';
+          btn.addEventListener('click', function () {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion();
+          });
+          optionsContainer.appendChild(btn);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === total - 1;
+        renderQuestionMap();
+      }
+
+      function showResultScreen(record) {
+        startScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+
+        headerStudent.textContent = 'الطالب: ' + record.name;
+        headerStudent.style.display = 'inline-block';
+
+        resStudentName.textContent = 'الطالب / Student: ' + record.name;
+        resTimestamp.textContent = 'وقت التسليم / Submitted at: ' + record.timestamp;
+
+        const total = QUESTIONS.length;
+        const correctCount = record.score;
+        const wrongCount = total - correctCount;
+        const pct = Math.round((correctCount / total) * 100);
+
+        resScore.textContent = correctCount + ' / ' + total;
+        resPercent.textContent = pct + '%';
+        resCorrect.textContent = String(correctCount);
+        resWrong.textContent = String(wrongCount);
+
+        mistakesContainer.innerHTML = '';
+        const wrongIndices = [];
+        for (let i = 0; i < total; i++) {
+          if (record.answers[i] !== QUESTIONS[i].correct) {
+            wrongIndices.push(i);
+          }
+        }
+
+        if (wrongIndices.length === 0) {
+          mistakesContainer.innerHTML =
+            '<div class="perfect-box">🎉 أحسنت! جميع إجاباتك صحيحة (20 / 20) ولا توجد أخطاء.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">Excellent! All 20 answers are correct with zero mistakes.</span></div>';
+          return;
+        }
+
+        wrongIndices.forEach(function (idx) {
+          const q = QUESTIONS[idx];
+          const chosenIdx = record.answers[idx];
+          const correctOpt = q.options[q.correct];
+
+          const chosenHtml = chosenIdx === null || chosenIdx === undefined
+            ? 'لم تتم الإجابة | Not answered'
+            : LETTERS[chosenIdx] + ') ' + escapeHtml(q.options[chosenIdx].ar) + ' — <span dir="ltr">' + escapeHtml(q.options[chosenIdx].en) + '</span>';
+
+          const correctHtml = LETTERS[q.correct] + ') ' + escapeHtml(correctOpt.ar) + ' — <span dir="ltr">' + escapeHtml(correctOpt.en) + '</span>';
+
+          const codeHtml = q.code ? '<pre class="code-block" style="margin-top:10px; margin-bottom:10px;">' + escapeHtml(q.code) + '</pre>' : '';
+
+          const item = document.createElement('div');
+          item.className = 'mistake-item';
+          item.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">' +
+              '<span class="q-badge">سؤال ' + q.id + ' | Q' + q.id + '</span>' +
+              '<span class="q-topic">' + escapeHtml(q.topic) + '</span>' +
+            '</div>' +
+            '<div class="q-text-ar" style="font-size:1.03rem;">' + escapeHtml(q.ar) + '</div>' +
+            '<div class="q-text-en" style="font-size:0.94rem; margin-bottom:8px;">' + escapeHtml(q.en) + '</div>' +
+            codeHtml +
+            '<div class="ans-row ans-wrong"><strong>إجابتك / Your Answer:</strong> ' + chosenHtml + '</div>' +
+            '<div class="ans-row ans-correct"><strong>الإجابة الصحيحة / Correct Answer:</strong> ' + correctHtml + '</div>' +
+            '<div class="ans-explain"><strong>التوضيح:</strong> ' + escapeHtml(q.explainAr) + '<br><span dir="ltr" style="display:inline-block; margin-top:3px;"><strong>Explanation:</strong> ' + escapeHtml(q.explainEn) + '</span></div>';
+          mistakesContainer.appendChild(item);
+        });
+      }
+
+      function finalizeExam() {
+        let score = 0;
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          if (userAnswers[i] === QUESTIONS[i].correct) {
+            score++;
+          }
+        }
+        const now = new Date();
+        const record = {
+          name: studentName,
+          score: score,
+          answers: userAnswers.slice(),
+          timestamp: now.toLocaleString('ar-EG')
+        };
+        saveSubmission(record);
+        submitModal.classList.add('hidden');
+        showResultScreen(record);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event Listeners
+      startBtn.addEventListener('click', function () {
+        const val = studentNameInput.value.trim();
+        if (!val) {
+          startError.classList.remove('hidden');
+          studentNameInput.focus();
+          return;
+        }
+        startError.classList.add('hidden');
+        studentName = val;
+        headerStudent.textContent = 'الطالب: ' + studentName;
+        headerStudent.style.display = 'inline-block';
+
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        currentIndex = 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      studentNameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          startBtn.click();
+        }
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      submitExamBtn.addEventListener('click', function () {
+        const answered = countAnswered();
+        const remaining = QUESTIONS.length - answered;
+        if (remaining > 0) {
+          submitModalText.innerHTML =
+            'أجبت على <strong>' + answered + '</strong> من أصل <strong>20</strong> سؤالاً (متبقي <strong>' + remaining + '</strong> بدون إجابة).<br>بمجرد التسليم لن تتمكن من تعديل الإجابات أو إعادة الاختبار.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered ' + answered + '/20 (' + remaining + ' unanswered). Once submitted, you cannot retake the exam.</span>';
+        } else {
+          submitModalText.innerHTML =
+            'أكملت الإجابة على جميع الأسئلة (20 / 20). هل أنت متأكد من تسليم الاختبار الآن؟<br>لن تتمكن من إعادة الاختبار بعد التسليم.<br><span dir="ltr" style="display:inline-block; margin-top:6px;">You answered all 20 questions. Are you sure you want to submit? Retaking is disabled.</span>';
+        }
+        submitModal.classList.remove('hidden');
+      });
+
+      cancelSubmitBtn.addEventListener('click', function () {
+        submitModal.classList.add('hidden');
+      });
+
+      confirmSubmitBtn.addEventListener('click', finalizeExam);
+
+      openUnlockBtn.addEventListener('click', function () {
+        unlockPinInput.value = '';
+        unlockError.classList.add('hidden');
+        unlockModal.classList.remove('hidden');
+        unlockPinInput.focus();
+      });
+
+      cancelUnlockBtn.addEventListener('click', function () {
+        unlockModal.classList.add('hidden');
+      });
+
+      confirmUnlockBtn.addEventListener('click', function () {
+        if (unlockPinInput.value.trim() === INSTRUCTOR_PIN) {
+          clearSubmission();
+          unlockModal.classList.add('hidden');
+          studentName = '';
+          userAnswers = new Array(QUESTIONS.length).fill(null);
+          currentIndex = 0;
+          studentNameInput.value = '';
+          headerStudent.style.display = 'none';
+          resultScreen.classList.add('hidden');
+          quizScreen.classList.add('hidden');
+          startScreen.classList.remove('hidden');
+        } else {
+          unlockError.classList.remove('hidden');
+        }
+      });
+
+      // Init: check if already submitted
+      const existing = loadSavedSubmission();
+      if (existing && Array.isArray(existing.answers)) {
+        showResultScreen(existing);
+      }
+    })();
+  </script>
+</body>
+</html>
