@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f766e;
+    --primary-hover: #0d625b;
+    --primary-light: #f0fdfa;
+    --accent: #0284c7;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+
+  header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Entry Screen */
+  .entry-box {
+    max-width: 520px;
+    margin: 40px auto;
+    text-align: center;
+  }
+
+  .entry-box h2 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .entry-box p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .input-group {
+    text-align: right;
+    margin-bottom: 16px;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.9rem;
+    margin-top: 6px;
+    min-height: 20px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background: #0369a1;
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Top Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .student-badge {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .progress-info {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Question Navigator Grid */
+  .nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+
+  .nav-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-pill.answered {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .nav-pill.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  /* Question Card */
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .q-num {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #99f6e4;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .q-text-en {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  pre.code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    border: 1px solid #334155;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: #ffffff;
+  }
+
+  .option-label:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .option-label.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-label input[type="radio"] {
+    margin-top: 5px;
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .option-text {
+    flex: 1;
+    font-size: 0.98rem;
+  }
+
+  .controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* Results & Mistakes Review */
+  .score-summary {
+    text-align: center;
+    padding: 28px 20px;
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .score-circle .score-val {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+
+  .score-circle .score-pct {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .mistake-card {
+    border: 1px solid #fecaca;
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .mistake-ans-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  @media (max-width: 600px) {
+    .mistake-ans-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ans-box {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+
+  .ans-wrong {
+    background: var(--danger-light);
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  .ans-correct {
+    background: var(--success-light);
+    border: 1px solid #86efac;
+    color: #166534;
+  }
+
+  .exp-box {
+    background: #f8fafc;
+    border-right: 4px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    border-radius: var(--radius);
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-box h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .modal-box p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  code.inline-code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.9em;
+    direction: ltr;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>اختبار</h1>
+</header>
+
+<div class="container">
+  <!-- Student Entry Screen -->
+  <section id="entryScreen" class="card entry-box">
+    <h2>تسجيل دخول الطالب / Student Login</h2>
+    <p>أدخل اسمك الكامل لبدء الاختبار (40 سؤالاً) / Enter your full name to start the quiz (40 questions)</p>
+    <div class="input-group">
+      <label for="studentNameInput">اسم الطالب / Student Name</label>
+      <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا / Type your name here...">
+      <div id="nameError" class="error-msg"></div>
+    </div>
+    <button type="button" id="startBtn" class="btn btn-primary" style="width: 100%;">ابدأ الاختبار / Start Quiz</button>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quizScreen" class="hidden">
+    <div class="toolbar">
+      <div>
+        <div class="student-badge" id="displayStudentName"></div>
+        <div class="progress-info" id="progressText">تمت الإجابة على 0 من 40 / Answered 0 of 40</div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="toggleViewBtn" class="btn btn-secondary btn-sm">عرض الكل / Full View</button>
+        <button type="button" id="submitTopBtn" class="btn btn-accent btn-sm">تسليم الاختبار / Submit</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div id="navGrid" class="nav-grid"></div>
+
+    <div id="singleViewContainer"></div>
+    <div id="fullViewContainer" class="hidden"></div>
+
+    <div id="bottomControls" class="controls-row">
+      <button type="button" id="prevBtnUI" class="btn btn-secondary">السابق / Previous</button>
+      <button type="button" id="nextBtnUI" class="btn btn-primary">التالي / Next</button>
+      <button type="button" id="submitBottomBtn" class="btn btn-accent hidden">تسليم الاختبار / Submit Quiz</button>
+    </div>
+  </section>
+
+  <!-- Result & Locked Screen -->
+  <section id="resultScreen" class="hidden">
+    <div class="card score-summary">
+      <div class="score-circle">
+        <span class="score-val" id="scoreValue">0 / 40</span>
+        <span class="score-pct" id="scorePercent">0%</span>
+      </div>
+      <h2 id="resultStudentName" style="margin-bottom: 6px;"></h2>
+      <p id="resultMessage" style="color: var(--muted); margin-bottom: 18px;"></p>
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="openUnlockModalBtn" class="btn btn-secondary btn-sm">فتح الاختبار (للمعلم) / Instructor Unlock</button>
+      </div>
+    </div>
+
+    <div id="mistakesSection" class="hidden">
+      <h3 style="margin-bottom: 12px; font-size: 1.15rem;">مراجعة الأخطاء / Mistakes Review</h3>
+      <div id="mistakesList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Confirm Submit Modal -->
+<div id="confirmModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>تأكيد تسليم الاختبار / Confirm Submission</h3>
+    <p id="confirmModalText"></p>
+    <div class="modal-actions">
+      <button type="button" id="cancelSubmitBtn" class="btn btn-secondary">إلغاء / Cancel</button>
+      <button type="button" id="confirmSubmitBtn" class="btn btn-primary">تأكيد التسليم / Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Instructor Unlock Modal -->
+<div id="unlockModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>فتح الاختبار للمعلم / Instructor Unlock</h3>
+    <p>أدخل رمز المعلم لإعادة فتح الاختبار / Enter the instructor PIN to unlock the quiz:</p>
+    <div class="input-group">
+      <input type="password" id="unlockPinInput" placeholder="رمز المعلم / PIN">
+      <div id="unlockError" class="error-msg"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="cancelUnlockBtn" class="btn btn-secondary">إلغاء / Cancel</button>
+      <button type="button" id="confirmUnlockBtn" class="btn btn-danger">فتح / Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "surah_js_quiz_v1_locked";
+  const INSTRUCTOR_PIN = "2026";
+
+  const QUESTIONS = [
+    {
+      code: "const prevBtn = document.getElementById('prevBtn');",
+      q: "ما وظيفة الدالة document.getElementById('prevBtn') في هذا السطر؟",
+      qEn: "What does document.getElementById('prevBtn') do in this line?",
+      options: [
+        "البحث عن عنصر HTML يحمل المعرف prevBtn / Finds the HTML element with id 'prevBtn'",
+        "إنشاء زر جديد في الصفحة باسم prevBtn / Creates a new button element named prevBtn",
+        "حذف العنصر الذي يحمل الاسم prevBtn / Deletes the element with the name prevBtn",
+        "تغيير لون الزر prevBtn في ملف CSS / Changes the color of prevBtn inside CSS"
+      ],
+      ans: 0,
+      exp: "الدالة getElementById تبحث داخل صفحة HTML عن العنصر الذي يمتلك id مطابقاً للاسم المكتوب بين القوسين. / getElementById searches the HTML document for the element with the matching id."
+    },
+    {
+      code: "const nextBtn = document.getElementById('nextBtn');",
+      q: "لماذا تم استخدام الكلمة المفتاحية const عند تعريف nextBtn؟",
+      qEn: "Why is the keyword const used when declaring nextBtn?",
+      options: [
+        "لجعل المتغير يقبل قيماً رقمية فقط / To restrict the variable to numeric values only",
+        "لتعريف مرجع ثابت لا يُعاد تعيينه لاحقاً / To declare a constant reference not reassigned later",
+        "لتشغيل الزر تلقائياً عند فتح الصفحة / To trigger the button automatically on page load",
+        "لإخفاء الزر عن المستخدم في المتصفح / To hide the button from the user in the browser"
+      ],
+      ans: 1,
+      exp: "نستخدم const لأن مرجع العنصر القادم من الصفحة لن يتغير أو يُعاد تعيينه لقيمة أخرى. / const is used because the element reference will not be reassigned."
+    },
+    {
+      code: "const playBtn = document.getElementById('playBtn');\nconst audioPlayer = document.getElementById('audioPlayer');",
+      q: "أي متغير من السطرين يمثل مشغل الصوت في الصفحة؟",
+      qEn: "Which variable from the two lines represents the audio player on the page?",
+      options: [
+        "المتغير playBtn الخاص بزر التشغيل / The variable playBtn for the play button",
+        "الدالة document الخاصة بالمتصفح / The browser object named document",
+        "المتغير audioPlayer المرتبط بالمشغل / The variable audioPlayer linked to the player",
+        "الدالة getElementById التي تجلب العنصر / The method getElementById that fetches elements"
+      ],
+      ans: 2,
+      exp: "المتغير audioPlayer تم ربطه بالعنصر صاحب المعرف 'audioPlayer' ليمثل مشغل الصوت. / audioPlayer is bound to the element with id 'audioPlayer'."
+    },
+    {
+      code: "const searchInput = document.getElementById('searchInput');",
+      q: "ما الغرض المتوقع من المتغير searchInput في هذا الكود؟",
+      qEn: "What is the expected purpose of the searchInput variable in this code?",
+      options: [
+        "حفظ عدد السور القرآنية في مصفوفة / Storing the total count of surahs in an array",
+        "تشغيل ملف الصوت عند الضغط عليه / Playing the audio file whenever it is clicked",
+        "تخزين رابط واجهة البرمجة API / Storing the URL of the external API endpoint",
+        "الإشارة إلى حقل البحث داخل الصفحة / Referencing the search input field on the page"
+      ],
+      ans: 3,
+      exp: "searchInput يشير إلى حقل الإدخال (input) المستخدم للبحث داخل الصفحة. / searchInput references the HTML input element used for searching."
+    },
+    {
+      code: "const surahList = document.getElementById('surahList');",
+      q: "ما نوع العنصر في HTML الذي يرتبط به surahList غالباً بناءً على باقي الكود؟",
+      qEn: "Based on the rest of the code, what HTML element is surahList most likely linked to?",
+      options: [
+        "عنصر قائمة مثل &lt;ul&gt; أو &lt;ol&gt; / A list element such as &lt;ul&gt; or &lt;ol&gt;",
+        "عنصر صورة &lt;img&gt; لعرض الخلفية / An image element &lt;img&gt; for background",
+        "عنصر عنوان رئيسي &lt;h1&gt; فقط / A main heading element &lt;h1&gt; only",
+        "عنصر جدول بيانات &lt;table&gt; كبير / A large data table element &lt;table&gt;"
+      ],
+      ans: 0,
+      exp: "لاحقاً في الكود نضيف عناصر &lt;li&gt; داخل surahList، لذا هو عنصر قائمة &lt;ul&gt; أو &lt;ol&gt;. / Later we append &lt;li&gt; items to surahList, so it is a &lt;ul&gt; or &lt;ol&gt;."
+    },
+    {
+      code: "const surahName = document.getElementById('surahName');\nconst readerName = document.getElementById('readerName');",
+      q: "كم عدد العناصر التي يتم جلبها من الصفحة في السطرين السابقين؟",
+      qEn: "How many DOM elements are retrieved from the page in the two lines above?",
+      options: [
+        "عنصر واحد فقط / Only one element",
+        "عنصران اثنان / Two elements",
+        "ثلاثة عناصر / Three elements",
+        "أربعة عناصر / Four elements"
+      ],
+      ans: 1,
+      exp: "كل سطر يستدعي document.getElementById مرة واحدة، فيكون المجموع عنصرين. / Each line calls getElementById once, totaling two elements."
+    },
+    {
+      code: "const prevBtn = document.getElementById('prevBtn');",
+      q: "ماذا تعيد الدالة getElementById إذا لم تجد عنصراً يحمل المعرف 'prevBtn'؟",
+      qEn: "What does getElementById return if no element has the id 'prevBtn'?",
+      options: [
+        "تعيد الرقم صفر 0 / It returns the number 0",
+        "تعيد مصفوفة فارغة [] / It returns an empty array []",
+        "تعيد القيمة null / It returns the value null",
+        "تعيد النص 'prevBtn' / It returns the string 'prevBtn'"
+      ],
+      ans: 2,
+      exp: "عند عدم وجود عنصر مطابق في الصفحة تعيد getElementById القيمة null. / If no matching element exists, getElementById returns null."
+    },
+    {
+      code: "const prevBtn = document.getElementById('prevBtn');\nconst nextBtn = document.getElementById('nextBtn');\nconst playBtn = document.getElementById('playBtn');",
+      q: "ما الكائن الأساسي الذي نستخدمه للوصول إلى عناصر صفحة HTML؟",
+      qEn: "What is the main object used to access elements of the HTML page?",
+      options: [
+        "الكائن console / The console object",
+        "الكائن fetch / The fetch object",
+        "الكائن response / The response object",
+        "الكائن document / The document object"
+      ],
+      ans: 3,
+      exp: "الكائن document يمثل صفحة الويب (DOM) ومن خلاله نصل للعناصر. / The document object represents the web page DOM."
+    },
+    {
+      code: "let surahs = []\nlet surahIndex = 0;",
+      q: "ما نوع البيانات المخزن مبدئياً في المتغير surahs؟",
+      qEn: "What data type is initially stored in the variable surahs?",
+      options: [
+        "مصفوفة فارغة (Array) / An empty Array",
+        "نص فارغ (String) / An empty String",
+        "رقم صحيح (Number) / An Integer Number",
+        "قيمة منطقية (Boolean) / A Boolean value"
+      ],
+      ans: 0,
+      exp: "الأقواس المربعة [] تعني مصفوفة فارغة (Empty Array). / Square brackets [] represent an empty array."
+    },
+    {
+      code: "let surahs = []\nlet surahIndex = 0;",
+      q: "لماذا استُخدمت الكلمة let هنا بدلاً من const؟",
+      qEn: "Why was the keyword let used here instead of const?",
+      options: [
+        "لأن let تعمل مع الأرقام فقط / Because let works with numbers only",
+        "لأن قيمة المتغيرين ستتغير لاحقاً / Because both values will change later",
+        "لأن const لا تقبل المصفوفات أبداً / Because const never accepts arrays",
+        "لأن let أسرع في جلب البيانات / Because let is faster at fetching data"
+      ],
+      ans: 1,
+      exp: "المتغير surahs سيمتلئ ببيانات السور، وsurahIndex سيتغير عند التنقل، لذا نستخدم let. / surahs will be populated and surahIndex will change, so let is used."
+    },
+    {
+      code: "let surahIndex = 0;",
+      q: "ما القيمة المبدئية للمتغير surahIndex؟",
+      qEn: "What is the initial value of the variable surahIndex?",
+      options: [
+        "القيمة 1 / The value 1",
+        "القيمة null / The value null",
+        "القيمة 0 / The value 0",
+        "القيمة undefined / The value undefined"
+      ],
+      ans: 2,
+      exp: "تم إسناد الرقم 0 مباشرة للمتغير surahIndex ليكون الفهرس الأول في المصفوفة. / 0 is assigned to surahIndex to point to the first array index."
+    },
+    {
+      code: "let surahs = []",
+      q: "كم عدد العناصر داخل المصفوفة surahs في لحظة تعريفها؟",
+      qEn: "How many items are inside the surahs array at the moment it is declared?",
+      options: [
+        "114 عنصراً / 114 items",
+        "10 عناصر / 10 items",
+        "عنصر واحد / 1 item",
+        "0 عناصر (فارغة) / 0 items (empty)"
+      ],
+      ans: 3,
+      exp: "المصفوفة [] فارغة تماماً عند تعريفها قبل جلب البيانات من الـ API. / The array [] is empty before data is fetched from the API."
+    },
+    {
+      code: "// https://api.alquran.cloud/v1/surah",
+      q: "ماذا تعني علامة // في بداية هذا السطر في JavaScript؟",
+      qEn: "What does // at the beginning of this line mean in JavaScript?",
+      options: [
+        "تعليق برمجي لا يتم تنفيذه / A code comment that is ignored",
+        "رابط يتم فتحه تلقائياً / A link that opens automatically",
+        "دالة لجلب البيانات من الإنترنت / A function to fetch online data",
+        "أمر لإيقاف تشغيل البرنامج / A command to stop the program"
+      ],
+      ans: 0,
+      exp: "العلامة // تُستخدم لكتابة تعليق (Comment) في سطر واحد لتوضيح الكود ولا ينفذه المتصفح. / // marks a single-line comment ignored by JavaScript."
+    },
+    {
+      code: "async function fetchSurahs() {",
+      q: "ما فائدة الكلمة المفتاحية async قبل function fetchSurahs()؟",
+      qEn: "What is the purpose of the async keyword before function fetchSurahs()?",
+      options: [
+        "تشغيل الدالة بشكل متزامن فقط / To run the function synchronously only",
+        "السماح باستخدام await داخل الدالة / To allow using await inside the function",
+        "منع حدوث أي أخطاء في الكود / To prevent any errors in the code",
+        "تحويل الدالة إلى متغير نصي / To convert the function into a string"
+      ],
+      ans: 1,
+      exp: "تُستخدم async لتعريف دالة غير متزامنة مما يسمح باستخدام الكلمة await بداخلها. / async defines an asynchronous function so await can be used inside it."
+    },
+    {
+      code: "try {\n  const response = await fetch('https://api.alquran.cloud/v1/surah');\n}\ncatch(error) {\n  console.error(error)\n}",
+      q: "ما وظيفة الكتلة try ... catch في هذه الدالة؟",
+      qEn: "What is the role of the try ... catch block in this function?",
+      options: [
+        "تكرار جلب البيانات عدة مرات / Repeating the data fetch multiple times",
+        "حذف البيانات القديمة من الذاكرة / Deleting old data from memory",
+        "التعامل مع الأخطاء إذا فشل التنفيذ / Handling errors if execution fails",
+        "ترتيب السور حسب الحروف الأبجدية / Sorting surahs alphabetically"
+      ],
+      ans: 2,
+      exp: "تُنفذ الأوامر داخل try، وإذا حدث خطأ ينتقل التنفيذ إلى catch للتعامل معه دون توقف البرنامج. / Code runs in try, and any thrown error is caught in catch."
+    },
+    {
+      code: "const response = await fetch('https://api.alquran.cloud/v1/surah');",
+      q: "ما وظيفة الدالة fetch() في هذا السطر؟",
+      qEn: "What does the fetch() function do in this line?",
+      options: [
+        "رسم عناصر HTML داخل الصفحة / Drawing HTML elements on the page",
+        "حفظ الملف على جهاز المستخدم / Saving a file to the user's device",
+        "تشغيل مقطع صوتي من المتصفح / Playing an audio clip in the browser",
+        "إرسال طلب لجلب بيانات من الرابط / Sending a request to get data from the URL"
+      ],
+      ans: 3,
+      exp: "الدالة fetch تُرسل طلباً عبر الشبكة (HTTP Request) إلى الرابط لجلب البيانات. / fetch sends a network request to the given URL to retrieve data."
+    },
+    {
+      code: "const response = await fetch('https://api.alquran.cloud/v1/surah');",
+      q: "لماذا نضع الكلمة await قبل fetch(...)؟",
+      qEn: "Why do we place await before fetch(...)?",
+      options: [
+        "لانتظار اكتمال الطلب قبل المتابعة / To wait for the request to finish first",
+        "لإلغاء الطلب إذا تأخر السيرفر / To cancel the request if the server lags",
+        "لطباعة الرابط في شاشة Console / To print the URL inside the Console",
+        "لتشفير البيانات القادمة من السيرفر / To encrypt data coming from the server"
+      ],
+      ans: 0,
+      exp: "await توقف تنفيذ السطر التالي داخل الدالة حتى يرد السيرفر بالاستجابة (Response). / await pauses execution inside the async function until the Promise resolves."
+    },
+    {
+      code: "const allData = await response.json()",
+      q: "ما وظيفة الدالة response.json()؟",
+      qEn: "What does response.json() do?",
+      options: [
+        "حذف البيانات غير المهمة من الرد / Deleting unimportant data from the response",
+        "تحويل رد السيرفر إلى كائن JS / Parsing the response into a JS object",
+        "إغلاق الاتصال بالسيرفر فوراً / Closing the server connection immediately",
+        "تحويل الكود إلى لغة بايثون / Converting the code into Python"
+      ],
+      ans: 1,
+      exp: "response.json() تقرأ جسم الاستجابة وتحوله من نص JSON إلى كائن أو مصفوفة JavaScript. / response.json() parses the JSON response body into a JavaScript object."
+    },
+    {
+      code: "surahs = allData.data;",
+      q: "من أين نحصل على قائمة السور الفعلية في هذا السطر؟",
+      qEn: "Where do we get the actual list of surahs in this line?",
+      options: [
+        "من الخاصية response.url / From the property response.url",
+        "من الدالة console.log / From the function console.log",
+        "من الخاصية data داخل allData / From the data property inside allData",
+        "من المتغير surahIndex / From the variable surahIndex"
+      ],
+      ans: 2,
+      exp: "بيانات الـ API ترجع ككائن allData، وقائمة السور موجودة داخل الخاصية data منه. / The API returns an object allData, and the surahs array is in allData.data."
+    },
+    {
+      code: "console.log(surahs);",
+      q: "ما الغرض من استخدام console.log(surahs)؟",
+      qEn: "What is the purpose of console.log(surahs)?",
+      options: [
+        "عرض السور للمستخدم في الصفحة / Displaying the surahs to the user on the page",
+        "تعديل أسماء السور داخل المصفوفة / Editing the surah names inside the array",
+        "إرسال السور إلى قاعدة بيانات / Sending the surahs to a database",
+        "طباعة قيمة surahs في أداة المطور / Printing surahs in developer console"
+      ],
+      ans: 3,
+      exp: "console.log تطبع البيانات في وحدة تحكم المطور (Console) للمساعدة في الفحص والتتبع. / console.log outputs data to the browser's developer console for debugging."
+    },
+    {
+      code: "renderSurahList(surahs)",
+      q: "ماذا يفعل هذا السطر داخل دالة fetchSurahs()؟",
+      qEn: "What does this line do inside fetchSurahs()?",
+      options: [
+        "يستدعي دالة عرض السور ويمرر المصفوفة / Calls the render function and passes surahs",
+        "يعرّف دالة جديدة فارغة / Defines a new empty function",
+        "يمسح محتوى المصفوفة surahs / Clears the contents of the surahs array",
+        "يوقف تنفيذ الكود عند هذا السطر / Stops code execution at this line"
+      ],
+      ans: 0,
+      exp: "يقوم باستدعاء الدالة renderSurahList وتمرير مصفوفة surahs إليها لعرضها في الصفحة. / It invokes renderSurahList and passes the surahs array to render them."
+    },
+    {
+      code: "catch(error) {\n  console.error(error)\n}",
+      q: "متى يتم تنفيذ السطر console.error(error)؟",
+      qEn: "When is the line console.error(error) executed?",
+      options: [
+        "دائماً بعد نجاح جلب السور / Always after surahs are fetched successfully",
+        "فقط عند حدوث خطأ داخل try / Only when an error occurs inside try",
+        "قبل استدعاء الدالة fetchSurahs() / Before calling the fetchSurahs() function",
+        "عندما يضغط المستخدم على زر البحث / When the user clicks the search button"
+      ],
+      ans: 1,
+      exp: "كتلة catch لا تعمل إلا إذا حدث خطأ (Exception) أثناء تنفيذ الكود داخل try. / The catch block runs only if an error is thrown inside try."
+    },
+    {
+      code: "console.error(error)",
+      q: "ما الفرق بين console.error و console.log؟",
+      qEn: "What is the difference between console.error and console.log?",
+      options: [
+        "console.error تصلح الخطأ تلقائياً / console.error fixes the error automatically",
+        "console.log تعمل في الموبايل فقط / console.log works on mobile only",
+        "console.error تطبع الرسالة كخطأ / console.error logs the message as an error",
+        "لا يوجد أي فرق في الشكل أبداً / There is no visual difference at all"
+      ],
+      ans: 2,
+      exp: "console.error تعرض الرسالة باللون الأحمر وتُصنف كخطأ في وحدة التحكم (Console). / console.error formats the output as an error message in the console."
+    },
+    {
+      code: "async function fetchSurahs() {\n  ...\n};\nfetchSurahs()",
+      q: "ما وظيفة السطر fetchSurahs() المكتوب بعد إغلاق الدالة؟",
+      qEn: "What is the purpose of fetchSurahs() written after the function closing brace?",
+      options: [
+        "حذف الدالة من الذاكرة / Removing the function from memory",
+        "نسخ الدالة لملف آخر / Copying the function to another file",
+        "تغيير اسم الدالة في الكود / Renaming the function in the code",
+        "تشغيل واستدعاء الدالة فعلياً / Actually calling and running the function"
+      ],
+      ans: 3,
+      exp: "تعريف الدالة لا يشغّلها؛ نحتاج إلى استدعائها بكتابة fetchSurahs() لتنفيذها. / Defining a function does not run it; fetchSurahs() invokes it."
+    },
+    {
+      code: "const response = await fetch('https://api.alquran.cloud/v1/surah');",
+      q: "ما نوع القيمة التي تعيدها الدالة fetch() قبل استخدام await؟",
+      qEn: "What does fetch() return before using await?",
+      options: [
+        "تعيد وعداً (Promise) / It returns a Promise",
+        "تعيد رقماً صحيحاً (Number) / It returns a Number",
+        "تعيد عنصر HTML (Element) / It returns an HTML Element",
+        "تعيد قيمة منطقية (Boolean) / It returns a Boolean"
+      ],
+      ans: 0,
+      exp: "الدالة fetch غير متزامنة وتعيد Promise، وawait تنتظر تحقق هذا الوعد. / fetch is asynchronous and returns a Promise."
+    },
+    {
+      code: "const allData = await response.json()",
+      q: "لماذا نستخدم await أيضاً مع response.json()؟",
+      qEn: "Why do we also use await with response.json()?",
+      options: [
+        "لأنها تطبع البيانات في الصفحة / Because it prints data to the page",
+        "لأن تحويل الرد لـ JSON غير متزامن / Because parsing JSON is asynchronous",
+        "لأن المتصفح يطلب كلمة مرور / Because the browser asks for a password",
+        "لأنها تحفظ البيانات في القرص / Because it saves data to disk"
+      ],
+      ans: 1,
+      exp: "الدالة response.json() تعيد Promise أيضاً، لذا نستخدم await للحصول على البيانات الجاهزة. / response.json() also returns a Promise, so await resolves it."
+    },
+    {
+      code: "const response = await fetch('https://api.alquran.cloud/v1/surah');",
+      q: "أي رابط (URL) يتم الاتصال به لجلب بيانات السور؟",
+      qEn: "Which URL is contacted to fetch the surah data?",
+      options: [
+        "https://api.alquran.cloud/v1/audio",
+        "https://api.alquran.cloud/v1/reader",
+        "https://api.alquran.cloud/v1/surah",
+        "https://api.alquran.cloud/v1/ayah"
+      ],
+      ans: 2,
+      exp: "الرابط المكتوب داخل fetch هو 'https://api.alquran.cloud/v1/surah'. / The URL passed to fetch is 'https://api.alquran.cloud/v1/surah'."
+    },
+    {
+      code: "function renderSurahList(surahs) {",
+      q: "ما اسم المعامل (Parameter) الذي تستقبله الدالة renderSurahList؟",
+      qEn: "What is the name of the parameter received by renderSurahList?",
+      options: [
+        "المعامل li / The parameter li",
+        "المعامل x / The parameter x",
+        "المعامل error / The parameter error",
+        "المعامل surahs / The parameter surahs"
+      ],
+      ans: 3,
+      exp: "المعامل المكتوب بين القوسين في تعريف الدالة هو surahs. / The parameter inside the function parentheses is surahs."
+    },
+    {
+      code: "surahs.forEach((x) => {",
+      q: "ما وظيفة الدالة forEach في هذا السطر؟",
+      qEn: "What does the forEach method do in this line?",
+      options: [
+        "المرور على كل عنصر في المصفوفة / Looping over each item in the array",
+        "حذف آخر عنصر من المصفوفة / Removing the last item from the array",
+        "دمج مصفوفتين في مصفوفة واحدة / Merging two arrays into one array",
+        "ترتيب العناصر من الأكبر للأصغر / Sorting items from largest to smallest"
+      ],
+      ans: 0,
+      exp: "forEach هي دالة للمصفوفات تنفذ الكود الموجود بداخلها مرة واحدة لكل عنصر في المصفوفة. / forEach executes the callback once for every element in the array."
+    },
+    {
+      code: "surahs.forEach((x) => { ... })",
+      q: "ماذا يمثل الحرف x داخل دالة forEach؟",
+      qEn: "What does x represent inside the forEach callback?",
+      options: [
+        "رقم فهرس المصفوفة فقط / The array index number only",
+        "العنصر الحالي (بيانات السورة) / The current item (surah object)",
+        "طول المصفوفة الكلي / The total length of the array",
+        "اسم المتصفح المستخدم / The name of the browser used"
+      ],
+      ans: 1,
+      exp: "المعامل الأول في forEach يمثل العنصر الحالي الذي نمر عليه في المصفوفة، وهو هنا كائن سورة. / The first parameter in forEach represents the current array element."
+    },
+    {
+      code: "surahs.forEach((x) => { ... })",
+      q: "ما نوع الدالة المكتوبة بالشكل (x) => { ... }؟",
+      qEn: "What type of function syntax is (x) => { ... }?",
+      options: [
+        "دالة غير متزامنة (Async Function) / An Async Function",
+        "دالة منشئة (Constructor Function) / A Constructor Function",
+        "دالة سهمية (Arrow Function) / An Arrow Function",
+        "دالة متكررة (Recursive Function) / A Recursive Function"
+      ],
+      ans: 2,
+      exp: "الشكل () => {} يُسمى Arrow Function (دالة سهمية) في JavaScript الحديثة. / The () => {} syntax is called an Arrow Function."
+    },
+    {
+      code: "const li = document.createElement('li')",
+      q: "ماذا يفعل هذا السطر؟",
+      qEn: "What does this line do?",
+      options: [
+        "يجلب عنصر &lt;li&gt; موجوداً بالفعل / Fetches an already existing &lt;li&gt; element",
+        "يمسح عنصر &lt;li&gt; من القائمة / Removes an &lt;li&gt; element from the list",
+        "يخفي عنصر &lt;li&gt; عن الشاشة / Hides an &lt;li&gt; element from screen",
+        "ينشئ عنصر &lt;li&gt; جديداً في الذاكرة / Creates a new &lt;li&gt; element in memory"
+      ],
+      ans: 3,
+      exp: "document.createElement('li') ينشئ عنصر قائمة &lt;li&gt; جديداً يمكننا تعبئته ثم إضافته للصفحة. / createElement('li') creates a new &lt;li&gt; DOM element."
+    },
+    {
+      code: "li.innerHTML = `\n  <span>${x.number}. ${x.name}</span>\n  <small>${x.englishName}</small>\n`;",
+      q: "ما اسم علامات التنصيص المائلة ` ` المستخدمة مع li.innerHTML؟",
+      qEn: "What are the backticks ` ` used with li.innerHTML called?",
+      options: [
+        "Template Literals (قوالب نصية) / Template Literals",
+        "Single Quotes (علامات مفردة) / Single Quotes",
+        "Double Quotes (علامات مزدوجة) / Double Quotes",
+        "Escape Characters (رموز الهروب) / Escape Characters"
+      ],
+      ans: 0,
+      exp: "العلامات المائلة ` ` تسمى Template Literals وتسمح بكتابة أسطر متعددة ودمج المتغيرات بسهولة. / Backticks define Template Literals, supporting multiline strings and interpolation."
+    },
+    {
+      code: "<span>${x.number}. ${x.name}</span>",
+      q: "ما وظيفة الرمز ${...} داخل القالب النصي؟",
+      qEn: "What is the purpose of ${...} inside the template literal?",
+      options: [
+        "إخفاء النص عن المتصفح / Hiding the text from the browser",
+        "إدراج قيمة متغير أو خاصية في النص / Inserting a variable or property value",
+        "تحويل النص إلى لون مختلف / Changing the text to a different color",
+        "إضافة تعليق برمجي في السطر / Adding a code comment on the line"
+      ],
+      ans: 1,
+      exp: "الصيغة ${} تقوم بإدراج (Interpolation) قيمة التعبير أو المتغير داخل النص. / ${} embeds JavaScript expressions directly inside a template literal."
+    },
+    {
+      code: "<span>${x.number}. ${x.name}</span>\n<small>${x.englishName}</small>",
+      q: "كم خاصية (Property) من الكائن x تم عرضها داخل العنصر li؟",
+      qEn: "How many properties of the object x are displayed inside the li element?",
+      options: [
+        "خاصية واحدة / One property",
+        "خاصيتان اثنتان / Two properties",
+        "ثلاث خصائص / Three properties",
+        "أربع خصائص / Four properties"
+      ],
+      ans: 2,
+      exp: "الخصائص المعروضة هي ثلاث: x.number و x.name و x.englishName. / Three properties are displayed: x.number, x.name, and x.englishName."
+    },
+    {
+      code: "<small>${x.englishName}</small>",
+      q: "ما وظيفة وسم &lt;small&gt; في هذا السطر؟",
+      qEn: "What is the purpose of the &lt;small&gt; tag in this line?",
+      options: [
+        "تكبير خط الاسم الإنجليزي / Making the English name font larger",
+        "تشغيل نطق الاسم الإنجليزي / Playing audio of the English name",
+        "جعل النص رابطاً تشعبياً / Turning the text into a hyperlink",
+        "عرض الاسم الإنجليزي بحجم خط أصغر / Displaying the English name in smaller text"
+      ],
+      ans: 3,
+      exp: "وسم &lt;small&gt; في HTML يُستخدم لعرض النص بحجم خط أصغر من النص الأساسي. / The &lt;small&gt; tag renders text in a smaller font size."
+    },
+    {
+      code: "surahList.appendChild(li)",
+      q: "ماذا يفعل الأمر appendChild(li)؟",
+      qEn: "What does appendChild(li) do?",
+      options: [
+        "يضيف العنصر li داخل surahList / Appends the li element inside surahList",
+        "يحذف العنصر li من surahList / Removes the li element from surahList",
+        "يستبدل surahList بالعنصر li / Replaces surahList with the li element",
+        "ينسخ العنصر li إلى الحافظة / Copies the li element to the clipboard"
+      ],
+      ans: 0,
+      exp: "appendChild تضيف العنصر الجديد li كعنصر ابن في نهاية القائمة surahList. / appendChild inserts the li node as the last child of surahList."
+    },
+    {
+      code: "li.innerHTML = `\n  <span>${x.number}. ${x.name}</span>\n  <small>${x.englishName}</small>\n`;",
+      q: "لماذا استخدمنا innerHTML بدلاً من textContent هنا؟",
+      qEn: "Why did we use innerHTML instead of textContent here?",
+      options: [
+        "لأن textContent لا تدعم الأرقام / Because textContent does not support numbers",
+        "لأن المحتوى يحتوي على وسوم HTML / Because the content includes HTML tags",
+        "لأن innerHTML تمنع أي أخطاء / Because innerHTML prevents all errors",
+        "لأن textContent تحذف العنصر / Because textContent deletes the element"
+      ],
+      ans: 1,
+      exp: "بما أن النص يحتوي على وسوم &lt;span&gt; و &lt;small&gt;، نستخدم innerHTML لتفسيرها كعناصر HTML. / innerHTML parses the &lt;span&gt; and &lt;small&gt; tags as HTML elements."
+    },
+    {
+      code: "surahList.appendChild(li)",
+      q: "إذا كانت المصفوفة surahs تحتوي على 114 سورة، فكم عنصر &lt;li&gt; سيتم إضافته؟",
+      qEn: "If the surahs array has 114 items, how many &lt;li&gt; elements will be added?",
+      options: [
+        "عنصر واحد فقط / Only 1 element",
+        "10 عناصر فقط / Only 10 elements",
+        "114 عنصراً / 114 elements",
+        "لن يضاف أي عنصر / No elements will be added"
+      ],
+      ans: 2,
+      exp: "الدالة forEach تتكرر بعدد عناصر المصفوفة، فتضيف 114 عنصر &lt;li&gt;. / forEach runs once per array item, appending 114 &lt;li&gt; elements."
+    },
+    {
+      code: "async function fetchSurahs() {\n  ...\n  renderSurahList(surahs)\n}\nfetchSurahs()",
+      q: "ماذا يحدث مباشرة بعد وصول بيانات السور وتحويلها في fetchSurahs()؟",
+      qEn: "What happens right after the surah data arrives and is parsed in fetchSurahs()?",
+      options: [
+        "يتم إغلاق الصفحة تلقائياً / The page closes automatically",
+        "يتم مسح القائمة surahList / The surahList element is cleared",
+        "يتم تشغيل أول سورة صوتياً / The first surah audio plays",
+        "يتم رسم قائمة السور في الصفحة / The surah list is rendered on the page"
+      ],
+      ans: 3,
+      exp: "بعد تخزين allData.data في surahs، تستدعي الدالة renderSurahList(surahs) لعرض السور في الصفحة. / After storing allData.data, renderSurahList(surahs) displays the list on the page."
+    }
+  ];
+
+  let studentName = "";
+  let currentIdx = 0;
+  let userAnswers = new Array(QUESTIONS.length).fill(null);
+  let isFullView = false;
+
+  const entryScreen = document.getElementById("entryScreen");
+  const quizScreen = document.getElementById("quizScreen");
+  const resultScreen = document.getElementById("resultScreen");
+
+  const studentNameInput = document.getElementById("studentNameInput");
+  const nameError = document.getElementById("nameError");
+  const startBtn = document.getElementById("startBtn");
+
+  const displayStudentName = document.getElementById("displayStudentName");
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const toggleViewBtn = document.getElementById("toggleViewBtn");
+  const submitTopBtn = document.getElementById("submitTopBtn");
+  const navGrid = document.getElementById("navGrid");
+
+  const singleViewContainer = document.getElementById("singleViewContainer");
+  const fullViewContainer = document.getElementById("fullViewContainer");
+  const bottomControls = document.getElementById("bottomControls");
+  const prevBtnUI = document.getElementById("prevBtnUI");
+  const nextBtnUI = document.getElementById("nextBtnUI");
+  const submitBottomBtn = document.getElementById("submitBottomBtn");
+
+  const scoreValue = document.getElementById("scoreValue");
+  const scorePercent = document.getElementById("scorePercent");
+  const resultStudentName = document.getElementById("resultStudentName");
+  const resultMessage = document.getElementById("resultMessage");
+  const mistakesSection = document.getElementById("mistakesSection");
+  const mistakesList = document.getElementById("mistakesList");
+
+  const confirmModal = document.getElementById("confirmModal");
+  const confirmModalText = document.getElementById("confirmModalText");
+  const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
+  const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
+
+  const openUnlockModalBtn = document.getElementById("openUnlockModalBtn");
+  const unlockModal = document.getElementById("unlockModal");
+  const unlockPinInput = document.getElementById("unlockPinInput");
+  const unlockError = document.getElementById("unlockError");
+  const cancelUnlockBtn = document.getElementById("cancelUnlockBtn");
+  const confirmUnlockBtn = document.getElementById("confirmUnlockBtn");
+
+  function safeGetStorage(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeSetStorage(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {
+      // Ignore storage failures in restricted contexts
+    }
+  }
+
+  function safeRemoveStorage(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      // Ignore storage failures
+    }
+  }
+
+  function escapeCode(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function createQuestionCardHTML(qObj, index) {
+    const selected = userAnswers[index];
+    const optionsHTML = qObj.options.map(function (opt, oIdx) {
+      const isChecked = selected === oIdx;
+      return (
+        '<label class="option-label ' + (isChecked ? "selected" : "") + '">' +
+          '<input type="radio" name="q_' + index + '" value="' + oIdx + '" ' + (isChecked ? "checked" : "") + '>' +
+          '<span class="option-text">' + opt + "</span>" +
+        "</label>"
+      );
+    }).join("");
+
+    return (
+      '<div class="card" data-qindex="' + index + '">' +
+        '<div class="q-header">' +
+          '<span class="q-num">سؤال ' + (index + 1) + " من " + QUESTIONS.length + " / Question " + (index + 1) + " of " + QUESTIONS.length + "</span>" +
+        "</div>" +
+        '<div class="q-text">' +
+          qObj.q +
+          '<span class="q-text-en">' + qObj.qEn + "</span>" +
+        "</div>" +
+        '<pre class="code-block"><code>' + escapeCode(qObj.code) + "</code></pre>" +
+        '<div class="options-list">' + optionsHTML + "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderNavGrid() {
+    navGrid.innerHTML = QUESTIONS.map(function (_, idx) {
+      const cls = ["nav-pill"];
+      if (userAnswers[idx] !== null) cls.push("answered");
+      if (!isFullView && idx === currentIdx) cls.push("current");
+      return '<button type="button" class="' + cls.join(" ") + '" data-nav="' + idx + '">' + (idx + 1) + "</button>";
+    }).join("");
+  }
+
+  function updateProgress() {
+    const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+    progressText.textContent = "تمت الإجابة على " + answeredCount + " من " + QUESTIONS.length + " / Answered " + answeredCount + " of " + QUESTIONS.length;
+    const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+    progressBar.style.width = pct + "%";
+  }
+
+  function renderQuiz() {
+    renderNavGrid();
+    updateProgress();
+
+    if (isFullView) {
+      singleViewContainer.classList.add("hidden");
+      fullViewContainer.classList.remove("hidden");
+      fullViewContainer.innerHTML = QUESTIONS.map(function (qObj, idx) {
+        return createQuestionCardHTML(qObj, idx);
+      }).join("");
+      prevBtnUI.classList.add("hidden");
+      nextBtnUI.classList.add("hidden");
+      submitBottomBtn.classList.remove("hidden");
+      toggleViewBtn.textContent = "سؤال واحد / Single View";
+    } else {
+      fullViewContainer.classList.add("hidden");
+      singleViewContainer.classList.remove("hidden");
+      singleViewContainer.innerHTML = createQuestionCardHTML(QUESTIONS[currentIdx], currentIdx);
+      prevBtnUI.classList.remove("hidden");
+      prevBtnUI.disabled = currentIdx === 0;
+      if (currentIdx === QUESTIONS.length - 1) {
+        nextBtnUI.classList.add("hidden");
+        submitBottomBtn.classList.remove("hidden");
+      } else {
+        nextBtnUI.classList.remove("hidden");
+        submitBottomBtn.classList.add("hidden");
+      }
+      toggleViewBtn.textContent = "عرض الكل / Full View";
+    }
+  }
+
+  function handleAnswerChange(e) {
+    const target = e.target;
+    if (target && target.type === "radio" && target.name.indexOf("q_") === 0) {
+      const qIdx = parseInt(target.name.split("_")[1], 10);
+      const val = parseInt(target.value, 10);
+      userAnswers[qIdx] = val;
+
+      const card = target.closest(".card");
+      if (card) {
+        const labels = card.querySelectorAll(".option-label");
+        labels.forEach(function (lbl) { lbl.classList.remove("selected"); });
+        const parentLbl = target.closest(".option-label");
+        if (parentLbl) parentLbl.classList.add("selected");
+      }
+      renderNavGrid();
+      updateProgress();
+    }
+  }
+
+  singleViewContainer.addEventListener("change", handleAnswerChange);
+  fullViewContainer.addEventListener("change", handleAnswerChange);
+
+  navGrid.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-nav]");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-nav"), 10);
+    currentIdx = idx;
+    if (isFullView) {
+      const targetCard = fullViewContainer.querySelector('[data-qindex="' + idx + '"]');
+      if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      renderQuiz();
+    }
+  });
+
+  prevBtnUI.addEventListener("click", function () {
+    if (currentIdx > 0) {
+      currentIdx--;
+      renderQuiz();
+    }
+  });
+
+  nextBtnUI.addEventListener("click", function () {
+    if (currentIdx < QUESTIONS.length - 1) {
+      currentIdx++;
+      renderQuiz();
+    }
+  });
+
+  toggleViewBtn.addEventListener("click", function () {
+    isFullView = !isFullView;
+    renderQuiz();
+  });
+
+  function openConfirmModal() {
+    const unanswered = userAnswers.filter(function (a) { return a === null; }).length;
+    if (unanswered > 0) {
+      confirmModalText.textContent = "لديك " + unanswered + " سؤال بدون إجابة. هل تريد التسليم الآن؟ لن تتمكن من إعادة المحاولة. / You have " + unanswered + " unanswered question(s). Submit now? You cannot retake the quiz.";
+    } else {
+      confirmModalText.textContent = "هل أنت متأكد من تسليم الاختبار؟ لن تتمكن من تعديل إجاباتك بعد التسليم. / Are you sure you want to submit? You cannot change your answers after submission.";
+    }
+    confirmModal.classList.remove("hidden");
+  }
+
+  submitTopBtn.addEventListener("click", openConfirmModal);
+  submitBottomBtn.addEventListener("click", openConfirmModal);
+
+  cancelSubmitBtn.addEventListener("click", function () {
+    confirmModal.classList.add("hidden");
+  });
+
+  function showResults(data, includeMistakes) {
+    entryScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    const pct = Math.round((data.score / data.total) * 100);
+    scoreValue.textContent = data.score + " / " + data.total;
+    scorePercent.textContent = pct + "%";
+    resultStudentName.textContent = "الطالب / Student: " + data.name;
+    resultMessage.textContent = "تم تسليم الاختبار وإغلاقه. / Quiz submitted and locked.";
+
+    if (includeMistakes && data.mistakes && data.mistakes.length > 0) {
+      mistakesSection.classList.remove("hidden");
+      mistakesList.innerHTML = data.mistakes.map(function (m) {
+        return (
+          '<div class="mistake-card">' +
+            '<div class="q-header">' +
+              '<span class="q-num">سؤال ' + (m.index + 1) + " / Question " + (m.index + 1) + "</span>" +
+            "</div>" +
+            '<div class="q-text">' + m.q + '<span class="q-text-en">' + m.qEn + "</span></div>" +
+            '<pre class="code-block"><code>' + escapeCode(m.code) + "</code></pre>" +
+            '<div class="mistake-ans-row">' +
+              '<div class="ans-box ans-wrong"><strong>إجابتك / Your answer:</strong><br>' + m.chosenText + "</div>" +
+              '<div class="ans-box ans-correct"><strong>الإجابة الصحيحة / Correct answer:</strong><br>' + m.correctText + "</div>" +
+            "</div>" +
+            '<div class="exp-box"><strong>التوضيح / Explanation:</strong> ' + m.exp + "</div>" +
+          "</div>"
+        );
+      }).join("");
+    } else if (includeMistakes && data.score === data.total) {
+      mistakesSection.classList.remove("hidden");
+      mistakesList.innerHTML = '<div class="card" style="text-align:center; color: var(--success); font-weight:700;">ممتاز! جميع إجاباتك صحيحة بدون أخطاء. / Excellent! All answers are correct.</div>';
+    } else {
+      mistakesSection.classList.add("hidden");
+      mistakesList.innerHTML = "";
+    }
+  }
+
+  confirmSubmitBtn.addEventListener("click", function () {
+    confirmModal.classList.add("hidden");
+    let score = 0;
+    const mistakes = [];
+
+    QUESTIONS.forEach(function (qObj, idx) {
+      const chosen = userAnswers[idx];
+      if (chosen === qObj.ans) {
+        score++;
+      } else {
+        mistakes.push({
+          index: idx,
+          q: qObj.q,
+          qEn: qObj.qEn,
+          code: qObj.code,
+          chosenText: chosen === null ? "لم تتم الإجابة / Not answered" : qObj.options[chosen],
+          correctText: qObj.options[qObj.ans],
+          exp: qObj.exp
+        });
+      }
+    });
+
+    const lockPayload = {
+      locked: true,
+      name: studentName,
+      score: score,
+      total: QUESTIONS.length
+    };
+    safeSetStorage(STORAGE_KEY, lockPayload);
+
+    showResults({
+      name: studentName,
+      score: score,
+      total: QUESTIONS.length,
+      mistakes: mistakes
+    }, true);
+  });
+
+  startBtn.addEventListener("click", function () {
+    const val = studentNameInput.value.trim();
+    if (!val) {
+      nameError.textContent = "يرجى إدخال اسم الطالب أولاً / Please enter your name first.";
+      return;
+    }
+    nameError.textContent = "";
+    studentName = val;
+    displayStudentName.textContent = "الطالب / Student: " + studentName;
+    entryScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    renderQuiz();
+  });
+
+  studentNameInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") startBtn.click();
+  });
+
+  openUnlockModalBtn.addEventListener("click", function () {
+    unlockPinInput.value = "";
+    unlockError.textContent = "";
+    unlockModal.classList.remove("hidden");
+    unlockPinInput.focus();
+  });
+
+  cancelUnlockBtn.addEventListener("click", function () {
+    unlockModal.classList.add("hidden");
+  });
+
+  confirmUnlockBtn.addEventListener("click", function () {
+    if (unlockPinInput.value.trim() === INSTRUCTOR_PIN) {
+      safeRemoveStorage(STORAGE_KEY);
+      unlockModal.classList.add("hidden");
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      currentIdx = 0;
+      isFullView = false;
+      studentName = "";
+      studentNameInput.value = "";
+      resultScreen.classList.add("hidden");
+      mistakesSection.classList.add("hidden");
+      entryScreen.classList.remove("hidden");
+    } else {
+      unlockError.textContent = "رمز غير صحيح / Incorrect PIN.";
+    }
+  });
+
+  unlockPinInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") confirmUnlockBtn.click();
+  });
+
+  // Check lock state on load
+  const saved = safeGetStorage(STORAGE_KEY);
+  if (saved && saved.locked) {
+    showResults(saved, false);
+  }
+})();
+</script>
+</body>
+</html>
