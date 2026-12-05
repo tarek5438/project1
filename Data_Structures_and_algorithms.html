@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أساسيات هياكل البيانات والخوارزميات — دليل تفاعلي مصور</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --border: #d8e2f0;
+      --text: #162033;
+      --text-muted: #52627a;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+      --font-scale: 1;
+      --sidebar-w: 270px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #2a3a5c;
+      --text: #eef4ff;
+      --text-muted: #9eb0cf;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.18);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Arabic Typesetting", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Progress bar */
+    .progress-strip {
+      height: 4px;
+      background: var(--surface-2);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 9%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.35s ease;
+    }
+
+    /* Layout */
+    .app-layout {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: calc(100vh - 66px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 1rem 0.75rem 2rem;
+      position: sticky;
+      top: 66px;
+      height: calc(100vh - 66px);
+      overflow-y: auto;
+    }
+
+    .nav-group-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0.65rem 0.75rem 0.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 0.62rem 0.75rem;
+      border-radius: 11px;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-2);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.25);
+      font-weight: 800;
+    }
+
+    .nav-badge {
+      margin-right: auto;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .nav-item.visited .nav-badge {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 1.5rem 1.75rem 3rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero p {
+      opacity: 0.94;
+      font-size: 0.98rem;
+      max-width: 72ch;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .analogy-box {
+      background: var(--warn-soft);
+      border-right: 4px solid var(--warn);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      margin: 0.85rem 0;
+    }
+
+    .analogy-box strong {
+      color: var(--warn);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .tip-box {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin: 0.85rem 0;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .pill.good { background: var(--success-soft); color: var(--success); border-color: transparent; }
+    .pill.mid { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .pill.bad { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .pill.info { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+
+    /* Interactive Stage */
+    .stage {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--surface);
+    }
+
+    .btn.accent { background: var(--accent); }
+    .btn.accent:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn.danger { background: var(--danger); }
+    .btn.danger:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn.warn { background: var(--warn); color: #fff; }
+
+    .input-ctrl {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.46rem 0.75rem;
+      font-size: 0.88rem;
+      font-family: inherit;
+      width: 115px;
+    }
+
+    .input-ctrl.wide {
+      width: 170px;
+    }
+
+    .status-log {
+      margin-top: 0.85rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Optional simple code collapsible */
+    .code-toggle {
+      margin-top: 0.9rem;
+    }
+
+    .code-panel {
+      display: none;
+      margin-top: 0.6rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      border: 1px solid #334155;
+    }
+
+    .code-panel.open {
+      display: block;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .code-comment { color: #94a3b8; }
+    .code-kw { color: #38bdf8; font-weight: 700; }
+    .code-str { color: #4ade80; }
+
+    /* Visual Elements for Simulators */
+    /* Array boxes */
+    .array-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+      padding: 0.8rem 0.2rem;
+    }
+
+    .arr-cell {
+      width: 68px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      text-align: center;
+      padding: 0.55rem 0.25rem;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .arr-cell .val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .arr-cell .idx {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border-radius: 6px;
+      padding: 0.08rem 0.35rem;
+      margin-top: 0.25rem;
+      display: inline-block;
+    }
+
+    .arr-cell.highlight {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      transform: translateY(-8px) scale(1.07);
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
+    }
+
+    .arr-cell.found {
+      background: var(--success-soft);
+      border-color: var(--success);
+      transform: translateY(-8px) scale(1.08);
+    }
+
+    .arr-cell.eliminated {
+      opacity: 0.28;
+      transform: scale(0.92);
+      border-style: dashed;
+    }
+
+    /* Linked List */
+    .ll-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem 0.2rem;
+      direction: ltr;
+    }
+
+    .ll-node {
+      display: flex;
+      align-items: stretch;
+      border: 2px solid var(--accent);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: all 0.35s ease;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .ll-node.active {
+      border-color: var(--warn);
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
+    }
+
+    .ll-data {
+      padding: 0.55rem 0.85rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .ll-ptr {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.55rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-left: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .ll-arrow {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .ll-null {
+      padding: 0.45rem 0.7rem;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    /* Stack */
+    .stack-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .stack-well {
+      width: min(280px, 100%);
+      min-height: 230px;
+      border: 3px solid var(--purple);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      background: var(--surface);
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.45rem;
+      position: relative;
+    }
+
+    .stack-item {
+      background: linear-gradient(135deg, var(--purple), var(--primary));
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      padding: 0.6rem;
+      border-radius: 10px;
+      animation: dropDown 0.35s ease;
+      position: relative;
+    }
+
+    .stack-item.top-glow {
+      box-shadow: 0 0 0 3px var(--warn);
+    }
+
+    @keyframes dropDown {
+      from { opacity: 0; transform: translateY(-28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Queue */
+    .queue-track {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 92px;
+      padding: 0.85rem;
+      border-top: 3px solid var(--accent);
+      border-bottom: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 12px;
+      overflow-x: auto;
+      direction: ltr;
+    }
+
+    .queue-item {
+      min-width: 78px;
+      padding: 0.65rem 0.75rem;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      animation: slideInRight 0.35s ease;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .queue-item .q-tag {
+      display: block;
+      font-size: 0.66rem;
+      opacity: 0.92;
+      margin-top: 0.15rem;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Hash Table */
+    .hash-machine {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hash-box {
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .hash-buckets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .bucket {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem;
+      transition: all 0.3s ease;
+    }
+
+    .bucket.hit {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      transform: scale(1.03);
+    }
+
+    .bucket-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .bucket-entry {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      animation: popIn 0.3s ease;
+    }
+
+    /* SVG containers for Tree, Graph, Big-O */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sorting bars */
+    .bars-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.55rem;
+      height: 220px;
+      padding: 1rem 0.5rem 0.4rem;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      direction: ltr;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      flex: 1;
+      max-width: 54px;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 9px 9px 4px 4px;
+      background: linear-gradient(180deg, var(--primary), #1e40af);
+      transition: height 0.3s ease, background 0.25s ease, transform 0.25s ease;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 6px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      min-height: 28px;
+    }
+
+    .bar.comparing {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      transform: translateY(-6px);
+    }
+
+    .bar.swapping {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      transform: scale(1.06);
+    }
+
+    .bar.sorted {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+    }
+
+    /* Recursion dolls */
+    .recursion-frames {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.75rem;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .rec-frame {
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      border-right: 4px solid var(--primary);
+      background: var(--surface-2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .rec-frame.base {
+      border-right-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .rec-frame.returning {
+      border-right-color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* Section Footer Nav */
+    .section-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        right: -300px;
+        height: calc(100vh - 64px);
+        z-index: 60;
+        transition: right 0.28s ease;
+        box-shadow: -8px 0 24px rgba(0,0,0,0.2);
+      }
+      .sidebar.open { right: 0; }
+      .main { padding: 1.1rem 1rem 2.5rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Problem-Solving Patterns Extra Styles */
+    .ptr-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.1rem 0.42rem;
+      border-radius: 6px;
+      margin-bottom: 0.25rem;
+      color: #fff;
+    }
+    .ptr-l { background: var(--primary); }
+    .ptr-r { background: var(--purple); }
+    .arr-cell.in-window {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+    }
+    .arr-cell.best-window {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .coin-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      min-height: 76px;
+      padding: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: center;
+    }
+    .coin-chip {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+      border: 3px solid #fef3c7;
+      animation: popIn 0.35s ease;
+    }
+    .dp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      padding: 0.85rem 0.2rem;
+      direction: ltr;
+    }
+    .dp-cell {
+      min-width: 68px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      text-align: center;
+      padding: 0.45rem 0.35rem;
+      transition: all 0.3s ease;
+    }
+    .dp-cell .dp-k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: block;
+    }
+    .dp-cell .dp-v {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: block;
+      margin-top: 0.15rem;
+    }
+    .dp-cell.source {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      transform: translateY(-5px);
+    }
+    .dp-cell.computed {
+      border-color: var(--success);
+      background: var(--success-soft);
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="tool-btn menu-toggle" id="menuToggleBtn" aria-label="فتح القائمة">☰ القائمة</button>
+      <div class="brand-icon">DSA</div>
+      <div>
+        <div class="brand-title">أساسيات هياكل البيانات والخوارزميات</div>
+        <span class="brand-sub">شرح مبسط وتفاعلي بالأنيميشن — بدون تعقيد برمجي</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="tool-btn" id="fontDownBtn" title="تصغير الخط">A-</button>
+      <button class="tool-btn" id="fontUpBtn" title="تكبير الخط">A+</button>
+      <button class="tool-btn" id="themeBtn" title="تبديل الوضع الليلي">🌙 ليلي</button>
+    </div>
+  </header>
+  <div class="progress-strip"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group-label">البداية والأساسيات</div>
+      <button class="nav-item active" data-sec="intro"><span>🧭</span> المقدمة و Big-O <span class="nav-badge">1</span></button>
+
+      <div class="nav-group-label">هياكل البيانات (Data Structures)</div>
+      <button class="nav-item" data-sec="arrays"><span>📦</span> المصفوفات (Arrays) <span class="nav-badge">2</span></button>
+      <button class="nav-item" data-sec="linkedlist"><span>🚂</span> القوائم المترابطة (Linked List) <span class="nav-badge">3</span></button>
+      <button class="nav-item" data-sec="stack"><span>🥞</span> المكدس (Stack) <span class="nav-badge">4</span></button>
+      <button class="nav-item" data-sec="queue"><span>🚶</span> الطابور (Queue) <span class="nav-badge">5</span></button>
+      <button class="nav-item" data-sec="hash"><span>🔑</span> جداول التجزئة (Hash Table) <span class="nav-badge">6</span></button>
+      <button class="nav-item" data-sec="tree"><span>🌳</span> الأشجار (Trees & BST) <span class="nav-badge">7</span></button>
+      <button class="nav-item" data-sec="graph"><span>🗺️</span> الرسوم البيانية (Graphs) <span class="nav-badge">8</span></button>
+
+      <div class="nav-group-label">الخوارزميات (Algorithms)</div>
+      <button class="nav-item" data-sec="search"><span>🔍</span> خوارزميات البحث (Search) <span class="nav-badge">9</span></button>
+      <button class="nav-item" data-sec="sort"><span>📊</span> خوارزميات الترتيب (Sort) <span class="nav-badge">10</span></button>
+
+      <div class="nav-group-label">تقنيات حل المشكلات الخمس (Problem Solving)</div>
+      <button class="nav-item" data-sec="recursion"><span>🪆</span> 1. العودية (Recursion) <span class="nav-badge">11</span></button>
+      <button class="nav-item" data-sec="twopointers"><span>👆</span> 2. المؤشران (Two Pointers) <span class="nav-badge">12</span></button>
+      <button class="nav-item" data-sec="slidingwindow"><span>🪟</span> 3. النافذة المنزلقة (Sliding Window) <span class="nav-badge">13</span></button>
+      <button class="nav-item" data-sec="greedy"><span>💰</span> 4. الخوارزمية الجشعة (Greedy) <span class="nav-badge">14</span></button>
+      <button class="nav-item" data-sec="dp"><span>🧠</span> 5. البرمجة الديناميكية (DP) <span class="nav-badge">15</span></button>
+
+      <div class="nav-group-label">المراجعة والتقييم</div>
+      <button class="nav-item" data-sec="summary"><span>🏆</span> المقارنة والاختبار <span class="nav-badge">16</span></button>
+    </aside>
+
+    <main class="main">
+
+      <!-- 1. INTRO & BIG-O -->
+      <section class="section active" id="sec-intro">
+        <div class="hero">
+          <span class="hero-tag">الدرس 1 من 12 — المفهوم الأساسي</span>
+          <h1>ما هي هياكل البيانات والخوارزميات؟</h1>
+          <p>قبل كتابة أي سطر كود، البرمجة الذكية تعتمد على فكرتين بسيطتين: <strong>كيف نرتب بياناتنا؟</strong> (هياكل البيانات)، و<strong>كيف ننفذ المهمة بأسرع خطوات؟</strong> (الخوارزميات).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">📦 هياكل البيانات (Data Structures)</div>
+            <p>هي <strong>الطريقة التي ننظّم ونخزّن بها المعلومات</strong> داخل ذاكرة الكمبيوتر حتى يسهل الوصول إليها وتعديلها بسرعة.</p>
+            <div class="analogy-box">
+              <strong>مثال من الحياة اليومية:</strong>
+              تخيل مكتبة فيها 10,000 كتاب. لو ألقيت الكتب عشوائياً على الأرض، ستحتاج ساعات لإيجاد كتاب واحد. أما لو رتبتها في أرفف حسب الموضوع والأبجدية، ستجده في ثوانٍ! <strong>الرفوف وطريقة الترتيب هي "هيكل البيانات".</strong>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">⚙️ الخوارزميات (Algorithms)</div>
+            <p>هي <strong>مجموعة خطوات واضحة ومرتبة</strong> لحل مشكلة معينة أو إنجاز مهمة محددة بأقل وقت وجهد ممكن.</p>
+            <div class="analogy-box">
+              <strong>مثال من الحياة اليومية:</strong>
+              وصفة تحضير كوب شاي (سخّن الماء ← ضع الشاي ← أضف السكر ← قلّب)، أو خطوات GPS لإيجاد أقصر طريق من بيتك للمدرسة. <strong>الخطوات نفسها هي "الخوارزمية".</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚡ قياس السرعة ببساطة: مفهوم Big-O Notation</div>
+          <p>كيف نعرف أن خوارزمية ما "سريعة" وأخرى "بطيئة"؟ لا نقيس بالثواني (لأن جهازك قد يكون أسرع من جهازي)، بل نقيس <strong>عدد الخطوات عندما يكبر حجم البيانات (n)</strong>.</p>
+          <div class="pill-row">
+            <span class="pill good">O(1) ثابت: خطوة واحدة دائماً (الأسرع!)</span>
+            <span class="pill info">O(log n) لوغاريتمي: نقسم المشكلة لنصفين كل مرة</span>
+            <span class="pill mid">O(n) خطي: نمر على العناصر واحداً تلو الآخر</span>
+            <span class="pill bad">O(n²) تربيعي: نقارن كل عنصر بباقي العناصر (بطيء مع الكثرة)</span>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="bigoSlider" style="font-weight:800;">جرّب تغيير عدد العناصر (n): <span id="bigoNLabel" style="color:var(--primary);">20</span> عنصر</label>
+              <input type="range" id="bigoSlider" min="4" max="100" value="20" style="flex:1; min-width:160px; accent-color: var(--primary);" />
+            </div>
+            <div class="grid-2" style="align-items:center;">
+              <div class="svg-stage">
+                <svg id="bigoSvg" viewBox="0 0 420 220" aria-label="رسم بياني لمقارنة Big-O"></svg>
+              </div>
+              <div id="bigoStats" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+            </div>
+            <div class="status-log" id="bigoLog">💡 حرّك الشريط لترى كيف ينفجر عدد الخطوات في O(n²) مقارنة بـ O(log n) و O(1)!</div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <span></span>
+          <button class="btn" data-go="arrays">التالي: المصفوفات (Arrays) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 2. ARRAYS -->
+      <section class="section" id="sec-arrays">
+        <div class="hero">
+          <span class="hero-tag">الدرس 2 من 12 — هيكل بيانات أساسي</span>
+          <h1>المصفوفات (Arrays)</h1>
+          <p>مجموعة من الخانات المتجاورة في الذاكرة، لكل خانة رقم تعريف ثابت يُسمى <strong>الفهرس (Index)</strong> ويبدأ دائماً من الصفر (0).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💡 الفكرة ببساطة</div>
+          <p>تخيل صفاً من <strong>صناديق البريد المرقمة</strong> (0، 1، 2، 3...). لو طلبت منك محتوى الصندوق رقم 3، ستتجه إليه مباشرة في خطوة واحدة دون فتح الصناديق قبله!</p>
+          <div class="analogy-box">
+            <strong>أين نستخدمها؟</strong>
+            درجات طلاب فصل، أيام الأسبوع، صفوف مقاعد السينما، أو قائمة صور في المعرض.
+          </div>
+          <div class="pill-row">
+            <span class="pill good">✅ الوصول بالرقم (Index): فوري O(1)</span>
+            <span class="pill good">✅ الإضافة في النهاية: سريعة O(1)</span>
+            <span class="pill bad">⚠️ الإضافة أو الحذف في البداية/المنتصف: بطيء O(n) لأن كل العناصر تضطر للزحزحة!</span>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="number" id="arrValInput" class="input-ctrl" value="99" placeholder="القيمة" />
+              <input type="number" id="arrIdxInput" class="input-ctrl" value="2" min="0" max="10" placeholder="المكان (Index)" />
+              <button class="btn accent" id="arrReadBtn">👁️ اقرأ من المكان</button>
+              <button class="btn" id="arrInsertBtn">➕ أضف في المكان</button>
+              <button class="btn danger" id="arrDeleteBtn">🗑️ احذف من المكان</button>
+              <button class="btn secondary" id="arrResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="array-row" id="arrContainer"></div>
+            <div class="status-log" id="arrLog">💡 جرّب قراءة خانة بالـ Index أو إضافة رقم في المنتصف لمشاهدة إزاحة العناصر.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-arr">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-arr"><span class="code-comment"># مصفوفة بسيطة في بايثون (قائمة)</span>
+scores = [15, 28, 42, 60, 75]
+print(scores[2])       <span class="code-comment"># قراءة فورية للعنصر رقم 2 ← 42</span>
+scores.append(90)      <span class="code-comment"># إضافة في النهاية</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="intro">➡️ السابق: المقدمة</button>
+          <button class="btn" data-go="linkedlist">التالي: القوائم المترابطة ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 3. LINKED LIST -->
+      <section class="section" id="sec-linkedlist">
+        <div class="hero">
+          <span class="hero-tag">الدرس 3 من 12 — هيكل بيانات مرن</span>
+          <h1>القوائم المترابطة (Linked Lists)</h1>
+          <p>عناصر متفرقة في الذاكرة (ليست بجانب بعضها)، لكن كل عنصر يحمل <strong>قيمته + سهم (مؤشر)</strong> يدلّك على مكان العنصر التالي.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🚂 تشبيه القطار ولعبة البحث عن الكنز</div>
+          <p>كل عربة قطار تُسمى <strong>عقدة (Node)</strong>. إذا أردت إضافة عربة جديدة في البداية أو المنتصف، لا تحتاج لتحريك باقي العربات؛ فقط <strong>تفك الخطاف (السهم) وتربط العربة الجديدة!</strong></p>
+          <div class="analogy-box">
+            <strong>الفرق الجوهري عن المصفوفة:</strong>
+            في المصفوفة يمكنك القفز للعنصر رقم 4 مباشرة. أما في القائمة المترابطة، عليك البدء من <strong>الرأس (Head)</strong> واتباع الأسهم عربة تلو الأخرى حتى تصل (لذلك البحث فيها <strong>O(n)</strong>، لكن الإضافة في البداية فورية <strong>O(1)</strong>).
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="text" id="llValInput" class="input-ctrl" value="50" placeholder="القيمة" />
+              <button class="btn" id="llAddHeadBtn">➕ أضف في البداية (Head)</button>
+              <button class="btn accent" id="llAddTailBtn">➕ أضف في النهاية (Tail)</button>
+              <button class="btn warn" id="llSearchBtn">🔍 ابحث خطوة بخطوة</button>
+              <button class="btn danger" id="llDelHeadBtn">🗑️ احذف البداية</button>
+              <button class="btn secondary" id="llResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="ll-container" id="llContainer"></div>
+            <div class="status-log" id="llLog">💡 جرّب الإضافة في البداية لترى كيف يتحول مؤشر Head فوراً بدون تحريك باقي العقد.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-ll">💻 عرض خطوات بسيطة جداً (اختياري)</button>
+            <pre class="code-panel" id="code-ll"><span class="code-comment"># فكرة العقدة الواحدة (Node)</span>
+<span class="code-kw">class</span> Node:
+    data = 10      <span class="code-comment"># القيمة المخزنة</span>
+    next = None    <span class="code-comment"># السهم الذي يشير للعقدة التالية</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="arrays">➡️ السابق: المصفوفات</button>
+          <button class="btn" data-go="stack">التالي: المكدس (Stack) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 4. STACK -->
+      <section class="section" id="sec-stack">
+        <div class="hero">
+          <span class="hero-tag">الدرس 4 من 12 — قاعدة LIFO</span>
+          <h1>المكدس (Stack)</h1>
+          <p>هيكل بيانات يعمل بقاعدة ذهبية واحدة: <strong>آخر من يدخل هو أول من يخرج (Last In, First Out — LIFO)</strong>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🥞 تشبيه كومة الأطباق وزر التراجع</div>
+          <p>عندما تضع أطباقاً فوق بعضها، لا يمكنك سحب الطبق الأسفل مباشرة؛ عليك دائماً التعامل مع <strong>أعلى طبق (Top)</strong> فقط.</p>
+          <div class="analogy-box">
+            <strong>أين نستخدمه يومياً؟</strong>
+            زر التراجع <strong>(Undo / Ctrl+Z)</strong> في برامج الكتابة والتصميم (آخر حركة قمت بها هي أول حركة تتراجع عنها)، وزر <strong>الرجوع (Back)</strong> في متصفح الإنترنت!
+          </div>
+          <div class="pill-row">
+            <span class="pill good">Push (إضافة للأعلى): O(1)</span>
+            <span class="pill good">Pop (سحب من الأعلى): O(1)</span>
+            <span class="pill info">Peek (نظرة على الأعلى بدون سحب): O(1)</span>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="text" id="stackInput" class="input-ctrl wide" value="تعديل العنوان" placeholder="اكتب خطوة أو طبق" />
+              <button class="btn" id="stackPushBtn">⬇️ Push (أضف للأعلى)</button>
+              <button class="btn danger" id="stackPopBtn">⬆️ Pop (اسحب / تراجع)</button>
+              <button class="btn warn" id="stackPeekBtn">👀 Peek (أعلى عنصر)</button>
+              <button class="btn secondary" id="stackResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="stack-wrap">
+              <div style="font-size:0.82rem; font-weight:800; color:var(--purple);">⬇️ الدخول والخروج من الأعلى فقط (TOP) ⬆️</div>
+              <div class="stack-well" id="stackWell"></div>
+            </div>
+            <div class="status-log" id="stackLog">💡 اضغط Push لإضافة إجراء جديد، ثم Pop لتجربة مبدأ التراجع (LIFO).</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-stack">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-stack">stack = []
+stack.append(<span class="code-str">"خطوة 1"</span>)   <span class="code-comment"># Push</span>
+stack.append(<span class="code-str">"خطوة 2"</span>)   <span class="code-comment"># Push</span>
+last = stack.pop()        <span class="code-comment"># Pop ← يعيد "خطوة 2"</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="linkedlist">➡️ السابق: القوائم المترابطة</button>
+          <button class="btn" data-go="queue">التالي: الطابور (Queue) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 5. QUEUE -->
+      <section class="section" id="sec-queue">
+        <div class="hero">
+          <span class="hero-tag">الدرس 5 من 12 — قاعدة FIFO</span>
+          <h1>الطابور (Queue)</h1>
+          <p>هيكل بيانات عادل تماماً يعمل بقاعدة: <strong>أول من يدخل هو أول من يخرج (First In, First Out — FIFO)</strong>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🚶 تشبيه طابور الكاشير وطابعة المكتب</div>
+          <p>الشخص الذي يصل أولاً يقف في <strong>المقدمة (Front)</strong> ويتم خدمته أولاً، بينما الشخص الجديد يقف في <strong>نهاية الطابور (Rear)</strong>.</p>
+          <div class="analogy-box">
+            <strong>أين نستخدمه يومياً؟</strong>
+            قائمة ملفات الطباعة (الملف الأول يُطبع أولاً)، طلبات خدمة العملاء، وجدولة مهام المعالج في نظام التشغيل.
+          </div>
+          <div class="pill-row">
+            <span class="pill good">Enqueue (دخول من الخلف): O(1)</span>
+            <span class="pill good">Dequeue (خروج من الأمام): O(1)</span>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="text" id="queueInput" class="input-ctrl wide" value="عميل جديد" placeholder="اسم الطلب/العميل" />
+              <button class="btn accent" id="queueEnqBtn">➕ Enqueue (دخول الطابور)</button>
+              <button class="btn danger" id="queueDeqBtn">✅ Dequeue (خدمة الأول)</button>
+              <button class="btn secondary" id="queueResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:800; color:var(--accent); margin-bottom:0.35rem; direction:ltr;">
+              <span>⬅️ خروج (Front)</span>
+              <span>دخول (Rear) ⬅️</span>
+            </div>
+            <div class="queue-track" id="queueTrack"></div>
+            <div class="status-log" id="queueLog">💡 لاحظ أن الخروج دائماً من جهة Front والدخول من جهة Rear.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-queue">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-queue"><span class="code-kw">from</span> collections <span class="code-kw">import</span> deque
+queue = deque([<span class="code-str">"ملف 1"</span>, <span class="code-str">"ملف 2"</span>])
+queue.append(<span class="code-str">"ملف 3"</span>)     <span class="code-comment"># Enqueue</span>
+first = queue.popleft()    <span class="code-comment"># Dequeue ← يعيد "ملف 1"</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="stack">➡️ السابق: المكدس</button>
+          <button class="btn" data-go="hash">التالي: جداول التجزئة ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 6. HASH TABLE -->
+      <section class="section" id="sec-hash">
+        <div class="hero">
+          <span class="hero-tag">الدرس 6 من 12 — البحث الفوري O(1)</span>
+          <h1>جداول التجزئة (Hash Tables)</h1>
+          <p>أسرع طريقة لتخزين بيانات على شكل <strong>مفتاح وقيمة (Key → Value)</strong> والعثور عليها في خطوة واحدة تقريباً!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔑 تشبيه خزائن الأمانات والآلة السحرية</div>
+          <p>تخيل أن لديك 6 خزائن مرقمة من 0 إلى 5. عندما تعطي النظام اسماً (مثل <strong>"سارة"</strong>)، تدخله في آلة حسابية صغيرة تُسمى <strong>دالة التجزئة (Hash Function)</strong> فتحوله فوراً لرقم خزنة (مثلاً خزنة 3). عند البحث عن "سارة" لاحقاً، تدخل الاسم لنفس الآلة فتخبرك فوراً: "اذهب للخزنة 3"!</p>
+          <div class="analogy-box">
+            <strong>ماذا لو حصل تصادم (Collision)؟</strong>
+            أحياناً يأخذ اسمان مختلفان نفس رقم الخزنة! الحل البسيط هو وضع <strong>قائمة صغيرة داخل نفس الخزنة</strong> (تُسمى Chaining) تتسع لهما معاً.
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="text" id="hashKeyInput" class="input-ctrl" value="سارة" placeholder="الاسم (المفتاح)" />
+              <input type="text" id="hashValInput" class="input-ctrl" value="0109988" placeholder="القيمة (الرقم)" />
+              <button class="btn" id="hashPutBtn">🔐 خزّن في الجدول</button>
+              <button class="btn accent" id="hashFindBtn">🔍 ابحث بالاسم</button>
+              <button class="btn secondary" id="hashResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="hash-machine" id="hashMachine">
+              <span class="hash-box" style="background:var(--primary-soft); color:var(--primary);" id="hmInput">المفتاح: ؟</span>
+              <span>⬅️</span>
+              <span class="hash-box" style="background:var(--purple-soft); color:var(--purple);">⚙️ دالة Hash (مجموع الحروف % 6)</span>
+              <span>⬅️</span>
+              <span class="hash-box" style="background:var(--warn-soft); color:var(--warn);" id="hmOut">خزنة رقم: ؟</span>
+            </div>
+            <div class="hash-buckets" id="hashBuckets"></div>
+            <div class="status-log" id="hashLog">💡 اكتب اسماً ورقماً واضغط "خزّن" لمشاهدة كيف تختار دالة التجزئة رقم الخزنة فوراً.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-hash">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-hash"><span class="code-comment"># القاموس (Dictionary) في بايثون هو Hash Table جاهز</span>
+phonebook = {<span class="code-str">"أحمد"</span>: <span class="code-str">"0101122"</span>, <span class="code-str">"سارة"</span>: <span class="code-str">"0109988"</span>}
+print(phonebook[<span class="code-str">"سارة"</span>])  <span class="code-comment"># وصول فوري في خطوة واحدة!</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="queue">➡️ السابق: الطابور</button>
+          <button class="btn" data-go="tree">التالي: الأشجار (Trees) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 7. TREES & BST -->
+      <section class="section" id="sec-tree">
+        <div class="hero">
+          <span class="hero-tag">الدرس 7 من 12 — البيانات الهرمية</span>
+          <h1>الأشجار وشجرة البحث الثنائية (Trees & BST)</h1>
+          <p>هيكل هرمي يبدأ من أعلى بنقطة واحدة تسمى <strong>الجذر (Root)</strong> ويتفرع إلى أبناء (Children) حتى نصل للأطراف المسماة <strong>الأوراق (Leaves)</strong>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🌳 القاعدة السحرية لشجرة البحث الثنائية (BST)</div>
+          <p>في <strong>شجرة البحث الثنائية (Binary Search Tree)</strong>، لكل عقدة ابنان على الأكثر، وتتبع قاعدة منظمة جداً:</p>
+          <div class="analogy-box">
+            <strong>القاعدة الذهبية:</strong>
+            كل رقم <strong>أصغر</strong> يذهب إلى <strong>اليسار</strong>، وكل رقم <strong>أكبر</strong> يذهب إلى <strong>اليمين</strong>! بفضل هذه القاعدة، البحث عن أي رقم يستبعد نصف الشجرة في كل خطوة (<strong>O(log n)</strong>).
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <input type="number" id="bstInput" class="input-ctrl" value="40" min="1" max="99" placeholder="رقم (1-99)" />
+              <button class="btn" id="bstInsertBtn">🌱 أضف رقم للشجرة</button>
+              <button class="btn accent" id="bstSearchBtn">🔍 ابحث بالأنيميشن</button>
+              <button class="btn warn" id="bstTraverseBtn">✨ مرور مرتب (In-Order)</button>
+              <button class="btn secondary" id="bstResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="svg-stage">
+              <svg id="bstSvg" viewBox="0 0 640 310" aria-label="شجرة بحث ثنائية تفاعلية"></svg>
+            </div>
+            <div class="status-log" id="bstLog">💡 جرّب البحث عن الرقم 35 أو إضافة الرقم 40 وشاهد المسار من الجذر خطوة بخطوة.</div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="hash">➡️ السابق: جداول التجزئة</button>
+          <button class="btn" data-go="graph">التالي: الرسوم البيانية (Graphs) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 8. GRAPHS -->
+      <section class="section" id="sec-graph">
+        <div class="hero">
+          <span class="hero-tag">الدرس 8 من 12 — الشبكات والعلاقات</span>
+          <h1>الرسوم البيانية (Graphs)</h1>
+          <p>تتكوّن من نقاط تُسمى <strong>عُقد (Nodes / Vertices)</strong> وخطوط تربط بينها تُسمى <strong>حواف أو روابط (Edges)</strong> لتمثيل العلاقات والشبكات.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🗺️ تشبيه خريطة المدن وشبكات التواصل</div>
+          <p>تطبيقات مثل خرائط جوجل (مدن وطرق) أو فيسبوك (أشخاص وصداقات) كلها مبنية على <strong>Graphs</strong>. لاستكشاف الشبكة نستخدم طريقتين مشهورتين:</p>
+          <div class="grid-2" style="margin-top:0.6rem;">
+            <div class="tip-box">
+              <strong>🌊 البحث بالعرض (BFS — Breadth-First):</strong>
+              يزور كل الجيران القريبين أولاً (مثل موجات الماء عندما ترمي حجراً)، وهو ممتاز لإيجاد <strong>أقصر طريق</strong> بعدد خطوات أقل.
+            </div>
+            <div class="analogy-box">
+              <strong>🕳️ البحث بالعمق (DFS — Depth-First):</strong>
+              يدخل في طريق واحد حتى نهايته (مثل استكشاف متاهة)، ثم يعود للخلف ليجرب طريقاً آخر.
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <button class="btn accent" id="graphBfsBtn">🌊 تشغيل BFS (بالعرض)</button>
+              <button class="btn warn" id="graphDfsBtn">🕳️ تشغيل DFS (بالعمق)</button>
+              <button class="btn secondary" id="graphResetBtn">🔄 إعادة تلوين</button>
+            </div>
+            <div class="svg-stage">
+              <svg id="graphSvg" viewBox="0 0 640 280" aria-label="خريطة شبكة مدن تفاعلية"></svg>
+            </div>
+            <div class="status-log" id="graphLog">💡 نبدأ من "القاهرة" — اضغط BFS أو DFS وقارن ترتيب زيارة المدن!</div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="tree">➡️ السابق: الأشجار</button>
+          <button class="btn" data-go="search">التالي: خوارزميات البحث ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 9. SEARCHING -->
+      <section class="section" id="sec-search">
+        <div class="hero">
+          <span class="hero-tag">الدرس 9 من 12 — سباق البحث</span>
+          <h1>خوارزميات البحث (Linear vs Binary Search)</h1>
+          <p>كيف نعثر على عنصر معين داخل قائمة؟ الفرق بين البحث العادي والبحث الذكي قد يختصر مليون خطوة إلى 20 خطوة فقط!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📖 تشبيه القاموس الورقي</div>
+          <div class="grid-2">
+            <div class="analogy-box">
+              <strong>1. البحث الخطي (Linear Search — O(n)):</strong>
+              يفحص العناصر واحداً تلو الآخر من البداية للنهاية. يعمل مع أي قائمة (حتى لو غير مرتبة)، لكنه بطيء مع القوائم الطويلة.
+            </div>
+            <div class="tip-box">
+              <strong>2. البحث الثنائي (Binary Search — O(log n)):</strong>
+              يشترط أن تكون القائمة <strong>مرتبة</strong>. ينظر للعنصر في المنتصف: لو كان هدفك أصغر، يستبعد النصف الأيمن بالكامل فوراً!
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="searchTarget" style="font-weight:800;">اختر الرقم المطلوب:</label>
+              <select id="searchTarget" class="input-ctrl">
+                <option value="5">5</option>
+                <option value="18">18</option>
+                <option value="33">33</option>
+                <option value="47" selected>47</option>
+                <option value="62">62</option>
+                <option value="79">79</option>
+                <option value="95">95</option>
+                <option value="50">50 (غير موجود)</option>
+              </select>
+              <button class="btn warn" id="runLinearBtn">🐢 تشغيل البحث الخطي</button>
+              <button class="btn accent" id="runBinaryBtn">🚀 تشغيل البحث الثنائي</button>
+              <button class="btn secondary" id="resetSearchBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="array-row" id="searchArray"></div>
+            <div class="status-log" id="searchLog">💡 جرّب البحث عن 47 أو 79 بالبحث الخطي ثم بالبحث الثنائي وقارن عدد الخطوات!</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-search">💻 عرض الفكرة في 4 أسطر (اختياري)</button>
+            <pre class="code-panel" id="code-search"><span class="code-comment"># فكرة البحث الثنائي بدون تعقيد</span>
+<span class="code-kw">while</span> low <= high:
+    mid = (low + high) // 2
+    <span class="code-kw">if</span> arr[mid] == target: <span class="code-kw">return</span> mid  <span class="code-comment"># وجدناه!</span>
+    <span class="code-kw">elif</span> arr[mid] < target: low = mid + 1 <span class="code-comment"># استبعد النصف الأيسر</span>
+    <span class="code-kw">else</span>: high = mid - 1                  <span class="code-comment"># استبعد النصف الأيمن</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="graph">➡️ السابق: الرسوم البيانية</button>
+          <button class="btn" data-go="sort">التالي: خوارزميات الترتيب ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 10. SORTING -->
+      <section class="section" id="sec-sort">
+        <div class="hero">
+          <span class="hero-tag">الدرس 10 من 12 — أنيميشن الترتيب</span>
+          <h1>خوارزميات الترتيب (Sorting Algorithms)</h1>
+          <p>ترتيب البيانات من الأصغر للأكبر (أو العكس) يفتح الباب للبحث السريع وتنظيم النتائج. شاهد أشهر 3 خوارزميات أساسية بالأنيميشن الحي!</p>
+        </div>
+
+        <div class="card">
+          <div class="grid-3">
+            <div class="tip-box" style="margin:0;">
+              <strong>🫧 الترتيب الفقاعي (Bubble Sort)</strong>
+              يقارن كل رقمين متجاورين ويبدلهما لو كانا غير مرتبين، فتطفو الأرقام الكبيرة للنهاية كالفقاعات.
+            </div>
+            <div class="analogy-box" style="margin:0;">
+              <strong>🎯 الترتيب بالاختيار (Selection Sort)</strong>
+              يبحث في كل جولة عن أصغر رقم متبقٍ، ثم يضعه مباشرة في مكانه الصحيح في المقدمة.
+            </div>
+            <div class="tip-box" style="margin:0; border-right-color: var(--purple); background: var(--purple-soft);">
+              <strong>🃏 الترتيب بالإدراج (Insertion Sort)</strong>
+              مثل ترتيب ورق الكوتشينة في يدك: تأخذ ورقة وتُدخلها في مكانها المناسب بين الأوراق المرتبة.
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <select id="sortAlgo" class="input-ctrl wide">
+                <option value="bubble">🫧 Bubble Sort (الفقاعي)</option>
+                <option value="selection">🎯 Selection Sort (بالاختيار)</option>
+                <option value="insertion">🃏 Insertion Sort (بالإدراج)</option>
+              </select>
+              <select id="sortSpeed" class="input-ctrl">
+                <option value="650">بطيء (للشرح)</option>
+                <option value="320" selected>متوسط</option>
+                <option value="120">سريع</option>
+              </select>
+              <button class="btn" id="sortStartBtn">▶️ ابدأ الترتيب</button>
+              <button class="btn danger" id="sortStopBtn" disabled>⏹️ إيقاف</button>
+              <button class="btn secondary" id="sortShuffleBtn">🎲 أرقام جديدة</button>
+            </div>
+            <div class="bars-stage" id="sortBars"></div>
+            <div class="status-log" id="sortLog">💡 اضغط "ابدأ الترتيب" وراقب الألوان: البرتقالي (مقارنة)، الأحمر (تبديل)، الأخضر (في مكانه النهائي).</div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="search">➡️ السابق: خوارزميات البحث</button>
+          <button class="btn" data-go="recursion">التالي: العودية (Recursion) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 11. RECURSION -->
+      <section class="section" id="sec-recursion">
+        <div class="hero">
+          <span class="hero-tag">الدرس 11 من 12 — التفكير التعاودي</span>
+          <h1>العودية (Recursion)</h1>
+          <p>هي أن تقوم المهمة <strong>باستدعاء نفسها على نسخة أصغر من المشكلة</strong> حتى تصل لأبسط حالة يمكن حلها فوراً!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🪆 تشبيه الدمية الروسية (Matryoshka)</div>
+          <p>تخيل صندوقاً بداخله صندوق أصغر، وبداخله صندوق أصغر، حتى تصل لأصغر صندوق فيه المفتاح! تتكون أي عودية صحيحة من ركنين أساسيين:</p>
+          <div class="grid-2" style="margin-top:0.5rem;">
+            <div class="tip-box">
+              <strong>1. شرط التوقف (Base Case):</strong>
+              اللحظة التي تتوقف فيها عن الفتح (أصغر دمية). بدونه ستدور الدالة للأبد!
+            </div>
+            <div class="analogy-box">
+              <strong>2. الخطوة العودية (Recursive Step):</strong>
+              تصغير المشكلة خطوة (مثلاً: مضروب 4 = 4 × مضروب 3).
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="recInput" style="font-weight:800;">احسب مضروب الرقم (n!):</label>
+              <select id="recInput" class="input-ctrl">
+                <option value="3">3!</option>
+                <option value="4" selected>4!</option>
+                <option value="5">5!</option>
+                <option value="6">6!</option>
+              </select>
+              <button class="btn" id="recRunBtn">▶️ شاهد النزول ثم الصعود</button>
+              <button class="btn secondary" id="recResetBtn">🔄 مسح</button>
+            </div>
+            <div class="recursion-frames" id="recFrames">
+              <div style="color:var(--text-muted); text-align:center; padding:0.7rem;">اضغط زر التشغيل لمشاهدة كيف تتكدس الاستدعاءات ثم تعود بالنتيجة النهائية!</div>
+            </div>
+            <div class="status-log" id="recLog">💡 تذكّر: الكمبيوتر يستخدم Stack داخلياً لحفظ كل خطوة عودية حتى يعود بالنتيجة.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-rec">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-rec"><span class="code-kw">def</span> factorial(n):
+    <span class="code-kw">if</span> n == 1: <span class="code-kw">return</span> 1          <span class="code-comment"># شرط التوقف (Base Case)</span>
+    <span class="code-kw">return</span> n * factorial(n - 1)  <span class="code-comment"># استدعاء أصغر</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="sort">➡️ السابق: خوارزميات الترتيب</button>
+          <button class="btn" data-go="twopointers">التالي: المؤشران (Two Pointers) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 12. TWO POINTERS -->
+      <section class="section" id="sec-twopointers">
+        <div class="hero">
+          <span class="hero-tag">التقنية 2 من 5 — حل المشكلات</span>
+          <h1>تقنية المؤشرين (Two Pointers)</h1>
+          <p>بدلاً من فحص كل زوج عناصر بحلقتين متداخلتين (<strong>O(n²)</strong>)، نضع <strong>مؤشرين يتحركان بذكاء</strong> على المصفوفة المرتبة للوصول للحل في مرور واحد فقط (<strong>O(n)</strong>)!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">👆 تشبيه البحث من الطرفين</div>
+          <p>تخيل صفاً من الأرقام المرتبة تصاعدياً، وتريد إيجاد رقمين مجموعهما يساوي <strong>22</strong>. يقف شخص في <strong>البداية (L)</strong> وشخص في <strong>النهاية (R)</strong> ويجمعان رقميهما:</p>
+          <div class="analogy-box">
+            <strong>القاعدة الذكية:</strong>
+            إذا كان المجموع <strong>أصغر</strong> من الهدف ← نحتاج رقماً أكبر، فيتحرك المؤشر الأيسر (L) خطوة للداخل. وإذا كان المجموع <strong>أكبر</strong> من الهدف ← نحتاج رقماً أصغر، فيتحرك المؤشر الأيمن (R) خطوة للداخل!
+          </div>
+          <div class="pill-row">
+            <span class="pill good">⚡ السرعة: O(n) بدلاً من O(n²)</span>
+            <span class="pill info">📌 متى نستخدمها؟ المصفوفات المرتبة، إيجاد أزواج، التحقق من الكلمات المتناظرة (Palindrome)</span>
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="tpTarget" style="font-weight:800;">اختر المجموع المطلوب:</label>
+              <select id="tpTarget" class="input-ctrl">
+                <option value="22" selected>22 (8 + 14)</option>
+                <option value="27">27 (8 + 19)</option>
+                <option value="30">30 (11 + 19)</option>
+                <option value="37">37 (14 + 23)</option>
+                <option value="40">40 (غير موجود)</option>
+              </select>
+              <button class="btn" id="tpStartBtn">▶️ شغّل المؤشرين</button>
+              <button class="btn secondary" id="tpResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="array-row" id="tpArray"></div>
+            <div class="status-log" id="tpLog">💡 اضغط "شغّل المؤشرين" وشاهد كيف يقترب المؤشران L و R نحو الحل بدون فحص كل الاحتمالات.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-tp">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-tp">L, R = 0, len(arr) - 1
+<span class="code-kw">while</span> L < R:
+    s = arr[L] + arr[R]
+    <span class="code-kw">if</span> s == target: <span class="code-kw">break</span>   <span class="code-comment"># وجدنا الزوج!</span>
+    <span class="code-kw">elif</span> s < target: L += 1 <span class="code-comment"># نحتاج مجموعاً أكبر</span>
+    <span class="code-kw">else</span>: R -= 1            <span class="code-comment"># نحتاج مجموعاً أصغر</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="recursion">➡️ السابق: العودية</button>
+          <button class="btn" data-go="slidingwindow">التالي: النافذة المنزلقة ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 13. SLIDING WINDOW -->
+      <section class="section" id="sec-slidingwindow">
+        <div class="hero">
+          <span class="hero-tag">التقنية 3 من 5 — حل المشكلات</span>
+          <h1>تقنية النافذة المنزلقة (Sliding Window)</h1>
+          <p>طريقة عبقرية لحساب أفضل مجموع أو متوسط لمجموعة <strong>عناصر متجاورة</strong> بدون إعادة جمع العناصر المشتركة في كل مرة!</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🪟 تشبيه نافذة القطار المتحركة</div>
+          <p>تخيل أنك تريد معرفة أعلى مبيعات خلال <strong>3 أيام متتالية</strong>. بعد حساب مجموع أول 3 أيام، عندما تنزلق النافذة يوماً واحداً للأمام، لا نجمع الأيام الثلاثة من جديد؛ بل <strong>نطرح اليوم الذي خرج من الخلف ونضيف اليوم الجديد الذي دخل من الأمام!</strong></p>
+          <div class="analogy-box">
+            <strong>لماذا هي سريعة؟</strong>
+            كل عنصر يدخل النافذة مرة واحدة ويخرج منها مرة واحدة فقط، مما يحول الحل من بطيء <strong>O(n × k)</strong> إلى سريع جداً <strong>O(n)</strong>.
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="swSize" style="font-weight:800;">حجم النافذة (k):</label>
+              <select id="swSize" class="input-ctrl">
+                <option value="2">2 عناصر</option>
+                <option value="3" selected>3 عناصر</option>
+                <option value="4">4 عناصر</option>
+              </select>
+              <button class="btn accent" id="swStartBtn">▶️ حرّك النافذة</button>
+              <button class="btn secondary" id="swResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="array-row" id="swArray"></div>
+            <div class="pill-row" style="justify-content:center; margin-bottom:0.5rem;">
+              <span class="pill info" id="swCurSum">مجموع النافذة الحالية: —</span>
+              <span class="pill good" id="swBestSum">أكبر مجموع حتى الآن: —</span>
+            </div>
+            <div class="status-log" id="swLog">💡 اضغط "حرّك النافذة" وراقب كيف نُحدّث المجموع بطرح العنصر الخارج وإضافة العنصر الداخل فقط!</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-sw">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-sw">window_sum = sum(arr[:k])
+best = window_sum
+<span class="code-kw">for</span> i <span class="code-kw">in</span> range(k, len(arr)):
+    window_sum = window_sum - arr[i - k] + arr[i]  <span class="code-comment"># اطرح الخارج وأضف الداخل</span>
+    best = max(best, window_sum)</pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="twopointers">➡️ السابق: المؤشران</button>
+          <button class="btn" data-go="greedy">التالي: الخوارزمية الجشعة ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 14. GREEDY ALGORITHM -->
+      <section class="section" id="sec-greedy">
+        <div class="hero">
+          <span class="hero-tag">التقنية 4 من 5 — حل المشكلات</span>
+          <h1>الخوارزمية الجشعة (Greedy Algorithm)</h1>
+          <p>تقنية تتخذ <strong>أفضل قرار فوري متاح في اللحظة الحالية</strong> في كل خطوة، على أمل أن تقود سلسلة القرارات الأفضل هذه إلى الحل الأمثل النهائي.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">💰 تشبيه الكاشير وإرجاع الفكة</div>
+          <p>لو اشتريت شيئاً وكان الباقي لك <strong>87 جنيهاً</strong>، كيف يعطيك الكاشير الباقي بأقل عدد ممكن من الأوراق؟ يأخذ فوراً أكبر فئة تناسب المبلغ (<strong>50</strong>)، يتبقى 37 ← يأخذ (<strong>20</strong>)، يتبقى 17 ← يأخذ (<strong>10</strong>)، ثم (<strong>5</strong>)، ثم (<strong>1 + 1</strong>)!</p>
+          <div class="analogy-box">
+            <strong>ملاحظة ذهبية:</strong>
+            الخوارزمية الجشعة بسيطة وسريعة جداً، وتنجح بامتياز في مشاكل مثل: صرف العملات القياسية، جدولة المواعيد (اختيار النشاط الذي ينتهي أبكر)، وضغط الملفات (Huffman). لكنها لا تنجح دائماً إذا كان القرار الأفضل الآن يضيّع فرصة أكبر لاحقاً!
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="greedyAmount" style="font-weight:800;">المبلغ المطلوب صرفه:</label>
+              <input type="number" id="greedyAmount" class="input-ctrl" value="87" min="1" max="250" />
+              <button class="btn warn" id="greedyStartBtn">💰 اصرف بأقل عملات</button>
+              <button class="btn secondary" id="greedyResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div style="font-size:0.84rem; font-weight:700; color:var(--text-muted); margin-bottom:0.5rem;">الفئات المتاحة: 50 — 20 — 10 — 5 — 1</div>
+            <div class="coin-tray" id="greedyTray">
+              <span style="color:var(--text-muted); font-weight:700;">اضغط "اصرف بأقل عملات" لمشاهدة الاختيار الجشع خطوة بخطوة</span>
+            </div>
+            <div class="status-log" id="greedyLog">💡 جرّب مبالغ مثل 87 أو 136 أو 43 وشاهد كيف تختار الخوارزمية أكبر فئة ممكنة في كل خطوة.</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-greedy">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-greedy">coins = [50, 20, 10, 5, 1]
+<span class="code-kw">for</span> c <span class="code-kw">in</span> coins:
+    <span class="code-kw">while</span> amount >= c:
+        amount -= c        <span class="code-comment"># خذ أكبر فئة ممكنة فوراً</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="slidingwindow">➡️ السابق: النافذة المنزلقة</button>
+          <button class="btn" data-go="dp">التالي: البرمجة الديناميكية (DP) ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 15. DYNAMIC PROGRAMMING -->
+      <section class="section" id="sec-dp">
+        <div class="hero">
+          <span class="hero-tag">التقنية 5 من 5 — حل المشكلات</span>
+          <h1>البرمجة الديناميكية (Dynamic Programming — DP)</h1>
+          <p>تقنية ذكية لتحويل الحلول البطيئة جداً إلى حلول فائقة السرعة عبر قاعدة واحدة: <strong>لا تحسب نفس المسألة الفرعية مرتين — احفظ نتيجتها في جدول!</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📓 تشبيه "كراسة الملاحظات السحرية"</div>
+          <p>لو سألتك: كم يساوي <strong>1+1+1+1+1</strong>؟ ستحسبها فتجيب <strong>5</strong>. ولو أضفتُ لها <strong>+1</strong> وسألتك الآن، لن تعدّ من البداية، بل ستقول فوراً <strong>5 + 1 = 6</strong> لأنك تذكّرت النتيجة السابقة! هذه بالضبط فكرة <strong>DP</strong>.</p>
+          <div class="analogy-box">
+            <strong>مثال صعود السلم (متتالية فيبوناتشي):</strong>
+            إذا كان يمكنك صعود درجة واحدة أو درجتين في كل خطوة، فعدد طرق الوصول للدرجة رقم <code>i</code> يساوي مجموع طرق الدرجتين السابقتين: <code>dp[i] = dp[i-1] + dp[i-2]</code>. بتخزين كل درجة في الجدول، نحلها في <strong>O(n)</strong> بدلاً من وقت أُسّي بطيء جداً!
+          </div>
+
+          <div class="stage">
+            <div class="controls">
+              <label for="dpN" style="font-weight:800;">عدد درجات السلم (n):</label>
+              <select id="dpN" class="input-ctrl">
+                <option value="5">5 درجات</option>
+                <option value="6" selected>6 درجات</option>
+                <option value="7">7 درجات</option>
+                <option value="8">8 درجات</option>
+              </select>
+              <button class="btn accent" id="dpStartBtn">▶️ ابنِ جدول DP بالأنيميشن</button>
+              <button class="btn secondary" id="dpResetBtn">🔄 إعادة ضبط</button>
+            </div>
+            <div class="dp-row" id="dpRow"></div>
+            <div class="status-log" id="dpLog">💡 اضغط التشغيل لمشاهدة كيف تعتمد كل خانة جديدة على قراءة الخانتين السابقتين من الجدول مباشرة!</div>
+          </div>
+
+          <div class="code-toggle">
+            <button class="btn secondary" data-toggle-code="code-dp">💻 عرض مثال كود بسيط جداً (اختياري)</button>
+            <pre class="code-panel" id="code-dp">dp = [1, 1]  <span class="code-comment"># طرق الوصول للدرجة 0 و 1</span>
+<span class="code-kw">for</span> i <span class="code-kw">in</span> range(2, n + 1):
+    dp.append(dp[i - 1] + dp[i - 2])  <span class="code-comment"># اجمع القيمتين المحفوظتين في الجدول</span></pre>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="greedy">➡️ السابق: الخوارزمية الجشعة</button>
+          <button class="btn" data-go="summary">التالي: المقارنة والاختبار ⬅️</button>
+        </div>
+      </section>
+
+      <!-- 12. SUMMARY & QUIZ -->
+      <section class="section" id="sec-summary">
+        <div class="hero">
+          <span class="hero-tag">الدرس 16 من 16 — المرجع السريع والاختبار</span>
+          <h1>متى أستخدم كل هيكل بيانات؟ + اختبار الفهم</h1>
+          <p>خلاصة سريعة تساعدك على اختيار الأداة الصحيحة لكل مشكلة، يتبعها اختبار تفاعلي بسيط لتثبيت المعلومات.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📋 جدول المقارنة الذهبي</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>هيكل البيانات</th>
+                  <th>أقرب تشبيه</th>
+                  <th>متى نستخدمه؟</th>
+                  <th>أسرع عملية فيه</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Array (المصفوفة)</strong></td><td>صناديق مرقمة</td><td>بيانات حجمها شبه ثابت وتحتاج وصولاً فورياً بالرقم</td><td>قراءة بالـ Index — O(1)</td></tr>
+                <tr><td><strong>Linked List</strong></td><td>عربات قطار</td><td>إضافة وحذف متكرر من البداية بدون تحريك العناصر</td><td>إضافة في البداية — O(1)</td></tr>
+                <tr><td><strong>Stack (المكدس)</strong></td><td>كومة أطباق</td><td>زر التراجع (Undo) والعودية وتتبع المسارات</td><td>Push / Pop — O(1)</td></tr>
+                <tr><td><strong>Queue (الطابور)</strong></td><td>طابور كاشير</td><td>خدمة الطلبات بالترتيب العادل (طباعة، مكالمات)</td><td>Enqueue / Dequeue — O(1)</td></tr>
+                <tr><td><strong>Hash Table</strong></td><td>خزائن بمفاتيح</td><td>بحث فوري بالاسم أو الكود (دليل هاتف، تسجيل دخول)</td><td>البحث والإضافة — O(1)</td></tr>
+                <tr><td><strong>Tree / BST</strong></td><td>شجرة عائلة</td><td>بيانات هرمية أو بحث سريع في أرقام متغيرة</td><td>البحث المرتب — O(log n)</td></tr>
+                <tr><td><strong>Graph</strong></td><td>خريطة مدن</td><td>شبكات طرق، أصدقاء، وتوصيات مترابطة</td><td>استكشاف المسارات BFS/DFS</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🎯 ملخص تقنيات حل المشكلات الخمس (Problem-Solving Patterns)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التقنية</th>
+                  <th>أقرب تشبيه</th>
+                  <th>متى نستخدمها؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Recursion (العودية)</strong></td><td>الدمى الروسية المتداخلة</td><td>عندما تنقسم المشكلة لنسخ أصغر من نفسها (الأشجار، المضروب)</td></tr>
+                <tr><td><strong>2. Two Pointers (المؤشران)</strong></td><td>شخصان يبحثان من الطرفين</td><td>إيجاد زوج أرقام في مصفوفة مرتبة أو فحص التناظر في O(n)</td></tr>
+                <tr><td><strong>3. Sliding Window (النافذة المنزلقة)</strong></td><td>نافذة قطار متحركة</td><td>أكبر/أصغر مجموع أو متوسط لعناصر متجاورة بدون إعادة الحساب</td></tr>
+                <tr><td><strong>4. Greedy (الخوارزمية الجشعة)</strong></td><td>الكاشير وإرجاع الفكة</td><td>اختيار أفضل خطوة فورية الآن (صرف عملات، جدولة مواعيد)</td></tr>
+                <tr><td><strong>5. Dynamic Programming (DP)</strong></td><td>كراسة الملاحظات السحرية</td><td>مسائل فرعية متكررة نحتاج فيها حفظ النتائج في جدول لمنع التكرار</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🧠 اختبر فهمك (10 أسئلة شاملة)</div>
+          <div id="quizContainer"></div>
+          <div class="status-log" id="quizScoreBox">النتيجة الحالية: 0 من 10 — اختر الإجابة الصحيحة لكل سؤال لترى التوضيح فوراً.</div>
+          <div style="margin-top:0.85rem;">
+            <button class="btn secondary" id="quizResetBtn">🔄 إعادة الاختبار</button>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button class="btn secondary" data-go="dp">➡️ السابق: البرمجة الديناميكية</button>
+          <button class="btn accent" data-go="intro">🏠 العودة للبداية</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      /* ================= STATE & NAVIGATION ================= */
+      const sections = ['intro','arrays','linkedlist','stack','queue','hash','tree','graph','search','sort','recursion','twopointers','slidingwindow','greedy','dp','summary'];
+      const visited = new Set(['intro']);
+      let activeTimers = [];
+
+      function clearAllTimers() {
+        activeTimers.forEach(id => clearTimeout(id));
+        activeTimers = [];
+      }
+
+      function schedule(fn, ms) {
+        const id = setTimeout(fn, ms);
+        activeTimers.push(id);
+        return id;
+      }
+
+      const sidebar = document.getElementById('sidebar');
+      const navButtons = document.querySelectorAll('.nav-item');
+      const progressFill = document.getElementById('progressFill');
+
+      function showSection(secId) {
+        clearAllTimers();
+        if (sortRunning) stopSorting();
+
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('sec-' + secId);
+        if (target) target.classList.add('active');
+
+        navButtons.forEach(btn => {
+          const isMatch = btn.dataset.sec === secId;
+          btn.classList.toggle('active', isMatch);
+          if (visited.has(btn.dataset.sec)) btn.classList.add('visited');
+        });
+
+        visited.add(secId);
+        navButtons.forEach(btn => {
+          if (visited.has(btn.dataset.sec)) btn.classList.add('visited');
+        });
+
+        const pct = Math.round((visited.size / sections.length) * 100);
+        progressFill.style.width = pct + '%';
+
+        sidebar.classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navButtons.forEach(btn => {
+        btn.addEventListener('click', () => showSection(btn.dataset.sec));
+      });
+
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => showSection(btn.dataset.go));
+      });
+
+      document.getElementById('menuToggleBtn').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+
+      /* Theme & Font Size */
+      let fontScale = 1;
+      const themeBtn = document.getElementById('themeBtn');
+      try {
+        if (localStorage.getItem('dsa_theme') === 'dark') {
+          document.body.classList.add('dark');
+          themeBtn.textContent = '☀️ نهاري';
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark');
+        themeBtn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+        try { localStorage.setItem('dsa_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      });
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        fontScale = Math.max(0.84, +(fontScale - 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      });
+
+      /* Code Toggles */
+      document.querySelectorAll('[data-toggle-code]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.toggleCode);
+          if (!panel) return;
+          const opened = panel.classList.toggle('open');
+          btn.textContent = opened ? '🙈 إخفاء الكود البسيط' : '💻 عرض مثال كود بسيط جداً (اختياري)';
+        });
+      });
+
+      /* ================= 1. BIG-O VISUALIZER ================= */
+      const bigoSlider = document.getElementById('bigoSlider');
+      const bigoNLabel = document.getElementById('bigoNLabel');
+      const bigoSvg = document.getElementById('bigoSvg');
+      const bigoStats = document.getElementById('bigoStats');
+      const bigoLog = document.getElementById('bigoLog');
+
+      function renderBigO() {
+        const n = Number(bigoSlider.value);
+        bigoNLabel.textContent = n;
+        const o1 = 1;
+        const olog = Math.max(1, Math.round(Math.log2(n)));
+        const on = n;
+        const on2 = n * n;
+
+        const maxVal = Math.max(on2, 100);
+        const w = 420, h = 220, padL = 36, padB = 28, padT = 18, padR = 16;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        function pts(fn) {
+          let s = '';
+          const steps = 25;
+          for (let i = 0; i <= steps; i++) {
+            const curN = Math.max(1, (n * i) / steps);
+            const val = fn(curN);
+            const x = padL + (i / steps) * plotW;
+            const y = padT + plotH - Math.min(1, val / maxVal) * plotH;
+            s += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+          }
+          return s;
+        }
+
+        bigoSvg.innerHTML = `
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#94a3b8" stroke-width="1.5"/>
+          <path d="${pts(x => x * x)}" fill="none" stroke="#dc2626" stroke-width="3"/>
+          <path d="${pts(x => x)}" fill="none" stroke="#d97706" stroke-width="3"/>
+          <path d="${pts(x => Math.log2(x + 1))}" fill="none" stroke="#2563eb" stroke-width="3"/>
+          <path d="${pts(() => 1)}" fill="none" stroke="#16a34a" stroke-width="3"/>
+          <text x="${w - 82}" y="${padT + 14}" fill="#dc2626" font-size="11" font-weight="bold">O(n²) بطيء</text>
+          <text x="${w - 72}" y="${h - padB - 10}" fill="#16a34a" font-size="11" font-weight="bold">O(1) فوري</text>
+          <text x="${padL + 10}" y="${h - 8}" fill="#64748b" font-size="11">عدد العناصر (n = ${n})</text>
+        `;
+
+        bigoStats.innerHTML = `
+          <div class="pill good">O(1) ثابت: <strong>${o1}</strong> خطوة فقط</div>
+          <div class="pill info">O(log n) لوغاريتمي: <strong>${olog}</strong> خطوات تقريباً</div>
+          <div class="pill mid">O(n) خطي: <strong>${on}</strong> خطوة</div>
+          <div class="pill bad">O(n²) تربيعي: <strong>${on2.toLocaleString('en-US')}</strong> خطوة!</div>
+        `;
+        bigoLog.textContent = `📊 مع ${n} عنصر: الخوارزمية الذكية O(log n) تحتاج ${olog} خطوات فقط، بينما O(n²) تحتاج ${on2.toLocaleString('en-US')} خطوة!`;
+      }
+      bigoSlider.addEventListener('input', renderBigO);
+      renderBigO();
+
+      /* ================= 2. ARRAYS SIMULATOR ================= */
+      let arrData = [15, 28, 42, 60, 75];
+      const arrContainer = document.getElementById('arrContainer');
+      const arrLog = document.getElementById('arrLog');
+
+      function renderArray(highlightIdx = -1, foundIdx = -1) {
+        arrContainer.innerHTML = '';
+        arrData.forEach((val, idx) => {
+          const el = document.createElement('div');
+          el.className = 'arr-cell';
+          if (idx === highlightIdx) el.classList.add('highlight');
+          if (idx === foundIdx) el.classList.add('found');
+          el.innerHTML = `<span class="val">${val}</span><span class="idx">Index ${idx}</span>`;
+          arrContainer.appendChild(el);
+        });
+      }
+
+      document.getElementById('arrReadBtn').addEventListener('click', () => {
+        const idx = Number(document.getElementById('arrIdxInput').value);
+        if (idx < 0 || idx >= arrData.length || Number.isNaN(idx)) {
+          arrLog.textContent = `⚠️ الرقم Index يجب أن يكون بين 0 و ${arrData.length - 1}.`;
+          return;
+        }
+        renderArray(-1, idx);
+        arrLog.textContent = `⚡ وصول فوري O(1)! قرأنا القيمة (${arrData[idx]}) من الخانة Index ${idx} في خطوة واحدة.`;
+      });
+
+      document.getElementById('arrInsertBtn').addEventListener('click', () => {
+        if (arrData.length >= 9) {
+          arrLog.textContent = '⚠️ وصلت المصفوفة للحد الأقصى للعرض (9 عناصر). جرّب الحذف أو إعادة الضبط.';
+          return;
+        }
+        const val = Number(document.getElementById('arrValInput').value) || 0;
+        let idx = Number(document.getElementById('arrIdxInput').value);
+        if (Number.isNaN(idx) || idx < 0) idx = 0;
+        if (idx > arrData.length) idx = arrData.length;
+        const shifted = arrData.length - idx;
+        arrData.splice(idx, 0, val);
+        renderArray(idx);
+        arrLog.textContent = `➕ أضفنا (${val}) في Index ${idx}. لاحظ أننا اضطررنا لإزاحة ${shifted} عنصر لليمين!`;
+      });
+
+      document.getElementById('arrDeleteBtn').addEventListener('click', () => {
+        const idx = Number(document.getElementById('arrIdxInput').value);
+        if (idx < 0 || idx >= arrData.length || Number.isNaN(idx)) {
+          arrLog.textContent = `⚠️ اختر Index صحيحاً للحذف (بين 0 و ${arrData.length - 1}).`;
+          return;
+        }
+        const removed = arrData.splice(idx, 1)[0];
+        renderArray();
+        arrLog.textContent = `🗑️ حذفنا القيمة (${removed}) من Index ${idx} وتمت إزاحة العناصر التالية لسد الفراغ.`;
+      });
+
+      document.getElementById('arrResetBtn').addEventListener('click', () => {
+        arrData = [15, 28, 42, 60, 75];
+        renderArray();
+        arrLog.textContent = '🔄 تمت إعادة المصفوفة لحالتها الأصلية.';
+      });
+      renderArray();
+
+      /* ================= 3. LINKED LIST SIMULATOR ================= */
+      let llData = ['10', '25', '40'];
+      const llContainer = document.getElementById('llContainer');
+      const llLog = document.getElementById('llLog');
+
+      function renderLL(activeIdx = -1) {
+        llContainer.innerHTML = '';
+        if (llData.length === 0) {
+          llContainer.innerHTML = '<span class="ll-null">HEAD → NULL (القائمة فارغة)</span>';
+          return;
+        }
+        llData.forEach((val, idx) => {
+          const node = document.createElement('div');
+          node.className = 'll-node' + (idx === activeIdx ? ' active' : '');
+          node.innerHTML = `<div class="ll-data">${idx === 0 ? '<small style="color:var(--primary);display:block;font-size:0.65rem;">HEAD</small>' : ''}${val}</div><div class="ll-ptr">Next</div>`;
+          llContainer.appendChild(node);
+          const arrow = document.createElement('span');
+          arrow.className = 'll-arrow';
+          arrow.textContent = '→';
+          llContainer.appendChild(arrow);
+        });
+        const nul = document.createElement('span');
+        nul.className = 'll-null';
+        nul.textContent = 'NULL';
+        llContainer.appendChild(nul);
+      }
+
+      document.getElementById('llAddHeadBtn').addEventListener('click', () => {
+        if (llData.length >= 6) { llLog.textContent = '⚠️ الحد الأقصى للعرض 6 عقد.'; return; }
+        const val = document.getElementById('llValInput').value.trim() || '50';
+        llData.unshift(val);
+        renderLL(0);
+        llLog.textContent = `🚂 أضفنا العقدة (${val}) في البداية O(1) وربطنا سهمها بالعقدة التي كانت Head!`;
+      });
+
+      document.getElementById('llAddTailBtn').addEventListener('click', () => {
+        if (llData.length >= 6) { llLog.textContent = '⚠️ الحد الأقصى للعرض 6 عقد.'; return; }
+        const val = document.getElementById('llValInput').value.trim() || '50';
+        llData.push(val);
+        renderLL(llData.length - 1);
+        llLog.textContent = `🚂 أضفنا العقدة (${val}) في نهاية القطار قبل NULL مباشرة.`;
+      });
+
+      document.getElementById('llDelHeadBtn').addEventListener('click', () => {
+        if (llData.length === 0) { llLog.textContent = '⚠️ القائمة فارغة بالفعل.'; return; }
+        const rem = llData.shift();
+        renderLL(0);
+        llLog.textContent = `🗑️ حذفنا العقدة الأولى (${rem}) وانتقل مؤشر Head للعقدة التالية في خطوة واحدة O(1).`;
+      });
+
+      document.getElementById('llSearchBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const target = document.getElementById('llValInput').value.trim();
+        if (!target) return;
+        let i = 0;
+        function step() {
+          if (i >= llData.length) {
+            renderLL(-1);
+            llLog.textContent = `❌ وصلنا إلى NULL ولم نجد (${target}) بعد فحص كل العقد.`;
+            return;
+          }
+          renderLL(i);
+          if (llData[i] === target) {
+            llLog.textContent = `✅ وجدنا (${target}) في العقدة رقم ${i + 1} بعد تتبع الأسهم من Head!`;
+            return;
+          }
+          llLog.textContent = `🔍 نفحص العقدة (${llData[i]})... ليست هي، نتبع السهم Next!`;
+          i++;
+          schedule(step, 600);
+        }
+        step();
+      });
+
+      document.getElementById('llResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        llData = ['10', '25', '40'];
+        renderLL();
+        llLog.textContent = '🔄 تمت إعادة القائمة المترابطة لحالتها الأصلية.';
+      });
+      renderLL();
+
+      /* ================= 4. STACK SIMULATOR ================= */
+      let stackData = ['فتح الملف', 'كتابة المقدمة', 'تلوين العنوان'];
+      const stackWell = document.getElementById('stackWell');
+      const stackLog = document.getElementById('stackLog');
+
+      function renderStack(glowTop = false) {
+        stackWell.innerHTML = '';
+        if (stackData.length === 0) {
+          stackWell.innerHTML = '<div style="text-align:center;color:var(--text-muted);margin:auto;font-weight:700;">المكدس فارغ</div>';
+          return;
+        }
+        stackData.forEach((item, idx) => {
+          const el = document.createElement('div');
+          const isTop = idx === stackData.length - 1;
+          el.className = 'stack-item' + (isTop && glowTop ? ' top-glow' : '');
+          el.textContent = item + (isTop ? '  ⬅️ (TOP)' : '');
+          stackWell.appendChild(el);
+        });
+      }
+
+      document.getElementById('stackPushBtn').addEventListener('click', () => {
+        if (stackData.length >= 6) { stackLog.textContent = '⚠️ المكدس ممتلئ (Stack Overflow في الشرح)! اسحب عنصراً أولاً.'; return; }
+        const val = document.getElementById('stackInput').value.trim() || 'إجراء جديد';
+        stackData.push(val);
+        renderStack(true);
+        stackLog.textContent = `⬇️ Push: وضعنا "${val}" في أعلى المكدس (O(1)).`;
+      });
+
+      document.getElementById('stackPopBtn').addEventListener('click', () => {
+        if (stackData.length === 0) { stackLog.textContent = '⚠️ المكدس فارغ! لا يوجد شيء لسحبه.'; return; }
+        const popped = stackData.pop();
+        renderStack();
+        stackLog.textContent = `⬆️ Pop: سحبنا آخر عنصر دخل وهو "${popped}" (قاعدة LIFO).`;
+      });
+
+      document.getElementById('stackPeekBtn').addEventListener('click', () => {
+        if (stackData.length === 0) { stackLog.textContent = '⚠️ المكدس فارغ.'; return; }
+        renderStack(true);
+        stackLog.textContent = `👀 Peek: العنصر الموجود في الأعلى حالياً هو "${stackData[stackData.length - 1]}" بدون حذفه.`;
+      });
+
+      document.getElementById('stackResetBtn').addEventListener('click', () => {
+        stackData = ['فتح الملف', 'كتابة المقدمة', 'تلوين العنوان'];
+        renderStack();
+        stackLog.textContent = '🔄 تمت إعادة المكدس لحالته الأصلية.';
+      });
+      renderStack();
+
+      /* ================= 5. QUEUE SIMULATOR ================= */
+      let queueData = ['أحمد', 'منى', 'كريم'];
+      const queueTrack = document.getElementById('queueTrack');
+      const queueLog = document.getElementById('queueLog');
+
+      function renderQueue() {
+        queueTrack.innerHTML = '';
+        if (queueData.length === 0) {
+          queueTrack.innerHTML = '<div style="margin:auto;color:var(--text-muted);font-weight:700;">الطابور فارغ حالياً</div>';
+          return;
+        }
+        queueData.forEach((name, idx) => {
+          const el = document.createElement('div');
+          el.className = 'queue-item';
+          let tag = '';
+          if (idx === 0 && idx === queueData.length - 1) tag = 'Front & Rear';
+          else if (idx === 0) tag = 'Front (الأول)';
+          else if (idx === queueData.length - 1) tag = 'Rear (الأخير)';
+          el.innerHTML = `<span>${name}</span>${tag ? `<span class="q-tag">${tag}</span>` : ''}`;
+          queueTrack.appendChild(el);
+        });
+      }
+
+      document.getElementById('queueEnqBtn').addEventListener('click', () => {
+        if (queueData.length >= 7) { queueLog.textContent = '⚠️ الطابور طويل بما يكفي للعرض، جرّب خدمة الأول (Dequeue).'; return; }
+        const val = document.getElementById('queueInput').value.trim() || 'عميل';
+        queueData.push(val);
+        renderQueue();
+        queueLog.textContent = `➕ Enqueue: انضم "${val}" إلى نهاية الطابور (Rear).`;
+      });
+
+      document.getElementById('queueDeqBtn').addEventListener('click', () => {
+        if (queueData.length === 0) { queueLog.textContent = '⚠️ الطابور فارغ!'; return; }
+        const served = queueData.shift();
+        renderQueue();
+        queueLog.textContent = `✅ Dequeue: تم خدمة "${served}" وخروجه من مقدمة الطابور (FIFO).`;
+      });
+
+      document.getElementById('queueResetBtn').addEventListener('click', () => {
+        queueData = ['أحمد', 'منى', 'كريم'];
+        renderQueue();
+        queueLog.textContent = '🔄 تمت إعادة الطابور لحالته الأصلية.';
+      });
+      renderQueue();
+
+      /* ================= 6. HASH TABLE SIMULATOR ================= */
+      const HASH_SIZE = 6;
+      let hashTable = Array.from({ length: HASH_SIZE }, () => []);
+      const hashBucketsEl = document.getElementById('hashBuckets');
+      const hashLog = document.getElementById('hashLog');
+      const hmInput = document.getElementById('hmInput');
+      const hmOut = document.getElementById('hmOut');
+
+      function simpleHash(key) {
+        let sum = 0;
+        for (let i = 0; i < key.length; i++) sum += key.charCodeAt(i);
+        return sum % HASH_SIZE;
+      }
+
+      function initHashDefaults() {
+        hashTable = Array.from({ length: HASH_SIZE }, () => []);
+        [['أحمد', '0101122'], ['علي', '0114455'], ['نور', '0127788']].forEach(([k, v]) => {
+          hashTable[simpleHash(k)].push({ k, v });
+        });
+      }
+
+      function renderHash(hitBucket = -1) {
+        hashBucketsEl.innerHTML = '';
+        hashTable.forEach((list, idx) => {
+          const b = document.createElement('div');
+          b.className = 'bucket' + (idx === hitBucket ? ' hit' : '');
+          let itemsHtml = list.length === 0
+            ? '<div style="font-size:0.78rem;color:var(--text-muted);">فارغة</div>'
+            : list.map(item => `<div class="bucket-entry">${item.k} : ${item.v}</div>`).join('');
+          b.innerHTML = `<div class="bucket-head">خزنة رقم #${idx}</div>${itemsHtml}`;
+          hashBucketsEl.appendChild(b);
+        });
+      }
+
+      document.getElementById('hashPutBtn').addEventListener('click', () => {
+        const k = document.getElementById('hashKeyInput').value.trim();
+        const v = document.getElementById('hashValInput').value.trim() || '0100000';
+        if (!k) { hashLog.textContent = '⚠️ اكتب اسماً (مفتاحاً) أولاً.'; return; }
+        const idx = simpleHash(k);
+        hmInput.textContent = 'المفتاح: ' + k;
+        hmOut.textContent = 'خزنة رقم: #' + idx;
+        const existing = hashTable[idx].find(item => item.k === k);
+        const hadCollision = hashTable[idx].length > 0 && !existing;
+        if (existing) existing.v = v;
+        else hashTable[idx].push({ k, v });
+        renderHash(idx);
+        hashLog.textContent = hadCollision
+          ? `⚡ حُسبت الخزنة #${idx} — حدث تصادم (Collision) فأضفنا "${k}" في سلسلة داخل نفس الخزنة!`
+          : `🔐 خُزّن "${k}" مباشرة في الخزنة #${idx} بخطوة واحدة O(1)!`;
+      });
+
+      document.getElementById('hashFindBtn').addEventListener('click', () => {
+        const k = document.getElementById('hashKeyInput').value.trim();
+        if (!k) return;
+        const idx = simpleHash(k);
+        hmInput.textContent = 'المفتاح: ' + k;
+        hmOut.textContent = 'خزنة رقم: #' + idx;
+        renderHash(idx);
+        const found = hashTable[idx].find(item => item.k === k);
+        hashLog.textContent = found
+          ? `✅ ذهبنا للخزنة #${idx} مباشرة ووجدنا رقم "${k}" وهو: ${found.v}!`
+          : `❌ ذهبنا للخزنة #${idx} مباشرة، ولم نجد الاسم "${k}".`;
+      });
+
+      document.getElementById('hashResetBtn').addEventListener('click', () => {
+        initHashDefaults();
+        hmInput.textContent = 'المفتاح: ؟';
+        hmOut.textContent = 'خزنة رقم: ؟';
+        renderHash();
+        hashLog.textContent = '🔄 تمت إعادة جدول التجزئة لحالته الأصلية.';
+      });
+      initHashDefaults();
+      renderHash();
+
+      /* ================= 7. BST TREE SIMULATOR ================= */
+      const bstSvg = document.getElementById('bstSvg');
+      const bstLog = document.getElementById('bstLog');
+
+      function createNode(val) { return { val, left: null, right: null }; }
+      let bstRoot = null;
+
+      function bstInsertRaw(root, val) {
+        if (!root) return createNode(val);
+        if (val < root.val) root.left = bstInsertRaw(root.left, val);
+        else if (val > root.val) root.right = bstInsertRaw(root.right, val);
+        return root;
+      }
+
+      function initBst() {
+        bstRoot = null;
+        [50, 30, 70, 20, 35, 60, 85].forEach(v => { bstRoot = bstInsertRaw(bstRoot, v); });
+      }
+
+      function renderBst(highlightVal = null, foundVal = null) {
+        bstSvg.innerHTML = '';
+        if (!bstRoot) return;
+        const edges = [];
+        const nodes = [];
+
+        function layout(node, x, y, dx, depth) {
+          if (!node || depth > 4) return;
+          nodes.push({ val: node.val, x, y });
+          if (node.left) {
+            const nx = x - dx, ny = y + 66;
+            edges.push({ x1: x, y1: y, x2: nx, y2: ny });
+            layout(node.left, nx, ny, dx * 0.54, depth + 1);
+          }
+          if (node.right) {
+            const nx = x + dx, ny = y + 66;
+            edges.push({ x1: x, y1: y, x2: nx, y2: ny });
+            layout(node.right, nx, ny, dx * 0.54, depth + 1);
+          }
+        }
+        layout(bstRoot, 320, 36, 145, 0);
+
+        let html = '';
+        edges.forEach(e => {
+          html += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="#94a3b8" stroke-width="2.5"/>`;
+        });
+        nodes.forEach(n => {
+          let fill = '#2563eb';
+          if (n.val === highlightVal) fill = '#d97706';
+          if (n.val === foundVal) fill = '#16a34a';
+          html += `
+            <circle cx="${n.x}" cy="${n.y}" r="21" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">${n.val}</text>
+          `;
+        });
+        bstSvg.innerHTML = html;
+      }
+
+      document.getElementById('bstSearchBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const target = Number(document.getElementById('bstInput').value);
+        if (Number.isNaN(target)) return;
+        const path = [];
+        let cur = bstRoot;
+        while (cur) {
+          path.push(cur.val);
+          if (target === cur.val) break;
+          cur = target < cur.val ? cur.left : cur.right;
+        }
+        let i = 0;
+        function step() {
+          const v = path[i];
+          if (v === target) {
+            renderBst(null, v);
+            bstLog.textContent = `✅ وجدنا الرقم ${target} في ${i + 1} خطوات فقط!`;
+            return;
+          }
+          renderBst(v, null);
+          const dir = target < v ? 'أصغر ← نذهب يساراً' : 'أكبر ← نذهب يميناً';
+          bstLog.textContent = `🔍 عند العقدة (${v}): الهدف ${target} ${dir}.`;
+          i++;
+          if (i < path.length) schedule(step, 700);
+          else schedule(() => {
+            renderBst();
+            bstLog.textContent = `❌ الرقم ${target} غير موجود في الشجرة.`;
+          }, 700);
+        }
+        step();
+      });
+
+      document.getElementById('bstInsertBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const val = Number(document.getElementById('bstInput').value);
+        if (Number.isNaN(val) || val < 1 || val > 99) {
+          bstLog.textContent = '⚠️ أدخل رقماً بين 1 و 99.';
+          return;
+        }
+        bstRoot = bstInsertRaw(bstRoot, val);
+        renderBst(null, val);
+        bstLog.textContent = `🌱 أضفنا الرقم ${val} في مكانه الصحيح حسب قاعدة (الأصغر يساراً والأكبر يميناً).`;
+      });
+
+      document.getElementById('bstTraverseBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const order = [];
+        function inorder(node) {
+          if (!node) return;
+          inorder(node.left);
+          order.push(node.val);
+          inorder(node.right);
+        }
+        inorder(bstRoot);
+        let i = 0;
+        const visitedList = [];
+        function step() {
+          if (i >= order.length) {
+            bstLog.textContent = `✨ انتهى المرور المرتب (In-Order)! النتيجة مرتبة تصاعدياً: [ ${visitedList.join(' ، ')} ]`;
+            return;
+          }
+          visitedList.push(order[i]);
+          renderBst(order[i], null);
+          bstLog.textContent = `✨ زيارة العقدة (${order[i]}) — الترتيب حتى الآن: [ ${visitedList.join(' ، ')} ]`;
+          i++;
+          schedule(step, 550);
+        }
+        step();
+      });
+
+      document.getElementById('bstResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        initBst();
+        renderBst();
+        bstLog.textContent = '🔄 تمت إعادة الشجرة لحالتها الأصلية.';
+      });
+      initBst();
+      renderBst();
+
+      /* ================= 8. GRAPH BFS / DFS SIMULATOR ================= */
+      const graphSvg = document.getElementById('graphSvg');
+      const graphLog = document.getElementById('graphLog');
+
+      const graphNodes = {
+        cairo:  { name: 'القاهرة', x: 320, y: 230 },
+        banha:  { name: 'بنها', x: 320, y: 145 },
+        zagazig:{ name: 'الزقازيق', x: 485, y: 150 },
+        tanta:  { name: 'طنطا', x: 205, y: 95 },
+        mansoura:{ name: 'المنصورة', x: 430, y: 65 },
+        alex:   { name: 'الإسكندرية', x: 95, y: 55 }
+      };
+
+      const graphAdj = {
+        cairo: ['banha', 'zagazig'],
+        banha: ['cairo', 'tanta', 'zagazig'],
+        zagazig: ['cairo', 'banha', 'mansoura'],
+        tanta: ['banha', 'alex', 'mansoura'],
+        mansoura: ['zagazig', 'tanta'],
+        alex: ['tanta']
+      };
+
+      const graphEdges = [
+        ['cairo','banha'], ['cairo','zagazig'], ['banha','zagazig'],
+        ['banha','tanta'], ['zagazig','mansoura'], ['tanta','mansoura'], ['tanta','alex']
+      ];
+
+      function renderGraph(visitedSet = new Set(), currentId = null) {
+        let html = '';
+        graphEdges.forEach(([a, b]) => {
+          const na = graphNodes[a], nb = graphNodes[b];
+          const lit = visitedSet.has(a) && visitedSet.has(b);
+          html += `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${lit ? '#0d9488' : '#94a3b8'}" stroke-width="${lit ? 4 : 2.5}"/>`;
+        });
+        Object.keys(graphNodes).forEach(id => {
+          const n = graphNodes[id];
+          let fill = '#334155';
+          if (visitedSet.has(id)) fill = '#0d9488';
+          if (id === currentId) fill = '#d97706';
+          html += `
+            <circle cx="${n.x}" cy="${n.y}" r="27" fill="${fill}" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">${n.name}</text>
+          `;
+        });
+        graphSvg.innerHTML = html;
+      }
+
+      function animateGraphOrder(order, label) {
+        clearAllTimers();
+        const vis = new Set();
+        const names = [];
+        let i = 0;
+        function step() {
+          if (i >= order.length) {
+            renderGraph(vis, null);
+            graphLog.textContent = `✅ اكتمل ${label}! ترتيب الزيارة: ${names.join(' ← ')}`;
+            return;
+          }
+          const id = order[i];
+          vis.add(id);
+          names.push(graphNodes[id].name);
+          renderGraph(vis, id);
+          graphLog.textContent = `📍 (${label}) زيارة: ${graphNodes[id].name} — المسار: ${names.join(' ← ')}`;
+          i++;
+          schedule(step, 750);
+        }
+        step();
+      }
+
+      document.getElementById('graphBfsBtn').addEventListener('click', () => {
+        const q = ['cairo'], seen = new Set(['cairo']), order = [];
+        while (q.length) {
+          const u = q.shift();
+          order.push(u);
+          graphAdj[u].forEach(v => { if (!seen.has(v)) { seen.add(v); q.push(v); } });
+        }
+        animateGraphOrder(order, 'BFS بالعرض');
+      });
+
+      document.getElementById('graphDfsBtn').addEventListener('click', () => {
+        const seen = new Set(), order = [];
+        function dfs(u) {
+          seen.add(u);
+          order.push(u);
+          graphAdj[u].forEach(v => { if (!seen.has(v)) dfs(v); });
+        }
+        dfs('cairo');
+        animateGraphOrder(order, 'DFS بالعمق');
+      });
+
+      document.getElementById('graphResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        renderGraph();
+        graphLog.textContent = '💡 نبدأ من "القاهرة" — اضغط BFS أو DFS وقارن ترتيب زيارة المدن!';
+      });
+      renderGraph();
+
+      /* ================= 9. SEARCHING SIMULATOR ================= */
+      const searchData = [5, 11, 18, 24, 33, 41, 47, 55, 62, 70, 79, 88, 95];
+      const searchArrayEl = document.getElementById('searchArray');
+      const searchLog = document.getElementById('searchLog');
+
+      function renderSearch(state = {}) {
+        searchArrayEl.innerHTML = '';
+        searchData.forEach((val, idx) => {
+          const el = document.createElement('div');
+          el.className = 'arr-cell';
+          if (state.found === idx) el.classList.add('found');
+          else if (state.active === idx) el.classList.add('highlight');
+          if (state.low !== undefined && (idx < state.low || idx > state.high)) {
+            el.classList.add('eliminated');
+          }
+          el.innerHTML = `<span class="val">${val}</span><span class="idx">#${idx}</span>`;
+          searchArrayEl.appendChild(el);
+        });
+      }
+
+      document.getElementById('runLinearBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const target = Number(document.getElementById('searchTarget').value);
+        let i = 0;
+        function step() {
+          if (i >= searchData.length) {
+            renderSearch();
+            searchLog.textContent = `🐢 البحث الخطي: لم نجد ${target} بعد فحص جميع العناصر (${searchData.length} خطوة).`;
+            return;
+          }
+          if (searchData[i] === target) {
+            renderSearch({ found: i });
+            searchLog.textContent = `🐢 البحث الخطي: وجدنا ${target} في الخانة #${i} بعد ${i + 1} خطوة!`;
+            return;
+          }
+          renderSearch({ active: i });
+          searchLog.textContent = `🐢 خطوة ${i + 1}: هل ${searchData[i]} يساوي ${target}؟ لا، ننتقل للعنصر التالي...`;
+          i++;
+          schedule(step, 380);
+        }
+        step();
+      });
+
+      document.getElementById('runBinaryBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const target = Number(document.getElementById('searchTarget').value);
+        let low = 0, high = searchData.length - 1, steps = 0;
+        function step() {
+          if (low > high) {
+            renderSearch({ low, high });
+            searchLog.textContent = `🚀 البحث الثنائي: الرقم ${target} غير موجود (تأكدنا في ${steps} خطوات فقط!).`;
+            return;
+          }
+          steps++;
+          const mid = Math.floor((low + high) / 2);
+          if (searchData[mid] === target) {
+            renderSearch({ found: mid, low, high });
+            searchLog.textContent = `🚀 البحث الثنائي: وجدنا ${target} في الخانة #${mid} في ${steps} خطوات فقط!`;
+            return;
+          }
+          renderSearch({ active: mid, low, high });
+          if (searchData[mid] < target) {
+            searchLog.textContent = `🚀 خطوة ${steps}: المنتصف (${searchData[mid]}) أصغر من ${target} ← نستبعد النصف الأيسر بالكامل!`;
+            low = mid + 1;
+          } else {
+            searchLog.textContent = `🚀 خطوة ${steps}: المنتصف (${searchData[mid]}) أكبر من ${target} ← نستبعد النصف الأيمن بالكامل!`;
+            high = mid - 1;
+          }
+          schedule(step, 850);
+        }
+        step();
+      });
+
+      document.getElementById('resetSearchBtn').addEventListener('click', () => {
+        clearAllTimers();
+        renderSearch();
+        searchLog.textContent = '💡 جرّب البحث عن 47 أو 79 بالبحث الخطي ثم بالبحث الثنائي وقارن عدد الخطوات!';
+      });
+      renderSearch();
+
+      /* ================= 10. SORTING SIMULATOR ================= */
+      let sortData = [64, 25, 82, 18, 49, 35, 73, 12];
+      let sortRunning = false;
+      const sortBarsEl = document.getElementById('sortBars');
+      const sortLog = document.getElementById('sortLog');
+      const sortStartBtn = document.getElementById('sortStartBtn');
+      const sortStopBtn = document.getElementById('sortStopBtn');
+
+      function renderBars(comparing = [], swapping = [], sortedSet = new Set()) {
+        sortBarsEl.innerHTML = '';
+        const maxV = Math.max(...sortData, 10);
+        sortData.forEach((v, idx) => {
+          const col = document.createElement('div');
+          col.className = 'bar-col';
+          const bar = document.createElement('div');
+          bar.className = 'bar';
+          if (swapping.includes(idx)) bar.classList.add('swapping');
+          else if (comparing.includes(idx)) bar.classList.add('comparing');
+          else if (sortedSet.has(idx)) bar.classList.add('sorted');
+          bar.style.height = Math.round((v / maxV) * 180) + 'px';
+          bar.textContent = v;
+          col.appendChild(bar);
+          sortBarsEl.appendChild(col);
+        });
+      }
+
+      function generateSortSteps(algo, arrCopy) {
+        const steps = [];
+        const n = arrCopy.length;
+        const sorted = new Set();
+
+        if (algo === 'bubble') {
+          for (let i = 0; i < n - 1; i++) {
+            for (let j = 0; j < n - i - 1; j++) {
+              steps.push({ arr: [...arrCopy], cmp: [j, j + 1], swp: [], sorted: new Set(sorted), msg: `🫧 نقارن ${arrCopy[j]} مع ${arrCopy[j + 1]}` });
+              if (arrCopy[j] > arrCopy[j + 1]) {
+                [arrCopy[j], arrCopy[j + 1]] = [arrCopy[j + 1], arrCopy[j]];
+                steps.push({ arr: [...arrCopy], cmp: [], swp: [j, j + 1], sorted: new Set(sorted), msg: `🔄 نبدّل لأن ${arrCopy[j + 1]} أكبر من ${arrCopy[j]}` });
+              }
+            }
+            sorted.add(n - 1 - i);
+          }
+          sorted.add(0);
+        } else if (algo === 'selection') {
+          for (let i = 0; i < n; i++) {
+            let minIdx = i;
+            for (let j = i + 1; j < n; j++) {
+              steps.push({ arr: [...arrCopy], cmp: [minIdx, j], swp: [], sorted: new Set(sorted), msg: `🎯 نبحث عن الأصغر: نقارن ${arrCopy[minIdx]} مع ${arrCopy[j]}` });
+              if (arrCopy[j] < arrCopy[minIdx]) minIdx = j;
+            }
+            if (minIdx !== i) {
+              [arrCopy[i], arrCopy[minIdx]] = [arrCopy[minIdx], arrCopy[i]];
+              steps.push({ arr: [...arrCopy], cmp: [], swp: [i, minIdx], sorted: new Set(sorted), msg: `🔄 نضع أصغر رقم (${arrCopy[i]}) في المكان الصحيح!` });
+            }
+            sorted.add(i);
+          }
+        } else {
+          sorted.add(0);
+          for (let i = 1; i < n; i++) {
+            let j = i;
+            while (j > 0 && arrCopy[j - 1] > arrCopy[j]) {
+              steps.push({ arr: [...arrCopy], cmp: [j - 1, j], swp: [], sorted: new Set(sorted), msg: `🃏 نقارن الورقة ${arrCopy[j]} مع ${arrCopy[j - 1]}` });
+              [arrCopy[j - 1], arrCopy[j]] = [arrCopy[j], arrCopy[j - 1]];
+              steps.push({ arr: [...arrCopy], cmp: [], swp: [j - 1, j], sorted: new Set(sorted), msg: `⬅️ نُرجع ${arrCopy[j - 1]} خطوة للخلف لمكانه الصحيح` });
+              j--;
+            }
+            sorted.add(i);
+          }
+        }
+        const allSorted = new Set(arrCopy.map((_, idx) => idx));
+        steps.push({ arr: [...arrCopy], cmp: [], swp: [], sorted: allSorted, msg: '✅ تم الترتيب بالكامل بنجاح!' });
+        return steps;
+      }
+
+      function stopSorting() {
+        clearAllTimers();
+        sortRunning = false;
+        sortStartBtn.disabled = false;
+        sortStopBtn.disabled = true;
+      }
+
+      sortStartBtn.addEventListener('click', () => {
+        if (sortRunning) return;
+        clearAllTimers();
+        sortRunning = true;
+        sortStartBtn.disabled = true;
+        sortStopBtn.disabled = false;
+        const algo = document.getElementById('sortAlgo').value;
+        const delay = Number(document.getElementById('sortSpeed').value);
+        const steps = generateSortSteps(algo, [...sortData]);
+        let idx = 0;
+
+        function nextStep() {
+          if (!sortRunning || idx >= steps.length) {
+            stopSorting();
+            return;
+          }
+          const st = steps[idx];
+          sortData = st.arr;
+          renderBars(st.cmp, st.swp, st.sorted);
+          sortLog.textContent = st.msg;
+          idx++;
+          schedule(nextStep, delay);
+        }
+        nextStep();
+      });
+
+      sortStopBtn.addEventListener('click', () => {
+        stopSorting();
+        sortLog.textContent = '⏹️ تم إيقاف الأنيميشن مؤقتاً.';
+      });
+
+      document.getElementById('sortShuffleBtn').addEventListener('click', () => {
+        stopSorting();
+        sortData = Array.from({ length: 8 }, () => Math.floor(Math.random() * 85) + 12);
+        renderBars();
+        sortLog.textContent = '🎲 تم توليد أرقام عشوائية جديدة جاهزة للترتيب.';
+      });
+      renderBars();
+
+      /* ================= 11. RECURSION SIMULATOR ================= */
+      const recFrames = document.getElementById('recFrames');
+      const recLog = document.getElementById('recLog');
+
+      document.getElementById('recRunBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const n = Number(document.getElementById('recInput').value);
+        recFrames.innerHTML = '';
+        const frames = [];
+        let stepTime = 0;
+
+        for (let k = n; k >= 1; k--) {
+          schedule(() => {
+            const div = document.createElement('div');
+            div.className = 'rec-frame' + (k === 1 ? ' base' : '');
+            div.style.marginRight = ((n - k) * 16) + 'px';
+            div.innerHTML = k === 1
+              ? `<span>🛑 factorial(1) — وصلنا لشرط التوقف (Base Case)!</span><span>النتيجة = 1</span>`
+              : `<span>🪆 فتح factorial(${k}) ← يحتاج ${k} × factorial(${k - 1})</span><span>ينتظر...</span>`;
+            recFrames.appendChild(div);
+            frames.push({ k, div });
+            recLog.textContent = k === 1
+              ? '🛑 وصلنا لأصغر دمية (Base Case)! الآن نبدأ بالرجوع وحساب الناتج النهائي.'
+              : `⬇️ نزول عودي: نفتح factorial(${k}) وننتظر نتيجة factorial(${k - 1}).`;
+          }, stepTime);
+          stepTime += 650;
+        }
+
+        let acc = 1;
+        for (let k = 2; k <= n; k++) {
+          const curK = k;
+          schedule(() => {
+            acc *= curK;
+            const targetFrame = frames.find(f => f.k === curK);
+            if (targetFrame) {
+              targetFrame.div.classList.add('returning');
+              targetFrame.div.innerHTML = `<span>⬆️ إغلاق factorial(${curK}) = ${curK} × ${acc / curK}</span><span>النتيجة = ${acc}</span>`;
+            }
+            recLog.textContent = curK === n
+              ? `🎉 اكتملت العودية! النتيجة النهائية لـ ${n}! هي ${acc}.`
+              : `⬆️ صعود بالنتيجة: factorial(${curK}) = ${acc}.`;
+          }, stepTime);
+          stepTime += 650;
+        }
+      });
+
+      document.getElementById('recResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        recFrames.innerHTML = '<div style="color:var(--text-muted); text-align:center; padding:0.7rem;">اضغط زر التشغيل لمشاهدة كيف تتكدس الاستدعاءات ثم تعود بالنتيجة النهائية!</div>';
+        recLog.textContent = '💡 تذكّر: الكمبيوتر يستخدم Stack داخلياً لحفظ كل خطوة عودية حتى يعود بالنتيجة.';
+      });
+
+      /* ================= 12. TWO POINTERS SIMULATOR ================= */
+      const tpData = [2, 5, 8, 11, 14, 19, 23];
+      const tpArrayEl = document.getElementById('tpArray');
+      const tpLog = document.getElementById('tpLog');
+
+      function renderTp(L = 0, R = tpData.length - 1, found = false) {
+        tpArrayEl.innerHTML = '';
+        tpData.forEach((val, idx) => {
+          const el = document.createElement('div');
+          el.className = 'arr-cell';
+          let badge = '';
+          if (idx === L && idx === R) badge = '<span class="ptr-badge ptr-l">L & R</span>';
+          else if (idx === L) badge = '<span class="ptr-badge ptr-l">L (يسار)</span>';
+          else if (idx === R) badge = '<span class="ptr-badge ptr-r">R (يمين)</span>';
+
+          if (found && (idx === L || idx === R)) el.classList.add('found');
+          else if (idx === L || idx === R) el.classList.add('highlight');
+          else if (idx < L || idx > R) el.classList.add('eliminated');
+
+          el.innerHTML = `${badge}<span class="val">${val}</span><span class="idx">#${idx}</span>`;
+          tpArrayEl.appendChild(el);
+        });
+      }
+
+      document.getElementById('tpStartBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const target = Number(document.getElementById('tpTarget').value);
+        let L = 0, R = tpData.length - 1, steps = 0;
+
+        function step() {
+          if (L >= R) {
+            renderTp(L, R, false);
+            tpLog.textContent = `❌ التقى المؤشران ولم نجد زوجاً مجموعه ${target} (فحصنا في ${steps} خطوات فقط!).`;
+            return;
+          }
+          steps++;
+          const sum = tpData[L] + tpData[R];
+          if (sum === target) {
+            renderTp(L, R, true);
+            tpLog.textContent = `✅ خطوة ${steps}: ${tpData[L]} + ${tpData[R]} = ${target} — وجدنا الزوج المطلوب!`;
+            return;
+          }
+          renderTp(L, R, false);
+          if (sum < target) {
+            tpLog.textContent = `👆 خطوة ${steps}: ${tpData[L]} + ${tpData[R]} = ${sum} (أصغر من ${target}) ← نحرّك المؤشر L خطوة لليمين!`;
+            L++;
+          } else {
+            tpLog.textContent = `👆 خطوة ${steps}: ${tpData[L]} + ${tpData[R]} = ${sum} (أكبر من ${target}) ← نحرّك المؤشر R خطوة لليسار!`;
+            R--;
+          }
+          schedule(step, 900);
+        }
+        step();
+      });
+
+      document.getElementById('tpResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        renderTp();
+        tpLog.textContent = '💡 اضغط "شغّل المؤشرين" وشاهد كيف يقترب المؤشران L و R نحو الحل بدون فحص كل الاحتمالات.';
+      });
+      renderTp();
+
+      /* ================= 13. SLIDING WINDOW SIMULATOR ================= */
+      const swData = [4, 2, 7, 1, 9, 5, 3, 8];
+      const swArrayEl = document.getElementById('swArray');
+      const swLog = document.getElementById('swLog');
+      const swCurSumEl = document.getElementById('swCurSum');
+      const swBestSumEl = document.getElementById('swBestSum');
+
+      function renderSw(start = -1, k = 3, bestStart = -1) {
+        swArrayEl.innerHTML = '';
+        swData.forEach((val, idx) => {
+          const el = document.createElement('div');
+          el.className = 'arr-cell';
+          if (start >= 0 && idx >= start && idx < start + k) el.classList.add('in-window');
+          else if (bestStart >= 0 && idx >= bestStart && idx < bestStart + k) el.classList.add('best-window');
+          el.innerHTML = `<span class="val">${val}</span><span class="idx">يوم ${idx + 1}</span>`;
+          swArrayEl.appendChild(el);
+        });
+      }
+
+      document.getElementById('swStartBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const k = Number(document.getElementById('swSize').value);
+        let curSum = 0;
+        for (let i = 0; i < k; i++) curSum += swData[i];
+        let bestSum = curSum;
+        let bestStart = 0;
+        let pos = 0;
+
+        function step() {
+          if (pos === 0) {
+            renderSw(0, k);
+            swCurSumEl.textContent = `مجموع النافذة الحالية: ${curSum}`;
+            swBestSumEl.textContent = `أكبر مجموع حتى الآن: ${bestSum}`;
+            swLog.textContent = `🪟 النافذة الأولى (أيام 1 إلى ${k}): المجموع = ${curSum}. الآن سنزلق النافذة خطوة بخطوة!`;
+            pos = 1;
+            schedule(step, 1000);
+            return;
+          }
+          if (pos > swData.length - k) {
+            renderSw(-1, k, bestStart);
+            swLog.textContent = `✅ انتهت الجولة! أفضل نافذة من ${k} أيام متتالية تبدأ من اليوم ${bestStart + 1} بمجموع قياسي = ${bestSum}!`;
+            return;
+          }
+          const outVal = swData[pos - 1];
+          const inVal = swData[pos + k - 1];
+          curSum = curSum - outVal + inVal;
+          if (curSum > bestSum) {
+            bestSum = curSum;
+            bestStart = pos;
+          }
+          renderSw(pos, k);
+          swCurSumEl.textContent = `مجموع النافذة الحالية: ${curSum}`;
+          swBestSumEl.textContent = `أكبر مجموع حتى الآن: ${bestSum}`;
+          swLog.textContent = `🪟 انزلقت النافذة: طرحنا (${outVal}) وأضفنا (${inVal}) ← المجموع الجديد = ${curSum}.`;
+          pos++;
+          schedule(step, 950);
+        }
+        step();
+      });
+
+      document.getElementById('swResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        renderSw();
+        swCurSumEl.textContent = 'مجموع النافذة الحالية: —';
+        swBestSumEl.textContent = 'أكبر مجموع حتى الآن: —';
+        swLog.textContent = '💡 اضغط "حرّك النافذة" وراقب كيف نُحدّث المجموع بطرح العنصر الخارج وإضافة العنصر الداخل فقط!';
+      });
+      renderSw();
+
+      /* ================= 14. GREEDY COIN CHANGE SIMULATOR ================= */
+      const greedyTray = document.getElementById('greedyTray');
+      const greedyLog = document.getElementById('greedyLog');
+      const coinDenoms = [50, 20, 10, 5, 1];
+
+      document.getElementById('greedyStartBtn').addEventListener('click', () => {
+        clearAllTimers();
+        let amount = Number(document.getElementById('greedyAmount').value);
+        if (Number.isNaN(amount) || amount < 1 || amount > 250) {
+          greedyLog.textContent = '⚠️ أدخل مبلغاً بين 1 و 250.';
+          return;
+        }
+        const orig = amount;
+        const chosen = [];
+        let rem = amount;
+        for (const c of coinDenoms) {
+          while (rem >= c) {
+            chosen.push({ coin: c, left: rem - c });
+            rem -= c;
+          }
+        }
+        greedyTray.innerHTML = '';
+        let i = 0;
+        function step() {
+          if (i >= chosen.length) {
+            greedyLog.textContent = `✅ تم صرف مبلغ ${orig} باستخدام ${chosen.length} عملات فقط (أقل عدد ممكن)!`;
+            return;
+          }
+          const item = chosen[i];
+          const chip = document.createElement('div');
+          chip.className = 'coin-chip';
+          chip.textContent = item.coin;
+          greedyTray.appendChild(chip);
+          greedyLog.textContent = `💰 اخترنا أكبر فئة متاحة الآن: (${item.coin}) ← المتبقي من المبلغ: ${item.left}`;
+          i++;
+          schedule(step, 520);
+        }
+        step();
+      });
+
+      document.getElementById('greedyResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        greedyTray.innerHTML = '<span style="color:var(--text-muted); font-weight:700;">اضغط "اصرف بأقل عملات" لمشاهدة الاختيار الجشع خطوة بخطوة</span>';
+        greedyLog.textContent = '💡 جرّب مبالغ مثل 87 أو 136 أو 43 وشاهد كيف تختار الخوارزمية أكبر فئة ممكنة في كل خطوة.';
+      });
+
+      /* ================= 15. DYNAMIC PROGRAMMING SIMULATOR ================= */
+      const dpRow = document.getElementById('dpRow');
+      const dpLog = document.getElementById('dpLog');
+
+      function renderDp(values, sources = [], newest = -1) {
+        dpRow.innerHTML = '';
+        values.forEach((v, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'dp-cell';
+          if (sources.includes(idx)) cell.classList.add('source');
+          if (idx === newest) cell.classList.add('computed');
+          cell.innerHTML = `<span class="dp-k">dp[${idx}]</span><span class="dp-v">${v === null ? '؟' : v}</span>`;
+          dpRow.appendChild(cell);
+        });
+      }
+
+      document.getElementById('dpStartBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const n = Number(document.getElementById('dpN').value);
+        const vals = Array(n + 1).fill(null);
+        vals[0] = 1;
+        vals[1] = 1;
+        renderDp(vals, [], 1);
+        dpLog.textContent = '📓 جهّزنا القيم الأساسية في الجدول: dp[0] = 1 و dp[1] = 1.';
+        let i = 2;
+        function step() {
+          if (i > n) {
+            renderDp(vals, [], n);
+            dpLog.textContent = `🎉 اكتمل الجدول! عدد طرق صعود ${n} درجات = ${vals[n]} طريقة — حسبنا كل خانة مرة واحدة فقط (O(n))!`;
+            return;
+          }
+          const a = vals[i - 2];
+          const b = vals[i - 1];
+          vals[i] = a + b;
+          renderDp(vals, [i - 2, i - 1], i);
+          dpLog.textContent = `🧠 لحساب dp[${i}]: نقرأ من الجدول مباشرة dp[${i - 1}] (${b}) + dp[${i - 2}] (${a}) = ${vals[i]}!`;
+          i++;
+          schedule(step, 850);
+        }
+        schedule(step, 850);
+      });
+
+      document.getElementById('dpResetBtn').addEventListener('click', () => {
+        clearAllTimers();
+        const n = Number(document.getElementById('dpN').value);
+        const vals = Array(n + 1).fill(null);
+        vals[0] = 1; vals[1] = 1;
+        renderDp(vals);
+        dpLog.textContent = '💡 اضغط التشغيل لمشاهدة كيف تعتمد كل خانة جديدة على قراءة الخانتين السابقتين من الجدول مباشرة!';
+      });
+      renderDp([1, 1, null, null, null, null, null]);
+
+      /* ================= 12. INTERACTIVE QUIZ ================= */
+      const quizQuestions = [
+        {
+          q: '1. أي هيكل بيانات يشبه زر التراجع (Undo / Ctrl+Z) حيث آخر عنصر يدخل هو أول عنصر يخرج؟',
+          opts: ['الطابور (Queue)', 'المكدس (Stack)', 'الشجرة (Tree)', 'جدول التجزئة (Hash Table)'],
+          ans: 1,
+          exp: 'صحيح! المكدس (Stack) يعمل بقاعدة LIFO (آخر من يدخل أول من يخرج).'
+        },
+        {
+          q: '2. ما الشرط الأساسي لاستخدام خوارزمية البحث الثنائي (Binary Search)؟',
+          opts: ['أن تكون البيانات مرتبة', 'أن تكون البيانات نصوصاً فقط', 'أن يكون عدد العناصر زوجياً', 'لا يوجد أي شرط'],
+          ans: 0,
+          exp: 'ممتاز! البحث الثنائي يستبعد نصف العناصر في كل خطوة، وهذا مستحيل إلا إذا كانت القائمة مرتبة.'
+        },
+        {
+          q: '3. أي هيكل بيانات يُستخدم لتمثيل خريطة مدن وطرق أو شبكة أصدقاء؟',
+          opts: ['المصفوفة (Array)', 'المكدس (Stack)', 'الرسم البياني (Graph)', 'الطابور (Queue)'],
+          ans: 2,
+          exp: 'أحسنت! الـ Graph مصمم خصيصاً لتمثيل العُقد والروابط المتشابكة.'
+        },
+        {
+          q: '4. ما هي أسرع كفاءة زمنية في مقياس Big-O (خطوة واحدة مهما كبر عدد البيانات)؟',
+          opts: ['O(n²)', 'O(n)', 'O(log n)', 'O(1)'],
+          ans: 3,
+          exp: 'صحيح! O(1) تعني زمناً ثابتاً (مثل قراءة عنصر من مصفوفة بالـ Index أو من Hash Table).'
+        },
+        {
+          q: '5. في شجرة البحث الثنائية (BST)، أين نضع الرقم الأصغر من العقدة الحالية؟',
+          opts: ['في الفرع الأيمن', 'في الفرع الأيسر', 'في أعلى الجذر', 'نحذفه'],
+          ans: 1,
+          exp: 'رائع! القاعدة دائماً: الأصغر يذهب يساراً والأكبر يذهب يميناً.'
+        },
+        {
+          q: '6. ماذا يحدث في العودية (Recursion) إذا نسينا كتابة شرط التوقف (Base Case)؟',
+          opts: ['تعمل بشكل أسرع', 'تتوقف بعد خطوتين', 'تستمر في استدعاء نفسها للأبد حتى يمتلئ المكدس', 'تحذف البيانات'],
+          ans: 2,
+          exp: 'بالضبط! بدون شرط التوقف يحدث تكرار لا نهائي يؤدي إلى امتلاء الذاكرة (Stack Overflow).'
+        },
+        {
+          q: '7. أي تقنية تستخدم مؤشرين يبدآن من طرفي مصفوفة مرتبة ويتحركان نحو الداخل لإيجاد زوج أرقام؟',
+          opts: ['النافذة المنزلقة (Sliding Window)', 'المؤشران (Two Pointers)', 'الخوارزمية الجشعة (Greedy)', 'العودية (Recursion)'],
+          ans: 1,
+          exp: 'ممتاز! تقنية المؤشرين (Two Pointers) تختصر البحث عن الأزواج في المصفوفة المرتبة إلى O(n).'
+        },
+        {
+          q: '8. لماذا تعتبر تقنية النافذة المنزلقة (Sliding Window) سريعة في حساب مجموع عناصر متجاورة؟',
+          opts: ['لأنها تطرح العنصر الخارج وتضيف الداخل فقط دون إعادة الجمع', 'لأنها ترتب المصفوفة أولاً', 'لأنها تحذف نصف العناصر', 'لأنها تستخدم شجرة ثنائية'],
+          ans: 0,
+          exp: 'صحيح! تحديث المجموع بطرح الخارج وإضافة الداخل يجعل كل خطوة فورية O(1).'
+        },
+        {
+          q: '9. أي تقنية تعتمد على اتخاذ أفضل خيار فوري متاح في اللحظة الحالية (مثل صرف الفكة بأكبر فئة أولاً)؟',
+          opts: ['البرمجة الديناميكية (DP)', 'المؤشران (Two Pointers)', 'الخوارزمية الجشعة (Greedy)', 'البحث الثنائي'],
+          ans: 2,
+          exp: 'أحسنت! الخوارزمية الجشعة (Greedy) تختار الخيار الأفضل محلياً في كل خطوة.'
+        },
+        {
+          q: '10. ما الفكرة الأساسية التي تجعل البرمجة الديناميكية (DP) أسرع بكثير من العودية العادية؟',
+          opts: ['استخدام ألوان في العرض', 'تخزين نتائج المسائل الفرعية في جدول وعدم إعادة حسابها', 'تجاهل شرط التوقف', 'البحث العشوائي'],
+          ans: 1,
+          exp: 'رائع! حفظ النتائج الفرعية (Memoization / Tabulation) يمنع تكرار الحسابات المتطابقة.'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreBox = document.getElementById('quizScoreBox');
+      let score = 0;
+      let answeredCount = 0;
+
+      function renderQuiz() {
+        score = 0;
+        answeredCount = 0;
+        quizContainer.innerHTML = '';
+        quizScoreBox.textContent = `النتيجة الحالية: 0 من ${quizQuestions.length} — اختر الإجابة الصحيحة لكل سؤال لترى التوضيح فوراً.`;
+
+        quizQuestions.forEach((item, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'quiz-card';
+          const qTitle = document.createElement('div');
+          qTitle.className = 'quiz-q';
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'quiz-opts';
+          const fb = document.createElement('div');
+          fb.className = 'quiz-feedback';
+
+          item.opts.forEach((optText, oIdx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = optText;
+            btn.addEventListener('click', () => {
+              const allBtns = optsWrap.querySelectorAll('button');
+              allBtns.forEach(b => b.disabled = true);
+              answeredCount++;
+              if (oIdx === item.ans) {
+                btn.classList.add('correct');
+                score++;
+                fb.style.color = 'var(--success)';
+                fb.textContent = '✅ ' + item.exp;
+              } else {
+                btn.classList.add('wrong');
+                allBtns[item.ans].classList.add('correct');
+                fb.style.color = 'var(--danger)';
+                fb.textContent = '❌ إجابة غير دقيقة — ' + item.exp;
+              }
+              fb.classList.add('show');
+              quizScoreBox.textContent = `🏆 النتيجة الحالية: ${score} من ${quizQuestions.length} (أجبت على ${answeredCount} من ${quizQuestions.length})`;
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(optsWrap);
+          card.appendChild(fb);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      document.getElementById('quizResetBtn').addEventListener('click', renderQuiz);
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
