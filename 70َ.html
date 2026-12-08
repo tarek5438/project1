@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --border: #d8e2f0;
+      --text: #162033;
+      --text-muted: #52627a;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #2a3a5c;
+      --text: #eef4ff;
+      --text-muted: #9eb0cf;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.16);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Arabic Typesetting", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .topbar h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .container {
+      max-width: 980px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start screen */
+    .start-box {
+      max-width: 560px;
+      margin: 2.5rem auto;
+      text-align: center;
+    }
+
+    .start-box h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .start-box p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      text-align: center;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.secondary:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--surface-2); }
+    .btn.accent { background: var(--accent); }
+    .btn.danger { background: var(--danger); }
+    .btn.success { background: var(--success); }
+
+    .err-msg {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+      min-height: 1.2rem;
+    }
+
+    /* Quiz Header Bar */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.9rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill.accent { background: var(--accent-soft); color: var(--accent); }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.3s ease;
+    }
+
+    /* Navigator Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+
+    .nav-num {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-num.current { border: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .nav-num.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .q-topic-badge {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .q-ar {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .q-en {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .code-snippet {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 11px;
+      padding: 0.85rem 1rem;
+      margin: 0.65rem 0 1rem;
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      border: 1px solid #334155;
+      white-space: pre;
+    }
+
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .opt-ar { font-weight: 700; font-size: 0.96rem; }
+    .opt-en { font-size: 0.86rem; color: var(--text-muted); direction: ltr; text-align: left; }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Result & Mistakes */
+    .score-hero {
+      text-align: center;
+      padding: 1.6rem 1.2rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #1d4ed8, #0d9488);
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .score-big {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin: 0.4rem 0;
+    }
+
+    .mistake-card {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--danger);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ans-row {
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .ans-wrong { background: var(--danger-soft); color: var(--danger); }
+    .ans-right { background: var(--success-soft); color: var(--success); }
+    .ans-exp { margin-top: 0.5rem; font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      width: min(440px, 100%);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .modal-box h3 { margin-bottom: 0.55rem; font-size: 1.15rem; }
+    .modal-box p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.92rem; }
+    .modal-actions { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>اختبار</h1>
+    <div class="toolbar">
+      <button class="tool-btn" id="fontDownBtn" title="تصغير الخط">A-</button>
+      <button class="tool-btn" id="fontUpBtn" title="تكبير الخط">A+</button>
+      <button class="tool-btn" id="themeBtn" title="تبديل الوضع">🌙 ليلي</button>
+      <button class="tool-btn hidden" id="viewModeBtn">📋 عرض الكل</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card start-box">
+      <h2>مرحباً بك في الاختبار</h2>
+      <p>يرجى إدخال اسمك الكامل للبدء (70 سؤال اختيار من متعدد — محاولة واحدة فقط).</p>
+      <input type="text" id="studentNameInput" class="name-input" placeholder="اكتب اسم الطالب هنا..." />
+      <div class="err-msg" id="nameError"></div>
+      <button class="btn" id="startQuizBtn" style="width:100%;">🚀 ابدأ الاختبار</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-meta">
+        <div>
+          <span class="pill" id="studentBadge">الطالب: —</span>
+          <span class="pill accent" id="answeredBadge">تمت الإجابة: 0 / 70</span>
+        </div>
+        <button class="btn success" id="openSubmitModalBtn">✅ تسليم الاختبار</button>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <!-- Single Question View -->
+      <div id="singleView">
+        <div class="card" id="singleQuestionCard"></div>
+        <div class="nav-actions">
+          <button class="btn secondary" id="prevBtn">➡️ السؤال السابق</button>
+          <button class="btn" id="nextBtn">السؤال التالي ⬅️</button>
+        </div>
+        <div class="card" style="margin-top:1rem;">
+          <div style="font-weight:800; font-size:0.9rem;">التنقل السريع بين الأسئلة (1 – 70):</div>
+          <div class="nav-grid" id="navGrid"></div>
+        </div>
+      </div>
+
+      <!-- Full View -->
+      <div id="fullView" class="hidden">
+        <div id="fullQuestionsContainer"></div>
+        <div style="text-align:center; margin-top:1rem;">
+          <button class="btn success" id="fullSubmitBtn" style="padding:0.8rem 2rem; font-size:1.05rem;">✅ تسليم الاختبار الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT / LOCKED SCREEN -->
+    <section id="resultScreen" class="hidden">
+      <div class="score-hero">
+        <div id="resStudentName" style="font-size:1.1rem; font-weight:800;"></div>
+        <div class="score-big" id="resScoreBig">0 / 70</div>
+        <div id="resPercent" style="font-size:1rem; font-weight:700;"></div>
+        <div id="resLockNote" style="font-size:0.85rem; opacity:0.9; margin-top:0.5rem;">تم قفل الاختبار بعد التسليم (محاولة واحدة فقط).</div>
+      </div>
+
+      <div class="card" id="mistakesCard">
+        <h3 style="margin-bottom:0.85rem;">📝 مراجعة الأخطاء (Mistakes Review)</h3>
+        <div id="mistakesContainer"></div>
+      </div>
+
+      <div style="text-align:center; margin-top:1.25rem;">
+        <button class="btn secondary" id="openUnlockModalBtn">🔐 فتح الاختبار للمعلم</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUBMIT CONFIRM MODAL -->
+  <div id="submitModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>تأكيد تسليم الاختبار</h3>
+      <p id="submitModalText"></p>
+      <div class="modal-actions">
+        <button class="btn success" id="confirmSubmitBtn">نعم، سلّم الاختبار</button>
+        <button class="btn secondary" id="cancelSubmitBtn">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTOR UNLOCK MODAL -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>فتح الاختبار (خاص بالمعلم)</h3>
+      <p>أدخل رمز المعلم لإعادة فتح الاختبار لمحاولة جديدة:</p>
+      <input type="password" id="unlockCodeInput" class="name-input" placeholder="رمز المعلم" />
+      <div class="err-msg" id="unlockError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="confirmUnlockBtn">فتح الاختبار</button>
+        <button class="btn secondary" id="cancelUnlockBtn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'dsa_70q_exam_lock_v1';
+      const INSTRUCTOR_CODE = '2026';
+      const QUESTIONS = [{"topic": "المقدمة و Big-O", "ar": "ما المقصود بهياكل البيانات (Data Structures) في البرمجة؟", "en": "What is meant by Data Structures in programming?", "opts": [["الطريقة التي ننظّم ونخزّن بها المعلومات في الذاكرة لسهولة الوصول إليها", "The way we organize and store information in memory for easy access"], ["مجموعة الخطوات المرتبة التي نكتبها لتنفيذ عملية حسابية معقدة", "A set of ordered steps written to perform a complex mathematical task"], ["الأداة المسؤولة عن تحويل الكود البرمجي إلى لغة الآلة الثنائية", "The tool responsible for translating source code into binary machine code"], ["البرنامج الذي يقيس سرعة المعالج بالثواني عند تشغيل التطبيقات", "The program that measures processor speed in seconds while running apps"]], "ans": 0, "exp": "هياكل البيانات هي طريقة تنظيم وتخزين المعلومات في الذاكرة (مثل ترتيب الكتب على الأرفف) لسهولة الوصول والتعديل. / Data Structures organize and store data in memory for efficient access."}, {"topic": "المقدمة و Big-O", "ar": "في تشبيه المكتبة، ماذا تمثّل خطوات وصفة الطبخ أو مسار GPS؟", "en": "In everyday analogies, what do cooking recipe steps or GPS directions represent?", "opts": [["هيكل البيانات (Data Structure)", "Data Structure"], ["مؤشر الذاكرة (Memory Pointer)", "Memory Pointer"], ["الخوارزمية (Algorithm)", "Algorithm"], ["دالة التجزئة (Hash Function)", "Hash Function"]], "ans": 2, "exp": "الخوارزمية هي مجموعة خطوات واضحة ومرتبة لحل مشكلة أو إنجاز مهمة محددة. / An Algorithm is a clear, ordered sequence of steps to solve a problem."}, {"topic": "المقدمة و Big-O", "ar": "لماذا نستخدم مقياس Big-O بدلاً من قياس سرعة الخوارزمية بالثواني؟", "en": "Why do we use Big-O notation instead of measuring algorithm speed in seconds?", "opts": [["لأن الثواني لا تعمل إلا مع لغات البرمجة القديمة فقط", "Because seconds only work with older programming languages"], ["لأن سرعة التنفيذ بالثواني تختلف من جهاز لآخر بينما Big-O يقيس عدد الخطوات مع كبر البيانات", "Because execution time in seconds varies across machines while Big-O measures step growth with input size"], ["لأن Big-O يحسب حجم الملف على القرص الصلب بالكيلوبايت", "Because Big-O calculates file size on the hard disk in kilobytes"], ["لأن قياس الثواني يحتاج اتصالاً دائماً بشبكة الإنترنت", "Because measuring seconds requires a constant internet connection"]], "ans": 1, "exp": "Big-O يقيس نمو عدد الخطوات عندما يكبر حجم البيانات (n) بغض النظر عن سرعة الجهاز. / Big-O measures how the number of steps grows with input size (n), independent of hardware."}, {"topic": "المقدمة و Big-O", "ar": "أي تعقيد زمني يُعد الأسرع على الإطلاق لأنه ينفذ العملية في خطوة واحدة مهما زاد حجم البيانات؟", "en": "Which time complexity is the fastest because it takes one constant step regardless of data size?", "opts": [["O(n²) — الزمن التربيعي", "O(n²) — Quadratic Time"], ["O(n) — الزمن الخطي", "O(n) — Linear Time"], ["O(log n) — الزمن اللوغاريتمي", "O(log n) — Logarithmic Time"], ["O(1) — الزمن الثابت", "O(1) — Constant Time"]], "ans": 3, "exp": "O(1) يعني زمناً ثابتاً: خطوة واحدة دائماً مهما كبر عدد العناصر. / O(1) means constant time: always a single step regardless of input size."}, {"topic": "المقدمة و Big-O", "ar": "ماذا يعني التعقيد الزمني O(log n) ببساطة؟", "en": "What does O(log n) time complexity simply mean?", "opts": [["نقسم المشكلة إلى نصفين في كل خطوة فنصل للحل بسرعة كبيرة", "We split the problem in half each step to reach the solution rapidly"], ["نقارن كل عنصر بجميع العناصر الأخرى في القائمة", "We compare every single element with all other elements in the list"], ["نمر على كل عنصر في القائمة مرتين متتاليتين", "We iterate through every element in the list twice in a row"], ["ننفذ العملية في خطوة واحدة ثابتة دائماً", "We always execute the operation in one fixed step"]], "ans": 0, "exp": "O(log n) يعني استبعاد نصف البيانات في كل خطوة (مثل البحث الثنائي). / O(log n) halves the remaining search space at every step."}, {"topic": "المقدمة و Big-O", "ar": "إذا كان عدد العناصر n = 20، فكم خطوة تحتاجها خوارزمية بتعقيد O(n²) تقريباً؟", "en": "If the number of elements is n = 20, approximately how many steps does an O(n²) algorithm take?", "opts": [["20 خطوة فقط", "20 steps only"], ["400 خطوة", "400 steps"], ["4 خطوات فقط", "4 steps only"], ["40 خطوة", "40 steps"]], "ans": 1, "exp": "في O(n²) يكون عدد الخطوات n × n، أي 20 × 20 = 400 خطوة. / For O(n²), steps equal n × n = 20 × 20 = 400."}, {"topic": "المصفوفات (Arrays)", "ar": "من أي رقم يبدأ الفهرس (Index) لأول عنصر في المصفوفة (Array) دائماً؟", "en": "At what number does the Index of the first element in an Array always start?", "opts": [["من الرقم 1", "From number 1"], ["من الرقم -1", "From number -1"], ["من الرقم 0", "From number 0"], ["من طول المصفوفة", "From the array length"]], "ans": 2, "exp": "الفهرس (Index) في المصفوفات يبدأ دائماً من الصفر (0). / Array indexing always starts at 0."}, {"topic": "المصفوفات (Arrays)", "ar": "ما أقرب تشبيه حياتي للمصفوفة (Array) في الذاكرة؟", "en": "What is the closest everyday analogy for an Array in memory?", "opts": [["كومة أطباق فوق بعضها في المطبخ", "A stack of plates piled on top of each other"], ["خريطة مدن متصلة بطرق متشابكة", "A map of cities connected by intersecting roads"], ["عربات قطار متفرقة مربوطة بأسهم", "Scattered train cars linked by arrows"], ["صف من صناديق البريد المتجاورة والمرقمة", "A row of adjacent numbered mailboxes"]], "ans": 3, "exp": "المصفوفة عبارة عن خانات متجاورة ومرقمة في الذاكرة مثل صناديق البريد المرقمة. / An array stores elements in adjacent numbered slots like mailboxes."}, {"topic": "المصفوفات (Arrays)", "ar": "ما الكفاءة الزمنية لقراءة عنصر من المصفوفة عند معرفة رقم الفهرس (Index)؟", "en": "What is the time complexity of reading an element from an Array when you know its Index?", "opts": [["O(1) — وصول فوري في خطوة واحدة", "O(1) — Instant access in one step"], ["O(n) — يجب المرور على كل العناصر قبله", "O(n) — Must traverse all preceding elements"], ["O(n²) — يحتاج مقارنة كل عنصر بالآخر", "O(n²) — Needs comparing every pair"], ["O(log n) — يحتاج تقسيم المصفوفة لنصفين", "O(log n) — Needs halving the array"]], "ans": 0, "exp": "الوصول لعنصر في المصفوفة عبر الفهرس (Index) فوري O(1). / Accessing an array element by index takes O(1) constant time."}, {"topic": "المصفوفات (Arrays)", "ar": "لماذا تكون الإضافة أو الحذف في بداية أو منتصف المصفوفة بطيئة O(n)؟", "en": "Why are insertion and deletion at the start or middle of an Array slow O(n)?", "opts": [["لأن المصفوفة لا تقبل تخزين الأرقام الكبيرة", "Because arrays cannot store large numbers"], ["لأن جميع العناصر التالية تضطر للإزاحة (Shifting) لليمين أو اليسار", "Because all following elements must be shifted right or left"], ["لأن المصفوفة تحتاج إعادة ترتيب أبجدي بعد كل عملية", "Because the array requires alphabetical sorting after each operation"], ["لأن المصفوفة تحذف أول عنصر تلقائياً عند كل إضافة", "Because the array automatically deletes the first item on insert"]], "ans": 1, "exp": "الإضافة أو الحذف في البداية أو المنتصف تجبر باقي العناصر على الإزاحة لفتح مكان أو سد الفراغ. / Inserting or deleting in the start/middle requires shifting subsequent elements."}, {"topic": "المصفوفات (Arrays)", "ar": "ماذا سيطبع الكود البسيط التالي؟", "en": "What will the following simple code print?", "code": "scores = [15, 28, 42, 60, 75]\nprint(scores[2])", "opts": [["28", "28"], ["15", "15"], ["42", "42"], ["60", "60"]], "ans": 2, "exp": "بما أن الفهرس يبدأ من 0، فإن scores[0]=15 و scores[1]=28 و scores[2]=42. / Since indexing starts at 0, scores[2] is 42."}, {"topic": "القوائم المترابطة (Linked Lists)", "ar": "ممَّ تتكوّن كل عقدة (Node) في القائمة المترابطة البسيطة (Linked List)؟", "en": "What does each Node in a simple Linked List consist of?", "opts": [["قيمتها المخزنة + مؤشر (سهم) يشير إلى العقدة التالية", "Its stored value + a pointer (arrow) to the next node"], ["قيمتها المخزنة + رقم فهرس ثابت لا يتغير أبداً", "Its stored value + a fixed permanent index number"], ["قيمتها المخزنة + نسخة من كامل القائمة المترابطة", "Its stored value + a copy of the entire linked list"], ["مؤشران فقط بدون تخزين أي بيانات داخل العقدة", "Two pointers only without storing any data inside"]], "ans": 0, "exp": "كل عقدة تحمل قيمتها (data) ومؤشر (next) يدلّ على مكان العقدة التالية. / Each node holds its data and a next pointer to the following node."}, {"topic": "القوائم المترابطة (Linked Lists)", "ar": "إلى ماذا يشير سهم (Next) في آخر عقدة داخل القائمة المترابطة؟", "en": "What does the (Next) pointer of the last node in a Linked List point to?", "opts": [["يشير إلى العقدة الأولى دائماً", "It always points to the first node"], ["يشير إلى الفهرس رقم 0", "It points to index 0"], ["يشير إلى القيمة NULL (لا شيء)", "It points to NULL (nothing)"], ["يشير إلى منتصف القائمة", "It points to the middle of the list"]], "ans": 2, "exp": "آخر عقدة في القائمة المترابطة يشير سهمها إلى NULL للدلالة على نهاية القائمة. / The last node points to NULL to mark the end of the list."}, {"topic": "القوائم المترابطة (Linked Lists)", "ar": "ما اسم المؤشر الذي يشير إلى أول عقدة في القائمة المترابطة؟", "en": "What is the name of the pointer that refers to the first node in a Linked List?", "opts": [["Root (الجذر)", "Root"], ["Head (الرأس)", "Head"], ["Top (القمة)", "Top"], ["Index (الفهرس)", "Index"]], "ans": 1, "exp": "تبدأ القائمة المترابطة دائماً من مؤشر الرأس (Head). / A linked list always starts at the Head pointer."}, {"topic": "القوائم المترابطة (Linked Lists)", "ar": "ما الميزة الرئيسية للقائمة المترابطة عند إضافة عنصر جديد في البداية (Head)؟", "en": "What is the main advantage of a Linked List when inserting a new element at the Head?", "opts": [["لا تحتاج لربط أي أسهم أو مؤشرات", "It needs no pointers or links at all"], ["تسمح بالقفز المباشر للعنصر الرابع بـ O(1)", "It allows direct jumping to the 4th item in O(1)"], ["ترتّب جميع العناصر تصاعدياً تلقائياً", "It automatically sorts all elements ascending"], ["تتم في خطوة واحدة O(1) بدون تحريك باقي العقد", "It happens in one step O(1) without shifting other nodes"]], "ans": 3, "exp": "في القائمة المترابطة نربط سهم العقدة الجديدة بالـ Head السابق في خطوة واحدة O(1) دون إزاحة باقي العقد. / Inserting at Head only updates pointers in O(1) without shifting."}, {"topic": "القوائم المترابطة (Linked Lists)", "ar": "ما الكفاءة الزمنية للبحث عن قيمة معينة داخل قائمة مترابطة؟", "en": "What is the time complexity of searching for a specific value in a Linked List?", "opts": [["O(1) لأنها متجاورة في الذاكرة", "O(1) because nodes are adjacent in memory"], ["O(n) لأننا نتبع الأسهم من Head عقدة تلو الأخرى", "O(n) because we follow pointers from Head node by node"], ["O(log n) لأنها تقسم القائمة لنصفين", "O(log n) because it halves the list"], ["O(n²) لأنها تفحص كل عقدة مرتين", "O(n²) because it checks each node twice"]], "ans": 1, "exp": "لا يمكن القفز المباشر في القائمة المترابطة، لذا نبدأ من Head ونتبع الأسهم واحداً تلو الآخر بـ O(n). / We must traverse from Head sequentially, taking O(n) time."}, {"topic": "المكدس (Stack)", "ar": "ما القاعدة الذهبية التي يعمل بها المكدس (Stack)؟", "en": "What is the golden rule that a Stack follows?", "opts": [["FIFO — أول من يدخل أول من يخرج", "FIFO — First In, First Out"], ["LIFO — آخر من يدخل أول من يخرج", "LIFO — Last In, First Out"], ["LILO — آخر من يدخل آخر من يخرج", "LILO — Last In, Last Out"], ["الوصول العشوائي لأي عنصر بالفهرس", "Random access to any element by index"]], "ans": 1, "exp": "المكدس يعمل بقاعدة LIFO (Last In, First Out) مثل كومة الأطباق. / A Stack follows LIFO (Last In, First Out), like a stack of plates."}, {"topic": "المكدس (Stack)", "ar": "أي تطبيق يومي يعتمد بشكل مباشر على هيكل المكدس (Stack)؟", "en": "Which everyday feature directly relies on the Stack data structure?", "opts": [["طابور انتظار ملفات الطابعة في المكتب", "Office printer job waiting queue"], ["دليل أرقام الهاتف بالبحث بالاسم", "Phonebook lookup by contact name"], ["زر التراجع (Undo / Ctrl+Z) وزر الرجوع في المتصفح", "The Undo (Ctrl+Z) button and browser Back button"], ["خرائط جوجل لإيجاد أقصر طريق بين مدينتين", "Google Maps finding the shortest route between cities"]], "ans": 2, "exp": "زر التراجع Undo وزر الرجوع في المتصفح يعيدان آخر خطوة قمت بها أولاً (LIFO). / Undo and browser Back return your most recent action first (LIFO)."}, {"topic": "المكدس (Stack)", "ar": "ماذا تفعل عملية Peek في المكدس (Stack)؟", "en": "What does the Peek operation do in a Stack?", "opts": [["تعرض أعلى عنصر في المكدس دون حذفه", "Views the top element of the stack without removing it"], ["تحذف جميع العناصر الموجودة في المكدس دفعة واحدة", "Deletes all elements inside the stack at once"], ["تضيف عنصراً جديداً في أسفل المكدس", "Adds a new element to the bottom of the stack"], ["تسحب أعلى عنصر وتحذفه نهائياً من المكدس", "Removes and returns the top element permanently"]], "ans": 0, "exp": "عملية Peek تتيح لك إلقاء نظرة على أعلى عنصر (Top) بدون إزالته من المكدس. / Peek inspects the top item without removing it."}, {"topic": "المكدس (Stack)", "ar": "ما اسم عمليتي الإضافة للأعلى والسحب من الأعلى في المكدس؟", "en": "What are the names of adding to the top and removing from the top in a Stack?", "opts": [["Enqueue و Dequeue", "Enqueue and Dequeue"], ["Insert و Shift", "Insert and Shift"], ["Read و Write", "Read and Write"], ["Push و Pop", "Push and Pop"]], "ans": 3, "exp": "الإضافة للأعلى تُسمى Push والسحب من الأعلى يُسمى Pop، وكلاهما يعمل بسرعة O(1). / Adding is Push and removing is Pop, both in O(1)."}, {"topic": "المكدس (Stack)", "ar": "ماذا ستكون قيمة المتغير last بعد تنفيذ الكود البسيط التالي؟", "en": "What will be the value of the variable last after running this simple code?", "code": "stack = []\nstack.append('A')\nstack.append('B')\nstack.append('C')\nlast = stack.pop()", "opts": [["'A'", "'A'"], ["'B'", "'B'"], ["'C'", "'C'"], ["قائمة فارغة []", "Empty list []"]], "ans": 2, "exp": "بما أن 'C' هو آخر عنصر أُضيف للمكدس، فإن pop() تسحبه أولاً. / Since 'C' was pushed last, pop() removes and returns 'C'."}, {"topic": "الطابور (Queue)", "ar": "ما القاعدة التي يعمل بها الطابور (Queue)؟", "en": "What rule does a Queue operate by?", "opts": [["FIFO — أول من يدخل هو أول من يخرج", "FIFO — First In, First Out"], ["LIFO — آخر من يدخل هو أول من يخرج", "LIFO — Last In, First Out"], ["الأكبر قيمة يخرج أولاً دائماً", "Largest value always leaves first"], ["الدخول والخروج من نفس الطرف فقط", "Entry and exit from the same end only"]], "ans": 0, "exp": "الطابور عادل ويعمل بقاعدة FIFO (First In, First Out) مثل طابور الكاشير. / A Queue is fair and follows FIFO (First In, First Out)."}, {"topic": "الطابور (Queue)", "ar": "من أي جهة يدخل العنصر الجديد (Enqueue) ومن أي جهة يخرج (Dequeue) في الطابور؟", "en": "From which end does a new element enter (Enqueue) and exit (Dequeue) in a Queue?", "opts": [["يدخل من Front ويخرج من Rear", "Enters at Front and exits from Rear"], ["يدخل من الخلف (Rear) ويخرج من المقدمة (Front)", "Enters at the Rear and exits from the Front"], ["يدخل ويخرج من المنتصف دائماً", "Always enters and exits from the middle"], ["يدخل ويخرج من Front فقط", "Enters and exits from Front only"]], "ans": 1, "exp": "العنصر الجديد يقف في نهاية الطابور (Rear)، وتتم خدمة العنصر الموجود في المقدمة (Front). / New items join at the Rear and are served from the Front."}, {"topic": "الطابور (Queue)", "ar": "أي مثال من الحياة اليومية يطابق فكرة الطابور (Queue)؟", "en": "Which real-life example matches the Queue concept?", "opts": [["كومة كتب مكدسة فوق مكتب", "A pile of books stacked on a desk"], ["شجرة عائلة الأجداد والأحفاد", "A family tree of ancestors and descendants"], ["قائمة ملفات الطباعة وطلبات خدمة العملاء", "Printer job list and customer service requests"], ["الدمى الروسية المتداخلة داخل بعضها", "Nested Russian Matryoshka dolls"]], "ans": 2, "exp": "الطابعة تطبع الملف الأول الذي وصلها أولاً، وكذلك طلبات خدمة العملاء. / Printers and customer service lines serve requests in arrival order (FIFO)."}, {"topic": "الطابور (Queue)", "ar": "ما الكفاءة الزمنية لعمليتي Enqueue و Dequeue في الطابور المصمم بشكل صحيح؟", "en": "What is the time complexity of Enqueue and Dequeue in a properly designed Queue?", "opts": [["O(n²)", "O(n²)"], ["O(n)", "O(n)"], ["O(log n)", "O(log n)"], ["O(1)", "O(1)"]], "ans": 3, "exp": "إضافة عنصر في Rear وحذف عنصر من Front يستغرقان خطوة واحدة ثابتة O(1). / Both Enqueue at Rear and Dequeue at Front run in O(1) time."}, {"topic": "الطابور (Queue)", "ar": "ما الناتج في المتغير first بعد تنفيذ الكود البسيط التالي؟", "en": "What is stored in the variable first after running this simple code?", "code": "from collections import deque\nqueue = deque(['ملف 1', 'ملف 2'])\nqueue.append('ملف 3')\nfirst = queue.popleft()", "opts": [["'ملف 1'", "'ملف 1'"], ["'ملف 2'", "'ملف 2'"], ["'ملف 3'", "'ملف 3'"], ["خطأ برمجي", "Syntax error"]], "ans": 0, "exp": "popleft() تسحب العنصر الأول من مقدمة الطابور وهو 'ملف 1'. / popleft() removes and returns the front element, 'ملف 1'."}, {"topic": "جداول التجزئة (Hash Tables)", "ar": "كيف تُخزَّن البيانات داخل جدول التجزئة (Hash Table)؟", "en": "How is data stored inside a Hash Table?", "opts": [["كعقد متتالية تنتهي بـ NULL", "As sequential nodes ending with NULL"], ["على شكل أزواج مفتاح وقيمة (Key → Value)", "As Key → Value pairs"], ["كفروع يمين ويسار تبدأ من الجذر", "As left and right branches from a root"], ["كأرقام مرتبة تصاعدياً فقط", "As ascending sorted numbers only"]], "ans": 1, "exp": "جدول التجزئة يخزّن البيانات على شكل مفتاح وقيمة مثل الاسم ورقم الهاتف. / A Hash Table stores data as Key-Value pairs."}, {"topic": "جداول التجزئة (Hash Tables)", "ar": "ما وظيفة دالة التجزئة (Hash Function) داخل جدول التجزئة؟", "en": "What is the role of the Hash Function inside a Hash Table?", "opts": [["ترتيب جميع الأسماء ترتيباً أبجدياً", "Sorting all names alphabetically"], ["حذف العناصر القديمة تلقائياً عند امتلاء الجدول", "Deleting old items automatically when full"], ["تحويل المفتاح (مثل الاسم) إلى رقم خانة أو خزنة فوراً", "Converting a key (like a name) into a bucket index instantly"], ["ضغط الصور والملفات لتقليل مساحتها", "Compressing images and files to save space"]], "ans": 2, "exp": "دالة التجزئة تحسب رقم الخزنة مباشرة من المفتاح لتوفير وصول فوري O(1). / The hash function maps a key directly to a bucket index for O(1) access."}, {"topic": "جداول التجزئة (Hash Tables)", "ar": "ماذا يُسمى الموقف عندما يُنتج مفتاحان مختلفان نفس رقم الخزنة في جدول التجزئة؟", "en": "What is it called when two different keys produce the same bucket number in a Hash Table?", "opts": [["العودية (Recursion)", "Recursion"], ["الإزاحة (Shifting)", "Shifting"], ["التجاوز (Overflow)", "Overflow"], ["التصادم (Collision)", "Collision"]], "ans": 3, "exp": "حصول مفتاحين على نفس رقم الخزنة يُسمى تصادماً (Collision). / Two keys mapping to the same bucket is called a Collision."}, {"topic": "جداول التجزئة (Hash Tables)", "ar": "كيف تُحل مشكلة التصادم (Collision) بطريقة التسلسل (Chaining)؟", "en": "How is a Collision resolved using the Chaining method?", "opts": [["بوضع قائمة صغيرة داخل نفس الخزنة تتسع للعناصر المتصادمة معاً", "By storing a small list inside the same bucket for colliding entries"], ["بحذف العنصر القديم واستبداله دائماً بالجديد", "By deleting the old item and always replacing it"], ["بإيقاف البرنامج ومنع إضافة العنصر الثاني", "By stopping the program and rejecting the second item"], ["بتحويل الجدول بالكامل إلى مكدس (Stack)", "By converting the entire table into a Stack"]], "ans": 0, "exp": "طريقة Chaining تضع قائمة داخل نفس الخزنة لتحتفظ بالعناصر التي تشترك في نفس الرقم. / Chaining places a small list inside the bucket to store colliding items."}, {"topic": "جداول التجزئة (Hash Tables)", "ar": "ما متوسط الكفاءة الزمنية للبحث والإضافة في جدول التجزئة (Hash Table)؟", "en": "What is the average time complexity for lookup and insertion in a Hash Table?", "opts": [["O(n²)", "O(n²)"], ["O(1)", "O(1)"], ["O(n)", "O(n)"], ["O(n log n)", "O(n log n)"]], "ans": 1, "exp": "في المتوسط يعمل جدول التجزئة بسرعة فورية O(1) للبحث والإضافة. / On average, Hash Tables perform lookups and insertions in O(1) time."}, {"topic": "الأشجار (Trees & BST)", "ar": "ما اسم أعلى نقطة تبدأ منها الشجرة (Tree)، وما اسم النقاط في الأطراف التي ليس لها أبناء؟", "en": "What is the topmost node of a Tree called, and what are the end nodes with no children called?", "opts": [["Head في الأعلى و NULL في الأطراف", "Head at the top and NULL at the ends"], ["Front في الأعلى و Rear في الأطراف", "Front at the top and Rear at the ends"], ["الجذر (Root) في الأعلى والأوراق (Leaves) في الأطراف", "Root at the top and Leaves at the ends"], ["Top في الأعلى و Bottom في الأطراف", "Top at the top and Bottom at the ends"]], "ans": 2, "exp": "تبدأ الشجرة من الجذر (Root) وتنتهي بالأوراق (Leaves) التي ليس لها أبناء. / A tree starts at the Root and ends at Leaves with no children."}, {"topic": "الأشجار (Trees & BST)", "ar": "في شجرة البحث الثنائية (BST)، ما الحد الأقصى لعدد الأبناء لكل عقدة؟", "en": "In a Binary Search Tree (BST), what is the maximum number of children per node?", "opts": [["ابن واحد فقط", "One child only"], ["أربعة أبناء", "Four children"], ["عدد لا نهائي من الأبناء", "Unlimited children"], ["ابنان على الأكثر (أيسر وأيمن)", "At most two children (left and right)"]], "ans": 3, "exp": "كلمة Binary (ثنائية) تعني أن لكل عقدة ابنين على الأكثر: أيسر وأيمن. / Binary means each node has at most two children: left and right."}, {"topic": "الأشجار (Trees & BST)", "ar": "في شجرة البحث الثنائية (BST)، إذا كان الجذر هو 50 وأردنا إضافة الرقم 35، فأين يذهب؟", "en": "In a Binary Search Tree (BST), if the root is 50 and we insert 35, which way does it go?", "opts": [["إلى الفرع الأيسر لأن 35 أصغر من 50", "To the left branch because 35 is smaller than 50"], ["إلى الفرع الأيمن لأن 35 أصغر من 50", "To the right branch because 35 is smaller than 50"], ["يحل محل الجذر 50 ويحذفه", "Replaces root 50 and deletes it"], ["يُضاف عشوائياً في أي طرف", "Added randomly to any leaf"]], "ans": 0, "exp": "القاعدة الذهبية في BST: الأصغر يذهب إلى اليسار والأكبر يذهب إلى اليمين. / BST rule: smaller values go left, larger values go right."}, {"topic": "الأشجار (Trees & BST)", "ar": "ماذا ينتج عند إجراء مرور (In-Order Traversal) على شجرة بحث ثنائية (BST)؟", "en": "What is produced when performing an In-Order Traversal on a Binary Search Tree (BST)?", "opts": [["تظهر الأرقام بترتيب عشوائي تماماً", "Numbers appear in completely random order"], ["تظهر جميع الأرقام مرتبة تصاعدياً من الأصغر للأكبر", "All numbers appear sorted in ascending order"], ["تظهر الأوراق فقط بدون الجذر", "Only the leaves appear without the root"], ["تُحذف جميع العقد من الشجرة", "All nodes are deleted from the tree"]], "ans": 1, "exp": "المرور In-Order (يسار ← عقدة ← يمين) يطبع عناصر BST مرتبة تصاعدياً دائماً. / In-Order traversal visits BST nodes in ascending sorted order."}, {"topic": "الأشجار (Trees & BST)", "ar": "ما الكفاءة الزمنية المتوسطة للبحث في شجرة بحث ثنائية متوازنة (BST)؟", "en": "What is the average time complexity of searching in a balanced Binary Search Tree (BST)?", "opts": [["O(n²)", "O(n²)"], ["O(n)", "O(n)"], ["O(log n)", "O(log n)"], ["O(1) دائماً", "Always O(1)"]], "ans": 2, "exp": "في كل مقارنة نستبعد نصف الشجرة تقريباً، مما يعطي سرعة O(log n). / Each comparison eliminates roughly half the tree, giving O(log n)."}, {"topic": "الرسوم البيانية (Graphs)", "ar": "ممَّ يتكوّن الرسم البياني (Graph)؟", "en": "What does a Graph consist of?", "opts": [["خانات متجاورة وفهارس رقمية فقط", "Adjacent slots and numeric indexes only"], ["مكدس وطابور متصلين معاً", "A stack and a queue linked together"], ["صفوف وأعمدة ثابتة الطول", "Fixed-length rows and columns"], ["عُقد (Nodes / Vertices) وروابط أو حواف (Edges) تصل بينها", "Nodes (Vertices) and Links (Edges) connecting them"]], "ans": 3, "exp": "يتكوّن الـ Graph من عُقد (مثل المدن أو الأشخاص) وحواف تربط بينها (مثل الطرق أو الصداقات). / A Graph consists of Nodes (Vertices) connected by Edges."}, {"topic": "الرسوم البيانية (Graphs)", "ar": "أي خوارزمية في Graphs تزور كل الجيران القريبين أولاً مثل موجات الماء المتوسعة؟", "en": "Which Graph algorithm visits all nearest neighbors first like expanding water ripples?", "opts": [["البحث بالعرض (BFS — Breadth-First Search)", "Breadth-First Search (BFS)"], ["البحث بالعمق (DFS — Depth-First Search)", "Depth-First Search (DFS)"], ["الترتيب الفقاعي (Bubble Sort)", "Bubble Sort"], ["البحث الثنائي (Binary Search)", "Binary Search"]], "ans": 0, "exp": "BFS يستكشف الشبكة مستوى بعد مستوى (الجيران القريبون أولاً). / BFS explores level by level, visiting closest neighbors first."}, {"topic": "الرسوم البيانية (Graphs)", "ar": "أي خوارزمية تُعد الأنسب لإيجاد أقصر طريق بعدد خطوات أقل في شبكة غير موزونة؟", "en": "Which algorithm is best suited for finding the shortest path in fewest steps in an unweighted Graph?", "opts": [["الترتيب بالإدراج (Insertion Sort)", "Insertion Sort"], ["البحث بالعرض (BFS)", "Breadth-First Search (BFS)"], ["المكدس العشوائي", "Random Stack"], ["البحث بالعمق (DFS) دائماً", "Depth-First Search (DFS) always"]], "ans": 1, "exp": "بسبب زيارة الجيران الأقرب أولاً، يضمن BFS إيجاد أقصر مسار بعدد الخطوات. / Because BFS expands level by level, it guarantees the shortest path in fewest edges."}, {"topic": "الرسوم البيانية (Graphs)", "ar": "كيف تعمل خوارزمية البحث بالعمق (DFS — Depth-First Search) في استكشاف الشبكة؟", "en": "How does Depth-First Search (DFS) explore a Graph?", "opts": [["تزور كل الجيران القريبين قبل الانتقال للمستوى التالي", "Visits all nearby neighbors before moving to the next level"], ["ترتّب العُقد أبجدياً ثم تحذف نصفها", "Sorts nodes alphabetically then deletes half"], ["تدخل في مسار واحد حتى نهايته كالمتاهة ثم تعود لتجربة مسار آخر", "Goes deep down one path to its end like a maze then backtracks"], ["تختار العقدة ذات الرقم الأكبر فقط وتقف", "Picks only the highest numbered node and stops"]], "ans": 2, "exp": "DFS يتعمق في طريق واحد حتى نهايته ثم يعود للخلف (Backtrack) لاستكشاف الطرق الأخرى. / DFS follows one branch to its end before backtracking."}, {"topic": "الرسوم البيانية (Graphs)", "ar": "أي مثال من التطبيقات الحقيقية يعتمد بشكل أساسي على الرسوم البيانية (Graphs)؟", "en": "Which real-world application primarily relies on Graphs?", "opts": [["زر التراجع Ctrl+Z في محرر النصوص", "Undo (Ctrl+Z) in a text editor"], ["تخزين أيام الأسبوع السبعة", "Storing the seven days of the week"], ["طباعة مستندات المكتب بالترتيب", "Printing office documents in order"], ["خرائط جوجل وشبكات الأصدقاء في السوشيال ميديا", "Google Maps and social media friend networks"]], "ans": 3, "exp": "خرائط الطرق وشبكات التواصل الاجتماعي مثالان كلاسيكيان للرسوم البيانية. / Road maps and social networks are classic Graph applications."}, {"topic": "خوارزميات البحث (Searching)", "ar": "متى نضطر لاستخدام البحث الخطي (Linear Search) بدلاً من البحث الثنائي؟", "en": "When must we use Linear Search instead of Binary Search?", "opts": [["عندما تكون البيانات غير مرتبة", "When the data is unsorted"], ["عندما تكون البيانات مرتبة تصاعدياً", "When the data is sorted ascending"], ["عندما نريد سرعة O(1) دائماً", "When we always need O(1) speed"], ["عندما يكون عدد العناصر أكبر من مليون", "When the number of items exceeds one million"]], "ans": 0, "exp": "البحث الخطي يعمل مع أي قائمة حتى لو كانت غير مرتبة، بينما البحث الثنائي يشترط الترتيب. / Linear search works on unsorted data, whereas binary search requires sorted data."}, {"topic": "خوارزميات البحث (Searching)", "ar": "في البحث الثنائي (Binary Search)، إذا كان عنصر المنتصف أكبر من الرقم المطلوب، فماذا نفعل؟", "en": "In Binary Search, if the middle element is greater than the target, what do we do?", "opts": [["نستبعد النصف الأيسر بالكامل", "Eliminate the entire left half"], ["نستبعد النصف الأيمن بالكامل ونبحث في النصف الأيسر", "Eliminate the entire right half and search the left half"], ["نبدأ البحث الخطي من أول عنصر", "Restart linear search from the first element"], ["ننهي البحث فوراً ونعلن أن الرقم غير موجود", "Stop immediately and declare the target missing"]], "ans": 1, "exp": "بما أن القائمة مرتبة والمنتصف أكبر من الهدف، فكل ما على يمين المنتصف أكبر منه أيضاً، فنستبعد النصف الأيمن. / Everything to the right is even larger, so we discard the right half."}, {"topic": "خوارزميات البحث (Searching)", "ar": "ما الكفاءة الزمنية لكل من البحث الخطي والبحث الثنائي على الترتيب؟", "en": "What are the time complexities of Linear Search and Binary Search respectively?", "opts": [["O(1) ثم O(n²)", "O(1) then O(n²)"], ["O(log n) ثم O(n)", "O(log n) then O(n)"], ["O(n) للخطي و O(log n) للثنائي", "O(n) for Linear and O(log n) for Binary"], ["كلاهما O(n²)", "Both are O(n²)"]], "ans": 2, "exp": "البحث الخطي يفحص العناصر واحداً تلو الآخر O(n)، بينما الثنائي يستبعد النصف كل خطوة O(log n). / Linear Search is O(n) and Binary Search is O(log n)."}, {"topic": "خوارزميات البحث (Searching)", "ar": "أي تشبيه حياتي يوضح فكرة البحث الثنائي (Binary Search) بدقة؟", "en": "Which everyday analogy accurately illustrates Binary Search?", "opts": [["قراءة كتاب من الصفحة الأولى حتى الأخيرة بالترتيب", "Reading a book from page one to the end in order"], ["ترتيب ورق الكوتشينة في اليد", "Sorting playing cards in your hand"], ["الوقوف في طابور الكاشير بانتظار الدور", "Waiting in a cashier queue for your turn"], ["البحث عن كلمة في قاموس مرتب بفتح المنتصف واستبعاد نصف الكتاب كل مرة", "Looking up a word in a sorted dictionary by opening the middle and discarding half each time"]], "ans": 3, "exp": "فتح القاموس المرتب من المنتصف واستبعاد النصف غير المناسب هو تماماً فكرة البحث الثنائي. / Opening a sorted dictionary at the middle and discarding half is Binary Search."}, {"topic": "خوارزميات البحث (Searching)", "ar": "في المصفوفة المرتبة [5, 11, 18, 24, 33, 41, 47]، ما أول عنصر يفحصه البحث الثنائي؟", "en": "In the sorted array [5, 11, 18, 24, 33, 41, 47], which element does Binary Search check first?", "opts": [["24 (العنصر الأوسط)", "24 (the middle element)"], ["5 (العنصر الأول)", "5 (the first element)"], ["47 (العنصر الأخير)", "47 (the last element)"], ["11 (العنصر الثاني)", "11 (the second element)"]], "ans": 0, "exp": "البحث الثنائي يبدأ دائماً بفحص عنصر المنتصف، وفي هذه القائمة ذات الـ 7 عناصر يكون المنتصف هو 24. / Binary search always checks the middle element first, which is 24."}, {"topic": "خوارزميات الترتيب (Sorting)", "ar": "كيف تعمل خوارزمية الترتيب الفقاعي (Bubble Sort)؟", "en": "How does the Bubble Sort algorithm work?", "opts": [["تختار أصغر رقم في القائمة كلها وتضعه في البداية مباشرة", "Finds the smallest number in the whole list and puts it first"], ["تقارن كل رقمين متجاورين وتبدّلهما إذا كانا غير مرتبين فتطفو الأرقام الكبيرة للنهاية", "Compares adjacent pairs and swaps them if out of order so larger values bubble to the end"], ["تستخدم جدول تجزئة لترتيب الأرقام في خطوة واحدة", "Uses a hash table to sort numbers in a single step"], ["تستبعد نصف المصفوفة في كل جولة", "Eliminates half the array on every pass"]], "ans": 1, "exp": "الترتيب الفقاعي يقارن العناصر المتجاورة ويبدلها حتى تصعد القيم الأكبر للنهاية كالفقاعات. / Bubble Sort swaps adjacent out-of-order elements so large values bubble to the end."}, {"topic": "خوارزميات الترتيب (Sorting)", "ar": "أي خوارزمية ترتيب تشبه طريقة ترتيب ورق الكوتشينة في يدك؟", "en": "Which sorting algorithm resembles sorting playing cards in your hand?", "opts": [["الترتيب الفقاعي (Bubble Sort)", "Bubble Sort"], ["الترتيب بالاختيار (Selection Sort)", "Selection Sort"], ["الترتيب بالإدراج (Insertion Sort)", "Insertion Sort"], ["البحث الثنائي (Binary Search)", "Binary Search"]], "ans": 2, "exp": "الترتيب بالإدراج (Insertion Sort) يأخذ كل عنصر جديد ويدخله في مكانه الصحيح بين العناصر المرتبة قبله مثل ورق الكوتشينة. / Insertion Sort inserts each new item into its proper spot among already-sorted items."}, {"topic": "خوارزميات الترتيب (Sorting)", "ar": "ما الفكرة الأساسية لخوارزمية الترتيب بالاختيار (Selection Sort)؟", "en": "What is the core idea of Selection Sort?", "opts": [["تبديل كل عنصرين متجاورين فقط", "Swapping adjacent pairs only"], ["بناء شجرة بحث ثنائية ثم طباعتها", "Building a binary search tree then printing it"], ["تخزين الأرقام داخل مكدس ثم سحبها", "Storing numbers in a stack then popping them"], ["البحث في كل جولة عن أصغر رقم متبقٍ ووضعه في مكانه الصحيح في المقدمة", "Finding the smallest remaining element each round and placing it in its final front spot"]], "ans": 3, "exp": "Selection Sort يختار أصغر عنصر في الجزء غير المرتب ويبدله مع بداية هذا الجزء. / Selection Sort selects the minimum remaining element and moves it to the front."}, {"topic": "خوارزميات الترتيب (Sorting)", "ar": "ما الفائدة الكبرى من ترتيب البيانات قبل البحث فيها؟", "en": "What is a major benefit of sorting data before searching it?", "opts": [["يتيح استخدام البحث الثنائي السريع O(log n) وتنظيم النتائج", "It enables fast Binary Search O(log n) and organized results"], ["يقلل حجم كل رقم إلى النصف في الذاكرة", "It cuts the memory size of every number in half"], ["يجعل المصفوفة تتحول تلقائياً إلى رسم بياني", "It automatically converts the array into a graph"], ["يلغي الحاجة لاستخدام أي فهارس (Indexes)", "It removes the need for any array indexes"]], "ans": 0, "exp": "ترتيب البيانات يفتح الباب للبحث الثنائي السريع وتقنية المؤشرين. / Sorted data unlocks fast Binary Search and Two Pointers."}, {"topic": "خوارزميات الترتيب (Sorting)", "ar": "في نهاية الجولة الأولى من Bubble Sort للقائمة [50, 20, 40, 10]، أي رقم سيستقر بالتأكيد في آخر خانة؟", "en": "At the end of the first pass of Bubble Sort on [50, 20, 40, 10], which number is guaranteed to settle in the last slot?", "opts": [["10", "10"], ["50", "50"], ["20", "20"], ["40", "40"]], "ans": 1, "exp": "في الجولة الأولى من Bubble Sort يطفو أكبر رقم في القائمة (50) ليصل إلى آخر خانة. / The largest value (50) always bubbles to the last position after pass 1."}, {"topic": "1. العودية (Recursion)", "ar": "ما التعريف المبسط لمفهوم العودية (Recursion)؟", "en": "What is the simplified definition of Recursion?", "opts": [["حفظ القيم في جدول تجزئة للوصول الفوري", "Saving values in a hash table for instant lookup"], ["تحريك مؤشرين من طرفي المصفوفة نحو المنتصف", "Moving two pointers from both ends toward the middle"], ["قيام الدالة باستدعاء نفسها على نسخة أصغر من المشكلة حتى تصل لشرط التوقف", "A function calling itself on a smaller version of the problem until reaching a base case"], ["ترتيب العناصر بتبديل كل رقمين متجاورين", "Sorting items by swapping adjacent numbers"]], "ans": 2, "exp": "العودية تعني استدعاء الدالة لنفسها على نسخة أصغر حتى تصل لأبسط حالة (Base Case). / Recursion is a function calling itself on smaller subproblems until a base case."}, {"topic": "1. العودية (Recursion)", "ar": "ما الركنان الأساسيان اللذان لا بد من وجودهما في أي دالة عودية صحيحة؟", "en": "What are the two essential parts required in any valid recursive function?", "opts": [["مؤشر Front ومؤشر Rear", "Front pointer and Rear pointer"], ["مفتاح (Key) ودالة تجزئة (Hash)", "Key and Hash function"], ["جذر (Root) وأوراق (Leaves)", "Root and Leaves"], ["شرط التوقف (Base Case) والخطوة العودية (Recursive Step)", "Base Case and Recursive Step"]], "ans": 3, "exp": "تحتاج كل عودية إلى شرط توقف (Base Case) وخطوة عودية تصغّر المشكلة. / Every recursion requires a Base Case and a Recursive Step."}, {"topic": "1. العودية (Recursion)", "ar": "أي هيكل بيانات يستخدمه الكمبيوتر داخلياً لحفظ استدعاءات العودية حتى يعود بالنتيجة؟", "en": "Which data structure does the computer internally use to track recursive calls until returning?", "opts": [["المكدس (Stack — Call Stack)", "Stack (Call Stack)"], ["الطابور (Queue)", "Queue"], ["جدول التجزئة (Hash Table)", "Hash Table"], ["الرسم البياني (Graph)", "Graph"]], "ans": 0, "exp": "الكمبيوتر يكدّس كل استدعاء عودي في المكدس (Call Stack) ثم يغلقه بترتيب LIFO عند العودة. / Recursive calls are pushed onto the internal Call Stack and resolved in LIFO order."}, {"topic": "1. العودية (Recursion)", "ar": "ما النتيجة التي يعيدها استدعاء factorial(4) في الكود البسيط التالي؟", "en": "What value does factorial(4) return in the following simple code?", "code": "def factorial(n):\n    if n == 1: return 1\n    return n * factorial(n - 1)", "opts": [["10", "10"], ["24", "24"], ["12", "12"], ["16", "16"]], "ans": 1, "exp": "مضروب 4 هو 4 × 3 × 2 × 1 = 24. / 4! = 4 × 3 × 2 × 1 = 24."}, {"topic": "2. المؤشران (Two Pointers)", "ar": "ما الشرط المعتاد عند استخدام تقنية المؤشرين (Two Pointers) لإيجاد زوج أرقام بمجموع محدد؟", "en": "What is the usual requirement when using Two Pointers to find a pair with a target sum?", "opts": [["أن تكون المصفوفة غير مرتبة عشوائياً", "That the array is randomly unsorted"], ["أن تحتوي المصفوفة على أرقام سالبة فقط", "That the array contains only negative numbers"], ["أن تكون المصفوفة مرتبة", "That the array is sorted"], ["أن يكون عدد العناصر فردياً دائماً", "That the number of elements is always odd"]], "ans": 2, "exp": "الترتيب هو ما يسمح لنا بمعرفة أي مؤشر نحركه لتكبير أو تصغير المجموع. / Sorting lets us decide which pointer to move to increase or decrease the sum."}, {"topic": "2. المؤشران (Two Pointers)", "ar": "في تقنية المؤشرين على مصفوفة مرتبة تصاعدياً، إذا كان مجموع (arr[L] + arr[R]) أصغر من الهدف، فماذا نفعل؟", "en": "In Two Pointers on an ascending sorted array, if (arr[L] + arr[R]) is less than the target, what do we do?", "opts": [["نحرّك المؤشر الأيمن R خطوة لليسار", "Move the right pointer R one step left"], ["ننهي البحث فوراً لأن الهدف غير موجود", "Stop immediately because the target does not exist"], ["نبدّل موقع المؤشرين L و R", "Swap the positions of L and R"], ["نحرّك المؤشر الأيسر L خطوة لليمين لتكبير المجموع", "Move the left pointer L one step right to increase the sum"]], "ans": 3, "exp": "بما أن المجموع أصغر من الهدف، نحتاج قيمة أكبر، فنحرّك المؤشر الأيسر L لليمين (L += 1). / To get a larger sum, we advance the left pointer L rightward."}, {"topic": "2. المؤشران (Two Pointers)", "ar": "كيف تحسّن تقنية المؤشرين سرعة إيجاد زوج أرقام مقارنة بفحص كل الأزواج بحلقتين متداخلتين؟", "en": "How does Two Pointers improve speed compared to checking all pairs with nested loops?", "opts": [["تختصر الزمن من O(n²) إلى O(n)", "It reduces time complexity from O(n²) to O(n)"], ["تختصر الزمن من O(n) إلى O(n²)", "It changes time complexity from O(n) to O(n²)"], ["تحتاج نفس عدد الخطوات تماماً بدون فرق", "It takes the exact same number of steps"], ["تعمل بسرعة O(n³) فقط", "It runs in O(n³) time only"]], "ans": 0, "exp": "المؤشران يمران على المصفوفة مرة واحدة على الأكثر، مما يخفض التعقيد من O(n²) إلى O(n). / Two pointers scan the array at most once, reducing O(n²) to O(n)."}, {"topic": "2. المؤشران (Two Pointers)", "ar": "أي مشكلة أخرى مشهورة تُحل بسهولة باستخدام تقنية المؤشرين من الطرفين؟", "en": "Which other famous problem is easily solved using Two Pointers from both ends?", "opts": [["بناء شجرة بحث ثنائية متوازنة", "Building a balanced binary search tree"], ["التحقق من أن الكلمة متناظرة (Palindrome) تُقرأ من اليمين كاليسار", "Checking if a word is a Palindrome (reads the same forwards and backwards)"], ["صرف الفكة بأقل عدد عملات", "Making coin change with fewest coins"], ["حساب جدول فيبوناتشي الديناميكي", "Computing a dynamic Fibonacci table"]], "ans": 1, "exp": "مقارنة الحرف الأول مع الأخير ثم التحرك للداخل هي تطبيق مباشر لتقنية المؤشرين. / Comparing outer characters inward is a classic Two Pointers application."}, {"topic": "3. النافذة المنزلقة (Sliding Window)", "ar": "ما نوع المسائل التي تتألق فيها تقنية النافذة المنزلقة (Sliding Window)؟", "en": "What type of problems does the Sliding Window technique excel at?", "opts": [["البحث عن أقصر طريق بين المدن في خريطة", "Finding the shortest path between cities on a map"], ["إرجاع آخر عملية قام بها المستخدم (Undo)", "Undoing the user's most recent action"], ["إيجاد أكبر أو أصغر مجموع أو متوسط لعناصر متجاورة داخل مصفوفة", "Finding the max/min sum or average of contiguous elements in an array"], ["ترتيب قائمة أرقام عشوائية تصاعدياً", "Sorting a random list of numbers ascending"]], "ans": 2, "exp": "النافذة المنزلقة مثالية لمسائل المجموعات المتجاورة (Subarrays) مثل أعلى مبيعات خلال 3 أيام متتالية. / Sliding Window excels at contiguous subarray/substring problems."}, {"topic": "3. النافذة المنزلقة (Sliding Window)", "ar": "عندما تنزلق النافذة خطوة واحدة للأمام، كيف نُحدّث مجموعها بأسرع طريقة؟", "en": "When the window slides one step forward, how do we update its sum in the fastest way?", "opts": [["نعيد جمع جميع العناصر داخل النافذة من الصفر", "Recalculate the sum of all elements inside the window from scratch"], ["نضرب المجموع السابق في حجم النافذة k", "Multiply the previous sum by window size k"], ["نحذف المصفوفة وننشئ واحدة جديدة", "Delete the array and create a new one"], ["نطرح العنصر الذي خرج من الخلف ونضيف العنصر الجديد الذي دخل من الأمام", "Subtract the outgoing element and add the incoming element"]], "ans": 3, "exp": "السر في النافذة المنزلقة هو: المجموع الجديد = المجموع القديم - الخارج + الداخل. / New sum = old sum - outgoing element + incoming element."}, {"topic": "3. النافذة المنزلقة (Sliding Window)", "ar": "ما الكفاءة الزمنية التي تحققها النافذة المنزلقة مقارنة بالطريقة التقليدية O(n × k)؟", "en": "What time complexity does Sliding Window achieve compared to the naive O(n × k) approach?", "opts": [["O(n) لأن كل عنصر يدخل ويخرج مرة واحدة فقط", "O(n) because each element enters and leaves only once"], ["O(n²) لأنها تفحص كل الأزواج", "O(n²) because it checks every pair"], ["O(k²) حسب حجم النافذة فقط", "O(k²) depending only on window size"], ["O(1) بدون قراءة العناصر", "O(1) without reading the elements"]], "ans": 0, "exp": "بفضل التحديث الفوري عند كل خطوة، تمر الخوارزمية على العناصر مرة واحدة O(n). / Constant-time updates per slide yield overall O(n) time."}, {"topic": "3. النافذة المنزلقة (Sliding Window)", "ar": "إذا كانت المصفوفة [4, 2, 7, 1, 9] وحجم النافذة k = 3 وكان مجموع أول نافذة [4, 2, 7] يساوي 13، فكيف نحسب مجموع النافذة التالية [2, 7, 1]؟", "en": "Given array [4, 2, 7, 1, 9] with window size k = 3 and first sum [4, 2, 7] = 13, how do we compute the next window [2, 7, 1]?", "opts": [["13 + 4 - 1 = 16", "13 + 4 - 1 = 16"], ["13 - 4 + 1 = 10", "13 - 4 + 1 = 10"], ["13 - 7 + 9 = 15", "13 - 7 + 9 = 15"], ["13 - 2 + 1 = 12", "13 - 2 + 1 = 12"]], "ans": 1, "exp": "العنصر الذي خرج هو 4 والعنصر الذي دخل هو 1، إذن المجموع الجديد = 13 - 4 + 1 = 10. / Outgoing is 4 and incoming is 1, so 13 - 4 + 1 = 10."}, {"topic": "4. الخوارزمية الجشعة (Greedy)", "ar": "ما المبدأ الأساسي الذي تتبعه الخوارزمية الجشعة (Greedy Algorithm)؟", "en": "What is the core principle followed by a Greedy Algorithm?", "opts": [["تجربة جميع الحلول الممكنة وتخزينها في جدول ضخم", "Trying all possible solutions and storing them in a huge table"], ["العودة دائماً للبداية عند كل خطوة", "Always restarting from the beginning at each step"], ["اتخاذ أفضل خيار فوري متاح في اللحظة الحالية في كل خطوة", "Making the locally best immediate choice available at each step"], ["تقسيم المصفوفة إلى نصفين متساويين دائماً", "Always dividing the array into two equal halves"]], "ans": 2, "exp": "الخوارزمية الجشعة تختار أفضل قرار فوري في اللحظة الحالية أملاً في الوصول للحل الأمثل. / Greedy algorithms make the best immediate local choice at every step."}, {"topic": "4. الخوارزمية الجشعة (Greedy)", "ar": "باستخدام الفئات [50, 20, 10, 5, 1]، ما أول ورقة يختارها الكاشير الجشع لصرف مبلغ 87 جنيهاً؟", "en": "Using denominations [50, 20, 10, 5, 1], which bill does a Greedy cashier pick first to make 87?", "opts": [["فئة 10", "Bill of 10"], ["فئة 20", "Bill of 20"], ["فئة 5", "Bill of 5"], ["فئة 50 (أكبر فئة تناسب المبلغ)", "Bill of 50 (the largest denomination that fits)"]], "ans": 3, "exp": "الكاشير الجشع يختار دائماً أكبر فئة أصغر من أو تساوي المبلغ المتبقي، وهي 50. / Greedy picks the largest denomination <= remaining amount, which is 50."}, {"topic": "4. الخوارزمية الجشعة (Greedy)", "ar": "ما عدد العملات الكلي الذي تحتاجه الخوارزمية الجشعة لصرف مبلغ 87 من الفئات [50, 20, 10, 5, 1]؟", "en": "How many total coins/bills does the Greedy algorithm use for 87 with [50, 20, 10, 5, 1]?", "opts": [["6 عملات (50 + 20 + 10 + 5 + 1 + 1)", "6 coins (50 + 20 + 10 + 5 + 1 + 1)"], ["4 عملات فقط", "4 coins only"], ["10 عملات", "10 coins"], ["8 عملات", "8 coins"]], "ans": 0, "exp": "87 = 50 + 20 + 10 + 5 + 1 + 1، أي 6 عملات/أوراق فقط. / 87 breaks down into 50+20+10+5+1+1 = 6 bills/coins."}, {"topic": "4. الخوارزمية الجشعة (Greedy)", "ar": "هل تضمن الخوارزمية الجشعة الوصول للحل الأمثل في كل مسائل البرمجة بلا استثناء؟", "en": "Does a Greedy algorithm guarantee the optimal solution for every programming problem without exception?", "opts": [["نعم، فهي تعطي الحل الأمثل دائماً في جميع المشاكل", "Yes, it always gives the optimal solution for all problems"], ["لا، لأن القرار الأفضل الآن قد يضيّع فرصة أفضل لاحقاً في بعض المشاكل", "No, because a locally best choice now may miss a better overall solution in some problems"], ["نعم، بشرط أن تكون البيانات نصوصاً فقط", "Yes, as long as the data consists of text only"], ["لا، لأنها لا تعمل مع الأرقام أبداً", "No, because it never works with numbers"]], "ans": 1, "exp": "الخوارزمية الجشعة سريعة جداً لكنها تنجح فقط في المسائل التي يقود فيها الاختيار المحلي الأفضل إلى الأفضل عالمياً. / Greedy is fast but only optimal when local choices lead to a global optimum."}, {"topic": "5. البرمجة الديناميكية (DP)", "ar": "ما القاعدة الذهبية التي تقوم عليها البرمجة الديناميكية (Dynamic Programming)؟", "en": "What is the golden rule behind Dynamic Programming (DP)?", "opts": [["إعادة حساب كل مسألة فرعية من الصفر في كل مرة", "Recalculating every subproblem from scratch every time"], ["اختيار أكبر رقم متاح وتجاهل باقي القيم", "Picking the largest number and ignoring the rest"], ["حفظ نتائج المسائل الفرعية في جدول وعدم إعادة حساب نفس المسألة مرتين", "Storing subproblem results in a table so the same subproblem is never computed twice"], ["البحث عشوائياً داخل المصفوفة حتى نجد الحل", "Searching randomly inside the array until finding a solution"]], "ans": 2, "exp": "البرمجة الديناميكية تشبه كراسة الملاحظات: نحسب كل مسألة فرعية مرة واحدة ونخزنها في جدول. / DP saves subproblem answers in a table (memoization/tabulation) to avoid redundant work."}, {"topic": "5. البرمجة الديناميكية (DP)", "ar": "في مسألة صعود السلم (درجة أو درجتين كل خطوة)، ما العلاقة المستخدمة لبناء جدول DP؟", "en": "In the climbing stairs problem (1 or 2 steps at a time), what relation builds the DP table?", "opts": [["dp[i] = dp[i-1] × 2", "dp[i] = dp[i-1] × 2"], ["dp[i] = dp[i-1] - dp[i-2]", "dp[i] = dp[i-1] - dp[i-2]"], ["dp[i] = i × i", "dp[i] = i × i"], ["dp[i] = dp[i-1] + dp[i-2]", "dp[i] = dp[i-1] + dp[i-2]"]], "ans": 3, "exp": "للوصول للدرجة i نأتي إما من الدرجة i-1 أو من i-2، لذا عدد الطرق = dp[i-1] + dp[i-2]. / You reach step i from i-1 or i-2, so dp[i] = dp[i-1] + dp[i-2]."}, {"topic": "5. البرمجة الديناميكية (DP)", "ar": "إذا كان dp[0]=1 و dp[1]=1 في جدول صعود السلم (dp[i] = dp[i-1] + dp[i-2])، فما قيمة dp[4]؟", "en": "If dp[0]=1 and dp[1]=1 in the climbing stairs DP table (dp[i] = dp[i-1] + dp[i-2]), what is dp[4]?", "opts": [["5", "5"], ["3", "3"], ["8", "8"], ["4", "4"]], "ans": 0, "exp": "dp[2]=1+1=2، و dp[3]=2+1=3، و dp[4]=3+2=5 طرق. / dp[2]=2, dp[3]=3, and dp[4]=3+2=5."}];
+
+      let studentName = '';
+      let answers = Array(QUESTIONS.length).fill(null);
+      let currentIndex = 0;
+      let fullViewMode = false;
+      let fontScale = 1;
+
+      const startScreen = document.getElementById('startScreen');
+      const quizScreen = document.getElementById('quizScreen');
+      const resultScreen = document.getElementById('resultScreen');
+      const viewModeBtn = document.getElementById('viewModeBtn');
+      const singleView = document.getElementById('singleView');
+      const fullView = document.getElementById('fullView');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* Theme & Font */
+      const themeBtn = document.getElementById('themeBtn');
+      try {
+        if (localStorage.getItem('dsa_quiz_theme') === 'dark') {
+          document.body.classList.add('dark');
+          themeBtn.textContent = '☀️ نهاري';
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener('click', () => {
+        const dark = document.body.classList.toggle('dark');
+        themeBtn.textContent = dark ? '☀️ نهاري' : '🌙 ليلي';
+        try { localStorage.setItem('dsa_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      });
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        fontScale = Math.max(0.84, +(fontScale - 0.08).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+      });
+
+      /* Check Lock on Load */
+      function checkSavedLock() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const saved = JSON.parse(raw);
+          if (saved && saved.locked) {
+            showLockedSummaryOnly(saved);
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function showLockedSummaryOnly(saved) {
+        startScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        viewModeBtn.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        document.getElementById('resStudentName').textContent = 'الطالب: ' + saved.studentName;
+        document.getElementById('resScoreBig').textContent = saved.score + ' / ' + saved.total;
+        document.getElementById('resPercent').textContent = 'النسبة المئوية: ' + saved.pct + '%';
+        document.getElementById('mistakesCard').classList.add('hidden');
+      }
+
+      /* Start Quiz */
+      document.getElementById('startQuizBtn').addEventListener('click', () => {
+        const val = document.getElementById('studentNameInput').value.trim();
+        const err = document.getElementById('nameError');
+        if (val.length < 2) {
+          err.textContent = 'يرجى إدخال اسم الطالب أولاً للبدء.';
+          return;
+        }
+        err.textContent = '';
+        studentName = val;
+        document.getElementById('studentBadge').textContent = 'الطالب: ' + studentName;
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        viewModeBtn.classList.remove('hidden');
+        renderSingleQuestion();
+        renderNavGrid();
+        updateProgress();
+      });
+
+      function updateProgress() {
+        const count = answers.filter(a => a !== null).length;
+        document.getElementById('answeredBadge').textContent = 'تمت الإجابة: ' + count + ' / ' + QUESTIONS.length;
+        document.getElementById('progressFill').style.width = Math.round((count / QUESTIONS.length) * 100) + '%';
+      }
+
+      function buildQuestionHTML(idx) {
+        const q = QUESTIONS[idx];
+        const codeBlock = q.code ? `<pre class="code-snippet">${escapeHtml(q.code)}</pre>` : '';
+        const letters = ['أ', 'ب', 'ج', 'د'];
+        const optsHtml = q.opts.map((opt, oIdx) => {
+          const sel = answers[idx] === oIdx ? ' selected' : '';
+          return `
+            <button type="button" class="opt-btn${sel}" data-q="${idx}" data-o="${oIdx}">
+              <span class="opt-ar">${letters[oIdx]}) ${escapeHtml(opt[0])}</span>
+              <span class="opt-en">${escapeHtml(opt[1])}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="q-header">
+            <span class="q-num-badge">سؤال ${idx + 1} من ${QUESTIONS.length}</span>
+            <span class="q-topic-badge">${escapeHtml(q.topic)}</span>
+          </div>
+          <div class="q-ar">${escapeHtml(q.ar)}</div>
+          <div class="q-en">${escapeHtml(q.en)}</div>
+          ${codeBlock}
+          <div class="opts-list">${optsHtml}</div>
+        `;
+      }
+
+      function renderSingleQuestion() {
+        const card = document.getElementById('singleQuestionCard');
+        card.innerHTML = buildQuestionHTML(currentIndex);
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('nextBtn').disabled = currentIndex === QUESTIONS.length - 1;
+        renderNavGrid();
+      }
+
+      function renderNavGrid() {
+        const grid = document.getElementById('navGrid');
+        grid.innerHTML = '';
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-num';
+          if (answers[i] !== null) btn.classList.add('answered');
+          if (i === currentIndex) btn.classList.add('current');
+          btn.textContent = i + 1;
+          btn.addEventListener('click', () => {
+            currentIndex = i;
+            renderSingleQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderFullView() {
+        const wrap = document.getElementById('fullQuestionsContainer');
+        wrap.innerHTML = QUESTIONS.map((_, idx) => `<div class="card">${buildQuestionHTML(idx)}</div>`).join('');
+      }
+
+      /* Delegate option clicks for both views */
+      quizScreen.addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn) return;
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        answers[qIdx] = oIdx;
+        updateProgress();
+        if (fullViewMode) {
+          const parent = btn.closest('.opts-list');
+          parent.querySelectorAll('.opt-btn').forEach((b, i) => b.classList.toggle('selected', i === oIdx));
+        } else {
+          renderSingleQuestion();
+        }
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentIndex > 0) { currentIndex--; renderSingleQuestion(); }
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentIndex < QUESTIONS.length - 1) { currentIndex++; renderSingleQuestion(); }
+      });
+
+      viewModeBtn.addEventListener('click', () => {
+        fullViewMode = !fullViewMode;
+        if (fullViewMode) {
+          singleView.classList.add('hidden');
+          fullView.classList.remove('hidden');
+          viewModeBtn.textContent = '1️⃣ سؤال بسؤال';
+          renderFullView();
+        } else {
+          fullView.classList.add('hidden');
+          singleView.classList.remove('hidden');
+          viewModeBtn.textContent = '📋 عرض الكل';
+          renderSingleQuestion();
+        }
+      });
+
+      /* Submit Modal */
+      const submitModal = document.getElementById('submitModal');
+      function openSubmitModal() {
+        const unanswered = answers.filter(a => a === null).length;
+        document.getElementById('submitModalText').textContent = unanswered > 0
+          ? `لا يزال لديك ${unanswered} سؤالاً بدون إجابة. هل تريد تسليم الاختبار وإغلاقه نهائياً؟`
+          : 'أجبت على جميع الأسئلة (70/70). هل تريد تسليم الاختبار وعرض النتيجة الآن؟';
+        submitModal.classList.remove('hidden');
+      }
+
+      document.getElementById('openSubmitModalBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('fullSubmitBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('cancelSubmitBtn').addEventListener('click', () => submitModal.classList.add('hidden'));
+
+      document.getElementById('confirmSubmitBtn').addEventListener('click', () => {
+        submitModal.classList.add('hidden');
+        let score = 0;
+        const mistakes = [];
+
+        QUESTIONS.forEach((q, idx) => {
+          if (answers[idx] === q.ans) score++;
+          else mistakes.push({ idx, q, chosen: answers[idx] });
+        });
+
+        const pct = Math.round((score / QUESTIONS.length) * 100);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            locked: true,
+            studentName,
+            score,
+            total: QUESTIONS.length,
+            pct
+          }));
+        } catch (e) {}
+
+        quizScreen.classList.add('hidden');
+        viewModeBtn.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        document.getElementById('resStudentName').textContent = 'الطالب: ' + studentName;
+        document.getElementById('resScoreBig').textContent = score + ' / ' + QUESTIONS.length;
+        document.getElementById('resPercent').textContent = 'النسبة المئوية: ' + pct + '%';
+
+        const mCard = document.getElementById('mistakesCard');
+        const mWrap = document.getElementById('mistakesContainer');
+        mCard.classList.remove('hidden');
+        if (mistakes.length === 0) {
+          mWrap.innerHTML = '<div class="ans-row ans-right">🎉 ممتاز! جميع إجاباتك صحيحة بدون أي خطأ!</div>';
+        } else {
+          mWrap.innerHTML = mistakes.map(m => {
+            const chosenText = m.chosen === null
+              ? 'لم تتم الإجابة (Unanswered)'
+              : `${escapeHtml(m.q.opts[m.chosen][0])} — ${escapeHtml(m.q.opts[m.chosen][1])}`;
+            const rightText = `${escapeHtml(m.q.opts[m.q.ans][0])} — ${escapeHtml(m.q.opts[m.q.ans][1])}`;
+            return `
+              <div class="mistake-card">
+                <div style="font-weight:800;">س${m.idx + 1}: ${escapeHtml(m.q.ar)}</div>
+                <div class="q-en" style="margin-bottom:0.4rem;">${escapeHtml(m.q.en)}</div>
+                <div class="ans-row ans-wrong">❌ إجابتك: ${chosenText}</div>
+                <div class="ans-row ans-right">✅ الإجابة الصحيحة: ${rightText}</div>
+                <div class="ans-exp">💡 ${escapeHtml(m.q.exp)}</div>
+              </div>
+            `;
+          }).join('');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* Instructor Unlock */
+      const unlockModal = document.getElementById('unlockModal');
+      document.getElementById('openUnlockModalBtn').addEventListener('click', () => {
+        document.getElementById('unlockCodeInput').value = '';
+        document.getElementById('unlockError').textContent = '';
+        unlockModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelUnlockBtn').addEventListener('click', () => unlockModal.classList.add('hidden'));
+      document.getElementById('confirmUnlockBtn').addEventListener('click', () => {
+        const code = document.getElementById('unlockCodeInput').value.trim();
+        if (code !== INSTRUCTOR_CODE) {
+          document.getElementById('unlockError').textContent = 'رمز المعلم غير صحيح.';
+          return;
+        }
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        answers = Array(QUESTIONS.length).fill(null);
+        currentIndex = 0;
+        fullViewMode = false;
+        unlockModal.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+        document.getElementById('studentNameInput').value = '';
+      });
+
+      checkSavedLock();
+    })();
+  </script>
+</body>
+</html>
