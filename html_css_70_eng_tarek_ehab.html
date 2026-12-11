@@ -1,0 +1,3212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار HTML &amp; CSS الشامل (70 سؤالاً) | Eng: Tarek Ehab</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning-bg: #fffbeb;
+      --code-bg: #0f172a;
+      --code-header: #1e293b;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background: linear-gradient(180deg, #e2e8f0 0%, var(--bg) 220px);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 16px;
+    }
+
+    .app-shell {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .brand-credit {
+      font-size: 0.88rem;
+      color: #bfdbfe;
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .start-heading {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .start-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .rules-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .rules-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .rules-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .rule-dot {
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .inline-error {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .question-counter {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .lesson-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .code-wrapper {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid #334155;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .code-header {
+      background: var(--code-header);
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 7px 14px;
+      border-bottom: 1px solid #334155;
+      text-transform: uppercase;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .code-block {
+      padding: 14px 16px;
+      color: var(--code-text);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-align: start;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary-border);
+      background: #f8fafc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #1e3a8a;
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .option-text code {
+      font-family: Consolas, "Courier New", monospace;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.94em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .quiz-footer-note {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .lock-banner {
+      background: var(--warning-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .student-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .score-number {
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .score-percent {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .grade-excellent {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .grade-good {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .grade-review {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .unit-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-title {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.22rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: var(--surface);
+    }
+
+    .review-item.is-correct {
+      border-inline-start: 5px solid var(--success);
+    }
+
+    .review-item.is-wrong {
+      border-inline-start: 5px solid var(--danger);
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .review-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .review-answers {
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .ans-row {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .ans-row.user-wrong {
+      background: var(--danger-bg);
+      color: #991b1b;
+    }
+
+    .ans-row.correct-ans {
+      background: var(--success-bg);
+      color: #166534;
+    }
+
+    .ans-explain {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .footer-bar {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { padding: 18px; }
+      .unit-stats { grid-template-columns: 1fr; }
+      .question-text { font-size: 1.06rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-title" id="headerTitle">اختبار HTML &amp; CSS الشامل — 70 سؤالاً</div>
+        <div class="brand-credit">Eng: Tarek Ehab</div>
+      </div>
+      <button type="button" class="lang-btn" id="langToggleBtn">English</button>
+    </header>
+
+    <section class="card" id="startScreen">
+      <div class="hero-badge-row" id="unitPills"></div>
+      <h1 class="start-heading" id="startHeading">الاختبار الشامل لدورة HTML &amp; CSS</h1>
+      <p class="start-subtitle" id="startSubtitle"></p>
+
+      <div class="rules-box">
+        <div class="rules-title" id="rulesTitle">تعليمات الاختبار</div>
+        <ul class="rules-list" id="rulesList"></ul>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="studentNameInput" id="nameLabel">اسم الطالب</label>
+        <input type="text" id="studentNameInput" class="text-input" autocomplete="name" />
+        <div class="inline-error" id="nameError"></div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="startBtn">ابدأ الاختبار</button>
+    </section>
+
+    <section class="card hidden" id="quizScreen">
+      <div class="quiz-meta">
+        <span class="question-counter" id="questionCounter"></span>
+        <span class="lesson-badge" id="lessonBadge"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+
+      <div class="code-wrapper hidden" id="codeWrapper">
+        <div class="code-header" id="codeLangLabel">CSS</div>
+        <pre class="code-block" id="codeBlock"></pre>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <button type="button" class="btn btn-primary" id="nextBtn" disabled></button>
+      <div class="quiz-footer-note" id="quizFooterNote"></div>
+    </section>
+
+    <section class="card hidden" id="resultScreen">
+      <div class="lock-banner" id="lockBanner"></div>
+
+      <div class="score-hero">
+        <div class="student-label" id="resultStudentName"></div>
+        <div class="score-number" id="resultScoreText"></div>
+        <div class="score-percent" id="resultPercentText"></div>
+        <div class="grade-pill" id="resultGradePill"></div>
+      </div>
+
+      <div class="unit-stats" id="unitStats"></div>
+
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-btn active" data-filter="all" id="filterAll"></button>
+        <button type="button" class="filter-btn" data-filter="correct" id="filterCorrect"></button>
+        <button type="button" class="filter-btn" data-filter="wrong" id="filterWrong"></button>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+    <footer class="footer-bar">Eng: Tarek Ehab &bull; Comprehensive HTML &amp; CSS Assessment (70 Questions)</footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "eng_tarek_html_css_70q_quiz_v1";
+      const LETTERS = ["A", "B", "C", "D"];
+
+      const UI_TEXT = {
+        ar: {
+          dir: "rtl",
+          pageTitle: "اختبار HTML & CSS الشامل (70 سؤالاً) | Eng: Tarek Ehab",
+          headerTitle: "اختبار HTML & CSS الشامل — 70 سؤالاً",
+          langToggle: "English",
+          pills: [
+            "أساسيات HTML (دروس 1-3)",
+            "الألوان والخلفيات و Box Model (دروس 4-8)",
+            "Position والظلال و Pseudo (دروس 9-14)",
+            "Flexbox و Grid والحركة والمشاريع (دروس 16-21)"
+          ],
+          unitNames: {
+            1: "أساسيات HTML (1-3)",
+            2: "Box Model والخلفيات (4-8)",
+            3: "Position والظلال و Pseudo (9-14)",
+            4: "Flexbox و Grid والمشاريع (16-21)"
+          },
+          startHeading: "الاختبار الشامل لدورة HTML & CSS",
+          startSubtitle: "70 سؤالاً سهلاً وواضحاً يغطي جميع ملفات الدروس من الدرس 1 حتى الدرس 21 والمشاريع التطبيقية.",
+          rulesTitle: "تعليمات الاختبار",
+          rules: [
+            "يتكون الاختبار من 70 سؤال اختيار من متعدد سهلة وواضحة من ملفات الدورة.",
+            "بعد اختيار الإجابة والضغط على التالي يتم قفل السؤال ولا يمكن الرجوع إليه.",
+            "تظهر النتيجة التفصيلية ومراجعة الإجابات الصحيحة والتوضيحات بعد تسليم السؤال الأخير فقط.",
+            "يُسمح بمحاولة واحدة فقط، ويتم حفظ تقدمك ونتيجتك تلقائياً في المتصفح."
+          ],
+          nameLabel: "اسم الطالب",
+          namePlaceholder: "اكتب اسمك هنا...",
+          nameRequired: "من فضلك اكتب اسمك أولاً لبدء الاختبار.",
+          startBtn: "ابدأ الاختبار",
+          questionOf: (cur, total) => `السؤال ${cur} من ${total}`,
+          nextBtn: "تأكيد والانتقال للسؤال التالي",
+          submitBtn: "إنهاء وتسليم الاختبار",
+          quizFooterNote: "ملاحظة: لا يمكن الرجوع للسؤال بعد تأكيد الإجابة.",
+          lockBanner: "تم تسليم الاختبار وحفظ نتيجتك بنجاح. لا يمكن إعادة المحاولة من هذا المتصفح.",
+          studentPrefix: "الطالب:",
+          percentLabel: (p) => `النسبة المئوية: ${p}%`,
+          grades: {
+            excellent: "ممتاز — أحسنت!",
+            veryGood: "جيد جداً — عمل رائع",
+            good: "جيد — استمر في التدريب",
+            review: "يحتاج إلى مراجعة الدروس"
+          },
+          filterAll: (n) => `الكل (${n})`,
+          filterCorrect: (n) => `الصحيحة (${n})`,
+          filterWrong: (n) => `الخاطئة (${n})`,
+          statusCorrect: "إجابة صحيحة",
+          statusWrong: "إجابة خاطئة",
+          yourAnswer: "إجابتك:",
+          correctAnswer: "الإجابة الصحيحة:",
+          explanationLabel: "التوضيح:",
+          noItemsFilter: "لا توجد أسئلة في هذا التصنيف."
+        },
+        en: {
+          dir: "ltr",
+          pageTitle: "Comprehensive HTML & CSS Quiz (70 Questions) | Eng: Tarek Ehab",
+          headerTitle: "Comprehensive HTML & CSS Quiz — 70 Questions",
+          langToggle: "العربية",
+          pills: [
+            "HTML Basics (Lessons 1-3)",
+            "Box Model & Backgrounds (Lessons 4-8)",
+            "Position, Pseudo & Shadows (Lessons 9-14)",
+            "Flexbox, Grid, Animations & Projects (16-21)"
+          ],
+          unitNames: {
+            1: "HTML Basics (1-3)",
+            2: "Box Model & Backgrounds (4-8)",
+            3: "Position, Pseudo & Shadows (9-14)",
+            4: "Flexbox, Grid & Projects (16-21)"
+          },
+          startHeading: "Comprehensive HTML & CSS Course Quiz",
+          startSubtitle: "70 easy and clear questions covering Lessons 1 through 21 plus the login, portfolio, and to-do projects.",
+          rulesTitle: "Exam Rules",
+          rules: [
+            "The exam contains 70 easy, clear multiple-choice questions from the course files.",
+            "Once you confirm an answer and move to the next question, it is locked (no going back).",
+            "Correctness is hidden until final submission, when your score and full review appear.",
+            "Only one attempt is permitted; progress and results are saved automatically in browser storage."
+          ],
+          nameLabel: "Student Name",
+          namePlaceholder: "Enter your full name...",
+          nameRequired: "Please enter your name first to start the exam.",
+          startBtn: "Start Exam",
+          questionOf: (cur, total) => `Question ${cur} of ${total}`,
+          nextBtn: "Confirm & Next Question",
+          submitBtn: "Finish & Submit Exam",
+          quizFooterNote: "Note: You cannot go back to a question after confirming your answer.",
+          lockBanner: "Your exam has been submitted and saved. Retakes are disabled on this browser.",
+          studentPrefix: "Student:",
+          percentLabel: (p) => `Percentage: ${p}%`,
+          grades: {
+            excellent: "Excellent — Great job!",
+            veryGood: "Very Good — Well done",
+            good: "Good — Keep practicing",
+            review: "Needs Lesson Review"
+          },
+          filterAll: (n) => `All (${n})`,
+          filterCorrect: (n) => `Correct (${n})`,
+          filterWrong: (n) => `Incorrect (${n})`,
+          statusCorrect: "Correct",
+          statusWrong: "Incorrect",
+          yourAnswer: "Your answer:",
+          correctAnswer: "Correct answer:",
+          explanationLabel: "Explanation:",
+          noItemsFilter: "No questions match this filter."
+        }
+      };
+
+      const QUESTIONS = [
+  {
+    "id": 1,
+    "unit": 1,
+    "lesson": "Lesson 1",
+    "codeLang": "HTML",
+    "code": "<h1>Welcome To HTML</h1>\n<h6>Welcome To HTML</h6>",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لكتابة أكبر عنوان رئيسي في صفحة HTML؟",
+      "options": [
+        "<p>",
+        "<h6>",
+        "<h1>",
+        "<title>"
+      ],
+      "explain": "وسم <h1> هو أكبر عنوان، بينما <h6> هو أصغر عنوان."
+    },
+    "en": {
+      "q": "Which HTML tag is used to write the largest main heading?",
+      "options": [
+        "<p>",
+        "<h6>",
+        "<h1>",
+        "<title>"
+      ],
+      "explain": "<h1> creates the largest heading, while <h6> creates the smallest."
+    },
+    "answer": 2
+  },
+  {
+    "id": 2,
+    "unit": 1,
+    "lesson": "Lesson 1",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لكتابة فقرة نصية (Paragraph) في HTML؟",
+      "options": [
+        "<p>",
+        "<h1>",
+        "<br>",
+        "<div>"
+      ],
+      "explain": "وسم <p> يُستخدم لإنشاء فقرة نصية كما في lesson1.html."
+    },
+    "en": {
+      "q": "Which HTML tag is used to write a text paragraph?",
+      "options": [
+        "<p>",
+        "<h1>",
+        "<br>",
+        "<div>"
+      ],
+      "explain": "The <p> tag defines a text paragraph as shown in lesson1.html."
+    },
+    "answer": 0
+  },
+  {
+    "id": 3,
+    "unit": 1,
+    "lesson": "Lesson 1",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": false,
+    "ar": {
+      "q": "كم عدد مستويات العناوين المتاحة في لغة HTML؟",
+      "options": [
+        "3 مستويات",
+        "4 مستويات",
+        "8 مستويات",
+        "6 مستويات"
+      ],
+      "explain": "توجد 6 مستويات للعناوين من <h1> إلى <h6>."
+    },
+    "en": {
+      "q": "How many heading levels are available in HTML?",
+      "options": [
+        "3 levels",
+        "4 levels",
+        "8 levels",
+        "6 levels"
+      ],
+      "explain": "HTML provides 6 heading levels from <h1> through <h6>."
+    },
+    "answer": 3
+  },
+  {
+    "id": 4,
+    "unit": 1,
+    "lesson": "Lesson 1",
+    "codeLang": "HTML",
+    "code": "<!-- open tag close tag -->",
+    "codeOptions": true,
+    "ar": {
+      "q": "كيف نكتب تعليقاً (Comment) داخل ملف HTML لا يظهر في الصفحة؟",
+      "options": [
+        "/* تعليق */",
+        "<!-- تعليق -->",
+        "# تعليق",
+        "// تعليق"
+      ],
+      "explain": "التعليق في HTML يُكتب بين <!-- و -->."
+    },
+    "en": {
+      "q": "How do we write a comment in HTML that does not appear on the page?",
+      "options": [
+        "/* comment */",
+        "<!-- comment -->",
+        "# comment",
+        "// comment"
+      ],
+      "explain": "HTML comments are written between <!-- and -->."
+    },
+    "answer": 1
+  },
+  {
+    "id": 5,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<p>hello <b>welcome</b></p>",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الوسم <b> أو <strong> في صفحة HTML؟",
+      "options": [
+        "جعل الخط سميكاً",
+        "جعل الخط مائلاً",
+        "تغيير لون الخط",
+        "إضافة خط تحت النص"
+      ],
+      "explain": "الوسمان <b> و <strong> يجعلان النص سميكاً (Bold)."
+    },
+    "en": {
+      "q": "What is the purpose of the <b> or <strong> tag in HTML?",
+      "options": [
+        "Makes text bold",
+        "Makes text italic",
+        "Changes text color",
+        "Underlines the text"
+      ],
+      "explain": "Both <b> and <strong> display text in bold."
+    },
+    "answer": 0
+  },
+  {
+    "id": 6,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<p><i>goodbye</i> <em>bird</em></p>",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الوسم <i> أو <em> في صفحة HTML؟",
+      "options": [
+        "جعل الخط سميكاً",
+        "تكبير حجم الخط",
+        "جعل الخط مائلاً",
+        "توسيط النص أفقياً"
+      ],
+      "explain": "الوسمان <i> و <em> يجعلان الخط مائلاً (Italic)."
+    },
+    "en": {
+      "q": "What is the purpose of the <i> or <em> tag in HTML?",
+      "options": [
+        "Makes text bold",
+        "Makes text larger",
+        "Makes text italic",
+        "Centers the text"
+      ],
+      "explain": "Both <i> and <em> display text in italics."
+    },
+    "answer": 2
+  },
+  {
+    "id": 7,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<ul>\n  <li>Cat</li>\n  <li>Lion</li>\n</ul>",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لإنشاء قائمة غير مرتبة (بنقاط)؟",
+      "options": [
+        "<ol>",
+        "<ul>",
+        "<li>",
+        "<dl>"
+      ],
+      "explain": "وسم <ul> ينشئ قائمة غير مرتبة (Unordered List)."
+    },
+    "en": {
+      "q": "Which tag is used to create an unordered (bulleted) list?",
+      "options": [
+        "<ol>",
+        "<ul>",
+        "<li>",
+        "<dl>"
+      ],
+      "explain": "<ul> creates an unordered list with bullets."
+    },
+    "answer": 1
+  },
+  {
+    "id": 8,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<ol>\n  <li>Banana</li>\n  <li>Apple</li>\n</ol>",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لإنشاء قائمة مرتبة بالأرقام (1، 2، 3)؟",
+      "options": [
+        "<ul>",
+        "<li>",
+        "<p>",
+        "<ol>"
+      ],
+      "explain": "وسم <ol> ينشئ قائمة مرتبة بالأرقام (Ordered List)."
+    },
+    "en": {
+      "q": "Which tag is used to create an ordered (numbered) list?",
+      "options": [
+        "<ul>",
+        "<li>",
+        "<p>",
+        "<ol>"
+      ],
+      "explain": "<ol> creates an ordered list with numbers."
+    },
+    "answer": 3
+  },
+  {
+    "id": 9,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لكتابة كل عنصر داخل القائمة سواء كانت <ul> أو <ol>؟",
+      "options": [
+        "<tr>",
+        "<li>",
+        "<td>",
+        "<item>"
+      ],
+      "explain": "كل عنصر داخل القائمة يُكتب داخل وسم <li>."
+    },
+    "en": {
+      "q": "Which tag defines each individual item inside a <ul> or <ol> list?",
+      "options": [
+        "<tr>",
+        "<li>",
+        "<td>",
+        "<item>"
+      ],
+      "explain": "Each list item is placed inside an <li> tag."
+    },
+    "answer": 1
+  },
+  {
+    "id": 10,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<input type=\"password\">",
+    "codeOptions": true,
+    "ar": {
+      "q": "ما نوع حقل الإدخال الذي يُخفي الحروف على شكل نقاط عند كتابة كلمة المرور؟",
+      "options": [
+        "type=\"password\"",
+        "type=\"text\"",
+        "type=\"number\"",
+        "type=\"hidden\""
+      ],
+      "explain": "السمة type=\"password\" تُخفي الأحرف المكتوبة لحماية كلمة المرور."
+    },
+    "en": {
+      "q": "Which input type hides characters as dots for passwords?",
+      "options": [
+        "type=\"password\"",
+        "type=\"text\"",
+        "type=\"number\"",
+        "type=\"hidden\""
+      ],
+      "explain": "type=\"password\" masks typed characters for password fields."
+    },
+    "answer": 0
+  },
+  {
+    "id": 11,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": "HTML",
+    "code": "<a href=\"https://www.google.com/\">Google</a>",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لإنشاء رابط (Link) ينتقل إلى موقع آخر؟",
+      "options": [
+        "<link>",
+        "<url>",
+        "<href>",
+        "<a>"
+      ],
+      "explain": "وسم <a> مع السمة href يُستخدم لإنشاء الروابط التشعبية."
+    },
+    "en": {
+      "q": "Which HTML tag is used to create a clickable hyperlink?",
+      "options": [
+        "<link>",
+        "<url>",
+        "<href>",
+        "<a>"
+      ],
+      "explain": "The <a> (anchor) tag with href creates clickable links."
+    },
+    "answer": 3
+  },
+  {
+    "id": 12,
+    "unit": 1,
+    "lesson": "Lesson 2",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي من العناصر التالية يُعد عنصراً سطرياً (Inline) لا يأخذ سطراً كاملاً وحده؟",
+      "options": [
+        "<h1>",
+        "<p>",
+        "<span>",
+        "<div>"
+      ],
+      "explain": "العنصر <span> (وكذلك <input>) عنصر سطري Inline، بينما <h1> و <p> و <div> عناصر Block."
+    },
+    "en": {
+      "q": "Which of the following is an inline element that does not start on a new line?",
+      "options": [
+        "<h1>",
+        "<p>",
+        "<span>",
+        "<div>"
+      ],
+      "explain": "<span> is an inline element, whereas <h1>, <p>, and <div> are block elements."
+    },
+    "answer": 2
+  },
+  {
+    "id": 13,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": "HTML",
+    "code": "<img src=\"mrcat.webp\" alt=\"cat\" width=\"400\">",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي سمة داخل وسم <img> تحدد مسار أو اسم ملف الصورة؟",
+      "options": [
+        "src",
+        "alt",
+        "href",
+        "width"
+      ],
+      "explain": "السمة src تحدد مصدر الصورة ومسارها."
+    },
+    "en": {
+      "q": "Which attribute inside the <img> tag specifies the image file path?",
+      "options": [
+        "src",
+        "alt",
+        "href",
+        "width"
+      ],
+      "explain": "The src attribute specifies the source path of the image."
+    },
+    "answer": 0
+  },
+  {
+    "id": 14,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": "HTML",
+    "code": "<img src=\"mreagle.jfif\" alt=\"eagle\" width=\"400\">",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة السمة alt في وسم الصورة <img>؟",
+      "options": [
+        "تحديد عرض الصورة بالبكسل",
+        "تغيير لون خلفية الصورة",
+        "عرض نص بديل إذا لم تُحمَّل الصورة",
+        "تحويل الصورة إلى رابط خارجي"
+      ],
+      "explain": "السمة alt تعرض نصاً بديلاً يصف الصورة في حال عدم ظهورها."
+    },
+    "en": {
+      "q": "What is the purpose of the alt attribute in an <img> tag?",
+      "options": [
+        "Sets the image width in pixels",
+        "Changes the image background color",
+        "Shows alternative text if image fails",
+        "Turns the image into a link"
+      ],
+      "explain": "alt provides alternative descriptive text when the image cannot load."
+    },
+    "answer": 2
+  },
+  {
+    "id": 15,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": "HTML",
+    "code": "<select>\n  <option>Banana</option>\n  <option>Apple</option>\n</select>",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لإنشاء قائمة منسدلة (Dropdown) لاختيار عنصر واحد منها؟",
+      "options": [
+        "<ul>",
+        "<select>",
+        "<input>",
+        "<table>"
+      ],
+      "explain": "وسم <select> ينشئ قائمة منسدلة تحتوي على خيارات داخل <option>."
+    },
+    "en": {
+      "q": "Which tag is used to create a dropdown selection list?",
+      "options": [
+        "<ul>",
+        "<select>",
+        "<input>",
+        "<table>"
+      ],
+      "explain": "<select> creates a dropdown list containing <option> items."
+    },
+    "answer": 1
+  },
+  {
+    "id": 16,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": "HTML",
+    "code": "<table border=\"2\">\n  <tr>\n    <th>Name</th>\n  </tr>\n</table>",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الوسم <tr> داخل الجدول <table>؟",
+      "options": [
+        "صف جديد في الجدول",
+        "عمود بيانات جديد",
+        "إطار خارجي للجدول",
+        "خلية عنوان جديدة"
+      ],
+      "explain": "الوسم <tr> اختصار لـ Table Row ويُستخدم لإنشاء صف جديد في الجدول."
+    },
+    "en": {
+      "q": "What does the <tr> tag create inside an HTML <table>?",
+      "options": [
+        "A new table row",
+        "A new data column",
+        "An outer table border",
+        "A new header cell"
+      ],
+      "explain": "<tr> stands for Table Row and defines a row in a table."
+    },
+    "answer": 0
+  },
+  {
+    "id": 17,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لكتابة خلية عنوان (رأس العمود) داخل الجدول؟",
+      "options": [
+        "<thead>",
+        "<td>",
+        "<tr>",
+        "<th>"
+      ],
+      "explain": "الوسم <th> يُستخدم لخلايا العناوين وتظهر عادةً بخط سميك في المنتصف."
+    },
+    "en": {
+      "q": "Which tag is used for a header cell (column title) inside a table?",
+      "options": [
+        "<thead>",
+        "<td>",
+        "<tr>",
+        "<th>"
+      ],
+      "explain": "<th> defines a table header cell, typically bold and centered."
+    },
+    "answer": 3
+  },
+  {
+    "id": 18,
+    "unit": 1,
+    "lesson": "Lesson 3",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي وسم يُستخدم لكتابة خلية بيانات عادية داخل صف الجدول؟",
+      "options": [
+        "<th>",
+        "<td>",
+        "<tr>",
+        "<tbody>"
+      ],
+      "explain": "الوسم <td> اختصار لـ Table Data ويُستخدم لخلايا البيانات العادية."
+    },
+    "en": {
+      "q": "Which tag is used for a regular data cell inside a table row?",
+      "options": [
+        "<th>",
+        "<td>",
+        "<tr>",
+        "<tbody>"
+      ],
+      "explain": "<td> stands for Table Data and holds standard cell values."
+    },
+    "answer": 1
+  },
+  {
+    "id": 19,
+    "unit": 2,
+    "lesson": "Lesson 4",
+    "codeLang": "HTML",
+    "code": "<link rel=\"stylesheet\" href=\"lesson4.css\">",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما نوع الـ CSS المستخدم عند ربط ملف خارجي باستخدام وسم <link>؟",
+      "options": [
+        "Inline CSS",
+        "Internal CSS",
+        "External CSS",
+        "Local CSS"
+      ],
+      "explain": "ربط ملف .css منفصل باستخدام وسم <link> يُسمى External CSS."
+    },
+    "en": {
+      "q": "Which type of CSS is used when connecting a separate file via <link>?",
+      "options": [
+        "Inline CSS",
+        "Internal CSS",
+        "External CSS",
+        "Local CSS"
+      ],
+      "explain": "Linking a separate .css file with <link> is called External CSS."
+    },
+    "answer": 2
+  },
+  {
+    "id": 20,
+    "unit": 2,
+    "lesson": "Lesson 4",
+    "codeLang": "HTML",
+    "code": "<h2 style=\"color: green;\">Hello</h2>",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما نوع الـ CSS المكتوب مباشرة داخل سمة style في نفس العنصر؟",
+      "options": [
+        "Inline CSS",
+        "Internal CSS",
+        "Global CSS",
+        "External CSS"
+      ],
+      "explain": "كتابة التنسيق داخل سمة style للعنصر تُسمى Inline CSS."
+    },
+    "en": {
+      "q": "Which type of CSS is written directly inside an element's style attribute?",
+      "options": [
+        "Inline CSS",
+        "Internal CSS",
+        "Global CSS",
+        "External CSS"
+      ],
+      "explain": "Styles written directly inside the style attribute are Inline CSS."
+    },
+    "answer": 0
+  },
+  {
+    "id": 21,
+    "unit": 2,
+    "lesson": "Lesson 4",
+    "codeLang": "CSS",
+    "code": ".a {\n  color: orangered;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما الرمز الذي نكتبه قبل اسم الـ class في ملف CSS؟",
+      "options": [
+        "الفاصلة (,)",
+        "الشباك (#)",
+        "النجمة (*)",
+        "النقطة (.)"
+      ],
+      "explain": "نستخدم النقطة (.) لاستهداف العناصر التي تحمل class معين مثل .a."
+    },
+    "en": {
+      "q": "Which symbol is placed before a class name in CSS?",
+      "options": [
+        "Comma (,)",
+        "Hash (#)",
+        "Star (*)",
+        "Dot (.)"
+      ],
+      "explain": "A dot (.) selects elements by their class name, such as .a."
+    },
+    "answer": 3
+  },
+  {
+    "id": 22,
+    "unit": 2,
+    "lesson": "Lesson 4",
+    "codeLang": "CSS",
+    "code": "h2 {\n  width: fit-content;\n  padding: 20px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية padding في CSS؟",
+      "options": [
+        "إضافة مسافة خارج الإطار",
+        "إضافة مسافة داخلية حول المحتوى",
+        "تغيير لون خلفية العنصر",
+        "تغيير نوع خط النص"
+      ],
+      "explain": "الخاصية padding تضيف مسافة داخلية بين محتوى العنصر وإطاره."
+    },
+    "en": {
+      "q": "What does the padding property do in CSS?",
+      "options": [
+        "Adds space outside the border",
+        "Adds inner space around content",
+        "Changes the background color",
+        "Changes the text font family"
+      ],
+      "explain": "padding adds internal space between the content and the border."
+    },
+    "answer": 1
+  },
+  {
+    "id": 23,
+    "unit": 2,
+    "lesson": "Lesson 4",
+    "codeLang": "CSS",
+    "code": "h2 {\n  padding: 20px 40px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "في السطر padding: 20px 40px;، على أي جانبين تُطبَّق القيمة 40px؟",
+      "options": [
+        "اليمين واليسار",
+        "الأعلى واليمين",
+        "الأعلى والأسفل",
+        "الأسفل واليسار"
+      ],
+      "explain": "في القيمتين: القيمة الأولى (20px) للأعلى والأسفل، والثانية (40px) لليمين واليسار."
+    },
+    "en": {
+      "q": "In padding: 20px 40px;, which two sides receive the 40px value?",
+      "options": [
+        "Left and right",
+        "Top and right",
+        "Top and bottom",
+        "Bottom and left"
+      ],
+      "explain": "With two values, the first is top/bottom and the second (40px) is left/right."
+    },
+    "answer": 0
+  },
+  {
+    "id": 24,
+    "unit": 2,
+    "lesson": "Lesson 5",
+    "codeLang": "CSS",
+    "code": "div {\n  border: 3px dashed;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "كيف يظهر شكل الإطار عند استخدام القيمة dashed في خاصية border؟",
+      "options": [
+        "خط متصل مستمر",
+        "خط مزدوج سميك",
+        "خط متقطع بشرطات",
+        "بدون إطار تماماً"
+      ],
+      "explain": "القيمة dashed تجعل الإطار يظهر على شكل خط متقطع بشرطات."
+    },
+    "en": {
+      "q": "How does the border look when using the dashed style?",
+      "options": [
+        "A solid continuous line",
+        "A thick double line",
+        "A dashed broken line",
+        "No border at all"
+      ],
+      "explain": "dashed renders the border as a series of short dashes."
+    },
+    "answer": 2
+  },
+  {
+    "id": 25,
+    "unit": 2,
+    "lesson": "Lesson 5",
+    "codeLang": "CSS",
+    "code": ".c {\n  height: 100px;\n  width: 100px;\n  border-radius: 50%;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما الشكل الناتج عن تطبيق border-radius: 50%; على مربع؟",
+      "options": [
+        "مربع حاد الزوايا",
+        "دائرة كاملة",
+        "مثلث متساوي",
+        "مستطيل طويل"
+      ],
+      "explain": "تطبيق border-radius: 50%; على عنصر متساوي العرض والارتفاع يحوّله إلى دائرة."
+    },
+    "en": {
+      "q": "What shape is created by applying border-radius: 50%; to a square?",
+      "options": [
+        "A sharp square",
+        "A full circle",
+        "A triangle shape",
+        "A long rectangle"
+      ],
+      "explain": "Setting border-radius: 50%; on a square turns it into a circle."
+    },
+    "answer": 1
+  },
+  {
+    "id": 26,
+    "unit": 2,
+    "lesson": "Lesson 5",
+    "codeLang": "CSS",
+    "code": ".d {\n  border-radius: 50px 50px 0 0;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "في السطر border-radius: 50px 50px 0 0;، أي زاويتين تصبحان دائريتين؟",
+      "options": [
+        "الزاويتان السفليتان فقط",
+        "الزاويتان اليسريان فقط",
+        "الزاويتان اليمنيان فقط",
+        "الزاويتان العلويتان فقط"
+      ],
+      "explain": "أول قيمتين هما لأعلى اليسار وأعلى اليمين، لذلك تستدير الزاويتان العلويتان فقط."
+    },
+    "en": {
+      "q": "In border-radius: 50px 50px 0 0;, which two corners become rounded?",
+      "options": [
+        "Bottom corners only",
+        "Left corners only",
+        "Right corners only",
+        "Top corners only"
+      ],
+      "explain": "The first two values target top-left and top-right, rounding only the top corners."
+    },
+    "answer": 3
+  },
+  {
+    "id": 27,
+    "unit": 2,
+    "lesson": "Lesson 5",
+    "codeLang": "CSS",
+    "code": "div {\n  margin-bottom: 20px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية margin-bottom: 20px;؟",
+      "options": [
+        "تضيف مسافة خارجية أسفل العنصر",
+        "تزيد ارتفاع العنصر 20px",
+        "تضيف مسافة داخلية أسفل النص",
+        "ترسم خطاً أسفل العنصر"
+      ],
+      "explain": "margin-bottom تضيف مسافة خارجية أسفل العنصر لفصله عما تحته."
+    },
+    "en": {
+      "q": "What does margin-bottom: 20px; do?",
+      "options": [
+        "Adds outer space below element",
+        "Increases element height by 20px",
+        "Adds inner space below text",
+        "Draws a line under element"
+      ],
+      "explain": "margin-bottom creates outer spacing below the element."
+    },
+    "answer": 0
+  },
+  {
+    "id": 28,
+    "unit": 2,
+    "lesson": "Lesson 6",
+    "codeLang": "CSS",
+    "code": "div {\n  background-image: linear-gradient(to right, red, yellow);\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما اتجاه التدرج اللوني عند كتابة to right داخل linear-gradient؟",
+      "options": [
+        "من الأعلى إلى الأسفل",
+        "من الأسفل إلى الأعلى",
+        "من اليسار إلى اليمين",
+        "من اليمين إلى اليسار"
+      ],
+      "explain": "القيمة to right تجعل التدرج يبدأ من اليسار ويتجه نحو اليمين."
+    },
+    "en": {
+      "q": "What is the gradient direction when writing to right in linear-gradient?",
+      "options": [
+        "From top to bottom",
+        "From bottom to top",
+        "From left to right",
+        "From right to left"
+      ],
+      "explain": "to right makes the color gradient flow from left to right."
+    },
+    "answer": 2
+  },
+  {
+    "id": 29,
+    "unit": 2,
+    "lesson": "Lesson 6",
+    "codeLang": "CSS",
+    "code": "div {\n  background-image: linear-gradient(red 33.33%, white 33.33% 66.66%, black 66.66%);\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي دالة CSS تُستخدم لعمل تدرج لوني خطي مستقيم للخلفية؟",
+      "options": [
+        "line-color()",
+        "radial-gradient()",
+        "color-gradient()",
+        "linear-gradient()"
+      ],
+      "explain": "الدالة linear-gradient() تُستخدم لإنشاء تدرج لوني خطي كما في علم مصر بـ lesson6.css."
+    },
+    "en": {
+      "q": "Which CSS function creates a straight linear color gradient background?",
+      "options": [
+        "line-color()",
+        "radial-gradient()",
+        "color-gradient()",
+        "linear-gradient()"
+      ],
+      "explain": "linear-gradient() creates a straight-line gradient background as in lesson6.css."
+    },
+    "answer": 3
+  },
+  {
+    "id": 30,
+    "unit": 2,
+    "lesson": "Lesson 7",
+    "codeLang": "CSS",
+    "code": ".plate {\n  background-image: radial-gradient(rgb(209, 174, 17) 60%, rgb(175, 123, 2) 70%);\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي دالة CSS تُستخدم لعمل تدرج لوني دائري أو بيضاوي يبدأ من المركز؟",
+      "options": [
+        "linear-gradient()",
+        "radial-gradient()",
+        "circle-gradient()",
+        "center-color()"
+      ],
+      "explain": "الدالة radial-gradient() تنشئ تدرجاً دائرياً أو بيضاوياً يبدأ من المنتصف للخارج."
+    },
+    "en": {
+      "q": "Which CSS function creates a circular or elliptical gradient from the center?",
+      "options": [
+        "linear-gradient()",
+        "radial-gradient()",
+        "circle-gradient()",
+        "center-color()"
+      ],
+      "explain": "radial-gradient() creates a gradient radiating outward from a center point."
+    },
+    "answer": 1
+  },
+  {
+    "id": 31,
+    "unit": 2,
+    "lesson": "Lesson 7",
+    "codeLang": "JS",
+    "code": "console.log(5 + 3);",
+    "codeOptions": true,
+    "ar": {
+      "q": "في ملف lesson7.js، ماذا سيطبع السطر console.log(5 + 3); في الـ Console؟",
+      "options": [
+        "8",
+        "53",
+        "5+3",
+        "15"
+      ],
+      "explain": "يقوم JavaScript بجمع 5 + 3 ويطبع الناتج 8 في الـ Console."
+    },
+    "en": {
+      "q": "In lesson7.js, what will console.log(5 + 3); print to the console?",
+      "options": [
+        "8",
+        "53",
+        "5+3",
+        "15"
+      ],
+      "explain": "JavaScript evaluates 5 + 3 and outputs 8 to the console."
+    },
+    "answer": 0
+  },
+  {
+    "id": 32,
+    "unit": 2,
+    "lesson": "Lesson 8",
+    "codeLang": "CSS",
+    "code": "div {\n  background-image: url('mrcat.webp');\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي خاصية نستخدمها لوضع صورة كخلفية لعنصر في CSS؟",
+      "options": [
+        "background-color",
+        "image-src",
+        "img-background",
+        "background-image"
+      ],
+      "explain": "نستخدم background-image: url('...'); لتعيين صورة كخلفية للعنصر."
+    },
+    "en": {
+      "q": "Which CSS property sets an image as an element's background?",
+      "options": [
+        "background-color",
+        "image-src",
+        "img-background",
+        "background-image"
+      ],
+      "explain": "background-image: url('...'); sets an image as the element's background."
+    },
+    "answer": 3
+  },
+  {
+    "id": 33,
+    "unit": 2,
+    "lesson": "Lesson 8",
+    "codeLang": "CSS",
+    "code": "div {\n  background-image: url('mrcat.webp');\n  background-repeat: no-repeat;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية background-repeat: no-repeat;؟",
+      "options": [
+        "تكرر الصورة رأسياً فقط",
+        "تكرر الصورة أفقياً فقط",
+        "تمنع تكرار صورة الخلفية",
+        "تحذف صورة الخلفية تماماً"
+      ],
+      "explain": "القيمة no-repeat تجعل صورة الخلفية تظهر مرة واحدة فقط بدون تكرار."
+    },
+    "en": {
+      "q": "What does background-repeat: no-repeat; do?",
+      "options": [
+        "Repeats the image vertically only",
+        "Repeats the image horizontally only",
+        "Prevents the background from repeating",
+        "Removes the background image"
+      ],
+      "explain": "no-repeat displays the background image only once without tiling."
+    },
+    "answer": 2
+  },
+  {
+    "id": 34,
+    "unit": 2,
+    "lesson": "Lesson 8",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي قيمة للخاصية background-repeat تجعل الصورة تتكرر أفقياً فقط؟",
+      "options": [
+        "no-repeat",
+        "repeat-x",
+        "repeat-y",
+        "repeat-all"
+      ],
+      "explain": "repeat-x تكرر الصورة على المحور الأفقي X فقط، بينما repeat-y على المحور الرأسي Y."
+    },
+    "en": {
+      "q": "Which background-repeat value repeats the image horizontally only?",
+      "options": [
+        "no-repeat",
+        "repeat-x",
+        "repeat-y",
+        "repeat-all"
+      ],
+      "explain": "repeat-x repeats along the horizontal X-axis only."
+    },
+    "answer": 1
+  },
+  {
+    "id": 35,
+    "unit": 2,
+    "lesson": "Lesson 8",
+    "codeLang": "CSS",
+    "code": "div {\n  background-size: cover;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل القيمة cover في الخاصية background-size؟",
+      "options": [
+        "تجعل الصورة تغطي العنصر بالكامل",
+        "تخفي الصورة خلف اللون",
+        "تصغّر الصورة إلى 10 بكسل",
+        "تضع الصورة في الزاوية فقط"
+      ],
+      "explain": "القيمة cover تكبّر أو تصغّر الصورة لتغطي مساحة العنصر بالكامل دون ترك فراغات."
+    },
+    "en": {
+      "q": "What does background-size: cover; do to a background image?",
+      "options": [
+        "Scales image to cover entire box",
+        "Hides the image behind color",
+        "Shrinks the image to 10 pixels",
+        "Places image in the corner only"
+      ],
+      "explain": "cover scales the background image so it completely covers the element."
+    },
+    "answer": 0
+  },
+  {
+    "id": 36,
+    "unit": 2,
+    "lesson": "Lesson 8",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "أي خاصية نستخدمها لتحديد مكان صورة الخلفية مثل top center؟",
+      "options": [
+        "background-size",
+        "background-repeat",
+        "background-position",
+        "background-align"
+      ],
+      "explain": "الخاصية background-position تحدد موضع صورة الخلفية داخل العنصر."
+    },
+    "en": {
+      "q": "Which property sets the position of a background image like top center?",
+      "options": [
+        "background-size",
+        "background-repeat",
+        "background-position",
+        "background-align"
+      ],
+      "explain": "background-position controls where the background image sits inside the box."
+    },
+    "answer": 2
+  },
+  {
+    "id": 37,
+    "unit": 3,
+    "lesson": "Lesson 9",
+    "codeLang": "CSS",
+    "code": ".a {\n  position: fixed;\n  bottom: 20px;\n  right: 0;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا يحدث للعنصر عند إعطائه position: fixed; أثناء التمرير (Scroll) في الصفحة؟",
+      "options": [
+        "يتكرر في كل جزء من الصفحة",
+        "يختفي فوراً عند بدء التمرير",
+        "يتحرك للأعلى ويخرج من الشاشة",
+        "يبقى ثابتاً في مكانه على الشاشة"
+      ],
+      "explain": "position: fixed; يثبت العنصر بالنسبة لشاشة العرض حتى أثناء التمرير."
+    },
+    "en": {
+      "q": "What happens to an element with position: fixed; when you scroll the page?",
+      "options": [
+        "Repeats across the whole page",
+        "Disappears as soon as you scroll",
+        "Scrolls up and leaves the screen",
+        "Stays fixed in place on screen"
+      ],
+      "explain": "position: fixed; keeps the element locked to the viewport even while scrolling."
+    },
+    "answer": 3
+  },
+  {
+    "id": 38,
+    "unit": 3,
+    "lesson": "Lesson 9",
+    "codeLang": "CSS",
+    "code": ".c {\n  position: sticky;\n  top: 0px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "كيف يتصرف العنصر الذي يحمل position: sticky; top: 0px;؟",
+      "options": [
+        "يبقى مخفياً حتى تضغط عليه",
+        "يلتصق بأعلى الشاشة عند الوصول إليه",
+        "ينتقل دائماً إلى أسفل الصفحة",
+        "يمنع المستخدم من تمرير الصفحة"
+      ],
+      "explain": "العنصر ذو position: sticky; يتحرك طبيعياً ثم يلتصق بأعلى الشاشة عند وصوله إلى top: 0px."
+    },
+    "en": {
+      "q": "How does an element with position: sticky; top: 0px; behave?",
+      "options": [
+        "Stays hidden until you click it",
+        "Sticks to the top once scrolled to",
+        "Always moves to the page bottom",
+        "Prevents the user from scrolling"
+      ],
+      "explain": "A sticky element scrolls normally until it hits top: 0px, then sticks there."
+    },
+    "answer": 1
+  },
+  {
+    "id": 39,
+    "unit": 3,
+    "lesson": "Lesson 9",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "ما نوع position الذي يحرك العنصر بالنسبة لمكانه الأصلي الطبيعي؟",
+      "options": [
+        "relative",
+        "sticky",
+        "fixed",
+        "static"
+      ],
+      "explain": "position: relative; يسمح بتحريك العنصر باستخدام top و right بالنسبة لموقعه الأصلي."
+    },
+    "en": {
+      "q": "Which position value moves an element relative to its original normal position?",
+      "options": [
+        "relative",
+        "sticky",
+        "fixed",
+        "static"
+      ],
+      "explain": "position: relative; offsets an element relative to its normal document flow position."
+    },
+    "answer": 0
+  },
+  {
+    "id": 40,
+    "unit": 3,
+    "lesson": "Lesson 10",
+    "codeLang": "CSS",
+    "code": "button:hover {\n  background-color: cyan;\n  cursor: pointer;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "متى يتم تطبيق التنسيق المكتوب داخل button:hover؟",
+      "options": [
+        "عند تحميل الصفحة لأول مرة",
+        "بعد حذف الزر من الصفحة",
+        "عند الوقوف بمؤشر الماوس على الزر",
+        "عند الكتابة داخل حقل نصي"
+      ],
+      "explain": "الحالة :hover تتفعل بمجرد مرور مؤشر الفأرة فوق العنصر."
+    },
+    "en": {
+      "q": "When are the styles inside button:hover applied?",
+      "options": [
+        "When the page first loads",
+        "After deleting the button",
+        "When hovering the mouse over it",
+        "When typing inside an input"
+      ],
+      "explain": "The :hover pseudo-class activates when the user hovers the mouse over the element."
+    },
+    "answer": 2
+  },
+  {
+    "id": 41,
+    "unit": 3,
+    "lesson": "Lesson 10",
+    "codeLang": "CSS",
+    "code": "button:active {\n  scale: 0.9;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "متى يتفعل التنسيق المكتوب داخل button:active؟",
+      "options": [
+        "قبل اقتراب الماوس من الزر",
+        "أثناء الضغط على الزر بالماوس",
+        "عند إغلاق المتصفح تماماً",
+        "عند تمرير الصفحة للأسفل"
+      ],
+      "explain": "الحالة :active تتفعل في اللحظة التي يضغط فيها المستخدم على الزر."
+    },
+    "en": {
+      "q": "When does the button:active style take effect?",
+      "options": [
+        "Before moving the mouse near it",
+        "While pressing down on the button",
+        "When closing the browser window",
+        "When scrolling down the page"
+      ],
+      "explain": ":active applies at the moment the user clicks and holds down on the button."
+    },
+    "answer": 1
+  },
+  {
+    "id": 42,
+    "unit": 3,
+    "lesson": "Lesson 10",
+    "codeLang": "CSS",
+    "code": "input:focus {\n  scale: 1.03;\n  border-color: gold;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "متى تتفعل الحالة input:focus في حقول الإدخال؟",
+      "options": [
+        "عند إخفاء الحقل من الصفحة",
+        "عند الوقوف على زر آخر",
+        "عند تغيير حجم نافذة المتصفح",
+        "عند الضغط داخل الحقل للكتابة فيه"
+      ],
+      "explain": "الحالة :focus تتفعل عندما يصبح حقل الإدخال نشطاً ومحدداً للكتابة."
+    },
+    "en": {
+      "q": "When does the input:focus pseudo-class activate on an input field?",
+      "options": [
+        "When hiding the input field",
+        "When hovering another button",
+        "When resizing the browser window",
+        "When clicking inside it to type"
+      ],
+      "explain": ":focus activates when the input field is selected and ready for typing."
+    },
+    "answer": 3
+  },
+  {
+    "id": 43,
+    "unit": 3,
+    "lesson": "Lesson 10",
+    "codeLang": "CSS",
+    "code": "button {\n  transition: 0.3s;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية transition: 0.3s; في CSS؟",
+      "options": [
+        "جعل تغيّر التنسيق ناعماً وتدريجياً",
+        "تغيير لون الزر تلقائياً",
+        "تأخير فتح الصفحة 3 ثوانٍ",
+        "تدوير العنصر بشكل مستمر"
+      ],
+      "explain": "الخاصية transition تجعل الانتقال بين الحالات (مثل hover) سلساً خلال المدة المحددة."
+    },
+    "en": {
+      "q": "What is the purpose of transition: 0.3s; in CSS?",
+      "options": [
+        "Makes style changes smooth over time",
+        "Changes button color automatically",
+        "Delays page load by 3 seconds",
+        "Rotates the element continuously"
+      ],
+      "explain": "transition animates property changes smoothly over the specified duration."
+    },
+    "answer": 0
+  },
+  {
+    "id": 44,
+    "unit": 3,
+    "lesson": "Lesson 10",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل الخاصية cursor: pointer; عند الوقوف على زر؟",
+      "options": [
+        "تخفي مؤشر الماوس تماماً",
+        "تكبّر حجم الزر للضعف",
+        "تحوّل شكل المؤشر إلى يد",
+        "تغيّر لون خلفية الزر"
+      ],
+      "explain": "cursor: pointer; تحوّل مؤشر الفأرة إلى شكل اليد للدلالة على إمكانية الضغط."
+    },
+    "en": {
+      "q": "What does cursor: pointer; do when hovering over a button?",
+      "options": [
+        "Hides the mouse cursor completely",
+        "Doubles the button size",
+        "Changes the cursor to a hand icon",
+        "Changes the button background color"
+      ],
+      "explain": "cursor: pointer; displays a hand pointer indicating the element is clickable."
+    },
+    "answer": 2
+  },
+  {
+    "id": 45,
+    "unit": 3,
+    "lesson": "Lesson 11",
+    "codeLang": "CSS",
+    "code": "div:hover {\n  rotate: 360deg;\n  scale: 0.7;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل الخاصية rotate: 360deg; للعنصر؟",
+      "options": [
+        "تصغّر حجم العنصر للنصف",
+        "تدوّر العنصر دورة كاملة",
+        "تحرّك العنصر إلى اليمين",
+        "تغيّر شفافية العنصر"
+      ],
+      "explain": "الخاصية rotate: 360deg; تقوم بتدوير العنصر 360 درجة (دورة كاملة)."
+    },
+    "en": {
+      "q": "What does rotate: 360deg; do to an element?",
+      "options": [
+        "Shrinks the element by half",
+        "Rotates the element a full turn",
+        "Moves the element to the right",
+        "Changes the element opacity"
+      ],
+      "explain": "rotate: 360deg; spins the element through a full 360-degree rotation."
+    },
+    "answer": 1
+  },
+  {
+    "id": 46,
+    "unit": 3,
+    "lesson": "Lesson 11",
+    "codeLang": "CSS",
+    "code": "div::first-letter {\n  font-size: 30px;\n  color: blue;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "على ماذا يُطبَّق التنسيق عند استخدام ::first-letter؟",
+      "options": [
+        "الحرف الأول فقط من النص",
+        "السطر الأول بالكامل",
+        "الكلمة الأخيرة في الفقرة",
+        "جميع الحروف الكبيرة فقط"
+      ],
+      "explain": "::first-letter يستهدف الحرف الأول فقط داخل العنصر لتنسيقه بشكل مميز."
+    },
+    "en": {
+      "q": "What does the ::first-letter pseudo-element style?",
+      "options": [
+        "Only the very first letter",
+        "The entire first line",
+        "The last word in the paragraph",
+        "All uppercase letters only"
+      ],
+      "explain": "::first-letter styles only the first character of the element's text."
+    },
+    "answer": 0
+  },
+  {
+    "id": 47,
+    "unit": 3,
+    "lesson": "Lesson 11",
+    "codeLang": "CSS",
+    "code": "div::selection {\n  color: white;\n  background-color: darkcyan;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "متى يظهر تأثير العنصر الوهمي ::selection؟",
+      "options": [
+        "عند الوقوف بالماوس على النص",
+        "عند طباعة الصفحة على الورق",
+        "عند فتح الصفحة لأول مرة",
+        "عند تظليل النص بالماوس"
+      ],
+      "explain": "::selection يتحكم في لون النص والخلفية عندما يقوم المستخدم بتحديده (تظليله)."
+    },
+    "en": {
+      "q": "When does the ::selection pseudo-element take effect?",
+      "options": [
+        "When hovering over the text",
+        "When printing the web page",
+        "When opening the page initially",
+        "When highlighting text with mouse"
+      ],
+      "explain": "::selection styles the portion of text highlighted by the user."
+    },
+    "answer": 3
+  },
+  {
+    "id": 48,
+    "unit": 3,
+    "lesson": "Lesson 12",
+    "codeLang": "CSS",
+    "code": "div::before {\n  content: '';\n  height: 40px;\n  background-color: red;\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "ما الخاصية الأساسية التي يجب كتابتها لكي يظهر ::before أو ::after؟",
+      "options": [
+        "text",
+        "value",
+        "content",
+        "display"
+      ],
+      "explain": "لا يظهر ::before أو ::after في الصفحة إلا بوجود خاصية content حتى لو كانت فارغة ''."
+    },
+    "en": {
+      "q": "Which required property must be included for ::before or ::after to appear?",
+      "options": [
+        "text",
+        "value",
+        "content",
+        "display"
+      ],
+      "explain": "::before and ::after require the content property (even if empty '') to render."
+    },
+    "answer": 2
+  },
+  {
+    "id": 49,
+    "unit": 3,
+    "lesson": "Lesson 13",
+    "codeLang": "CSS",
+    "code": "button:hover {\n  text-shadow: 0 1px 2px rgb(4, 108, 103);\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية text-shadow في CSS؟",
+      "options": [
+        "تضيف ظلاً للصندوق الخارجي",
+        "تضيف ظلاً للنص",
+        "تضيف خطاً فوق النص",
+        "تغيّر المسافة بين السطور"
+      ],
+      "explain": "الخاصية text-shadow تضيف ظلاً للحروف والنصوص."
+    },
+    "en": {
+      "q": "What does the text-shadow property do in CSS?",
+      "options": [
+        "Adds a shadow to the box",
+        "Adds a shadow to text",
+        "Adds a line above text",
+        "Changes line spacing"
+      ],
+      "explain": "text-shadow applies a shadow effect directly to text characters."
+    },
+    "answer": 1
+  },
+  {
+    "id": 50,
+    "unit": 3,
+    "lesson": "Lesson 13",
+    "codeLang": "CSS",
+    "code": "div {\n  box-shadow: 0 0 0 3px green inset;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل الكلمة inset عند إضافتها إلى خاصية box-shadow؟",
+      "options": [
+        "تجعل الظل داخل العنصر",
+        "تحذف الظل من العنصر",
+        "تجعله يظهر خارج الصفحة",
+        "تضاعف حجم النص تلقائياً"
+      ],
+      "explain": "الكلمة inset تحوّل ظل الصندوق من ظل خارجي إلى ظل داخلي داخل حدود العنصر."
+    },
+    "en": {
+      "q": "What does the inset keyword do when added to box-shadow?",
+      "options": [
+        "Places the shadow inside the box",
+        "Removes the shadow completely",
+        "Moves the shadow off-screen",
+        "Doubles the text size"
+      ],
+      "explain": "inset switches box-shadow from an outer shadow to an inner shadow."
+    },
+    "answer": 0
+  },
+  {
+    "id": 51,
+    "unit": 3,
+    "lesson": "Lesson 14",
+    "codeLang": "CSS",
+    "code": "#a {\n  background-color: orangered;\n  z-index: 2;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما الرمز المستخدم في CSS لاستهداف عنصر عن طريق الـ id الخاص به؟",
+      "options": [
+        "النقطة (.)",
+        "النجمة (*)",
+        "الشرطة (-)",
+        "الشباك (#)"
+      ],
+      "explain": "نستخدم رمز الشباك (#) قبل اسم الـ id مثل #a و #b و #c."
+    },
+    "en": {
+      "q": "Which symbol is used in CSS to select an element by its id?",
+      "options": [
+        "Dot (.)",
+        "Star (*)",
+        "Dash (-)",
+        "Hash (#)"
+      ],
+      "explain": "The hash symbol (#) selects an element by its unique id, like #a."
+    },
+    "answer": 3
+  },
+  {
+    "id": 52,
+    "unit": 3,
+    "lesson": "Lesson 14",
+    "codeLang": "CSS",
+    "code": "#a { z-index: 2; }\n#b { z-index: -1; }\n#c { z-index: 0; }",
+    "codeOptions": false,
+    "ar": {
+      "q": "في الكود السابق، أي عنصر سيظهر في المقدمة فوق باقي العناصر؟",
+      "options": [
+        "#b",
+        "#a",
+        "كلها بنفس المستوى",
+        "#c"
+      ],
+      "explain": "العنصر الذي يملك أكبر قيمة z-index (وهو #a بقيمة 2) يظهر في الأعلى فوق الباقي."
+    },
+    "en": {
+      "q": "In the code above, which element appears in front on top of the others?",
+      "options": [
+        "#b",
+        "#a",
+        "All at the same level",
+        "#c"
+      ],
+      "explain": "The element with the highest z-index (#a with 2) stacks on top."
+    },
+    "answer": 1
+  },
+  {
+    "id": 53,
+    "unit": 3,
+    "lesson": "Lesson 14",
+    "codeLang": "CSS",
+    "code": "#a {\n  /* display: none; */\n  visibility: hidden;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما الفرق بين visibility: hidden; و display: none;؟",
+      "options": [
+        "الاثنان يحذفان مكان العنصر من الصفحة",
+        "display: none تُخفي العنصر وتترك مكانه محجوزاً",
+        "visibility: hidden تُخفي العنصر وتترك مكانه محجوزاً",
+        "visibility: hidden تغيّر لون العنصر للأبيض"
+      ],
+      "explain": "visibility: hidden تُخفي العنصر مع بقاء مساحته فارغة، بينما display: none تزيله هو ومساحته."
+    },
+    "en": {
+      "q": "What is the difference between visibility: hidden; and display: none;?",
+      "options": [
+        "Both remove the element's space completely",
+        "display: none hides it but keeps its space",
+        "visibility: hidden hides it but keeps its space",
+        "visibility: hidden just turns the box white"
+      ],
+      "explain": "visibility: hidden hides the element while keeping its layout space; display: none removes it."
+    },
+    "answer": 2
+  },
+  {
+    "id": 54,
+    "unit": 4,
+    "lesson": "Lesson 16",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: flex;\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "ما القيمة التي نكتبها في خاصية display لتفعيل نظام Flexbox؟",
+      "options": [
+        "flex",
+        "block",
+        "inline",
+        "table"
+      ],
+      "explain": "كتابة display: flex; على العنصر الأب تفعّل نظام Flexbox لترتيب الأبناء."
+    },
+    "en": {
+      "q": "Which value of the display property activates Flexbox?",
+      "options": [
+        "flex",
+        "block",
+        "inline",
+        "table"
+      ],
+      "explain": "Setting display: flex; on a container enables Flexbox layout."
+    },
+    "answer": 0
+  },
+  {
+    "id": 55,
+    "unit": 4,
+    "lesson": "Lesson 16",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: flex;\n  flex-direction: column;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "كيف ترتب الخاصية flex-direction: column; العناصر داخل الـ Flexbox؟",
+      "options": [
+        "بجانب بعضها أفقياً",
+        "بشكل قطري مائل",
+        "فوق بعضها في نفس النقطة",
+        "تحت بعضها رأسياً"
+      ],
+      "explain": "القيمة column ترتب عناصر الـ Flexbox في عمود رأسي من الأعلى للأسفل."
+    },
+    "en": {
+      "q": "How does flex-direction: column; arrange items inside a flex container?",
+      "options": [
+        "Side by side horizontally",
+        "In a diagonal line",
+        "Layered on the same spot",
+        "Stacked vertically top to bottom"
+      ],
+      "explain": "flex-direction: column; stacks flex items vertically."
+    },
+    "answer": 3
+  },
+  {
+    "id": 56,
+    "unit": 4,
+    "lesson": "Lesson 16",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: flex;\n  flex-wrap: wrap;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية flex-wrap: wrap; في Flexbox؟",
+      "options": [
+        "تخفي العناصر الزائدة عن العرض",
+        "تسمح للعناصر بالنزول لسطر جديد",
+        "تجمع كل العناصر في عنصر واحد",
+        "تقلب ترتيب العناصر بالعكس"
+      ],
+      "explain": "flex-wrap: wrap; تسمح للعناصر بالانتقال إلى سطر جديد إذا ضاق عرض الحاوية."
+    },
+    "en": {
+      "q": "What does flex-wrap: wrap; do in a Flexbox container?",
+      "options": [
+        "Hides overflowing items",
+        "Allows items to wrap to a new line",
+        "Merges all items into one",
+        "Reverses the item order"
+      ],
+      "explain": "flex-wrap: wrap; lets flex items wrap onto multiple lines when needed."
+    },
+    "answer": 1
+  },
+  {
+    "id": 57,
+    "unit": 4,
+    "lesson": "Lesson 16",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: flex;\n  justify-content: space-evenly;\n  align-items: center;\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "أي خاصية في Flexbox تتحكم في محاذاة العناصر على المحور الرئيسي (أفقياً في الوضع الافتراضي)؟",
+      "options": [
+        "flex-wrap",
+        "align-items",
+        "justify-content",
+        "flex-basis"
+      ],
+      "explain": "justify-content تتحكم في توزيع ومحاذاة العناصر على المحور الرئيسي."
+    },
+    "en": {
+      "q": "Which Flexbox property aligns items along the main axis (horizontally by default)?",
+      "options": [
+        "flex-wrap",
+        "align-items",
+        "justify-content",
+        "flex-basis"
+      ],
+      "explain": "justify-content aligns and distributes items along the main axis."
+    },
+    "answer": 2
+  },
+  {
+    "id": 58,
+    "unit": 4,
+    "lesson": "Lesson 17",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: flex;\n  gap: 5px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية gap: 5px; داخل Flexbox أو Grid؟",
+      "options": [
+        "تضيف مسافة فاصلة بين العناصر",
+        "تضيف إطاراً حول الحاوية",
+        "تكبّر حجم الخط 5 بكسل",
+        "تحذف الفراغات من الصفحة"
+      ],
+      "explain": "الخاصية gap تضيف فراغاً منتظماً بين العناصر داخل الـ Flex أو الـ Grid."
+    },
+    "en": {
+      "q": "What does gap: 5px; do inside a Flexbox or Grid container?",
+      "options": [
+        "Adds spacing between the items",
+        "Adds a border around container",
+        "Increases font size by 5px",
+        "Removes all page whitespace"
+      ],
+      "explain": "gap sets the spacing between items inside a Flex or Grid container."
+    },
+    "answer": 0
+  },
+  {
+    "id": 59,
+    "unit": 4,
+    "lesson": "Lesson 17",
+    "codeLang": "CSS",
+    "code": ".a { flex-grow: 1; }\n.b { flex-grow: 1; }",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية flex-grow في عناصر Flexbox؟",
+      "options": [
+        "مقدار انكماش العنصر عند الضيق",
+        "قدرة العنصر على التمدد لملء الفراغ",
+        "لون خلفية العنصر عند التمرير",
+        "عدد الأسطر داخل العنصر"
+      ],
+      "explain": "flex-grow تحدد نسبة تمدد العنصر ليأخذ المساحة الفارغة المتاحة داخل الحاوية."
+    },
+    "en": {
+      "q": "What does the flex-grow property control on a flex item?",
+      "options": [
+        "How much an item shrinks",
+        "How much an item grows to fill space",
+        "Background color on hover",
+        "Number of lines inside item"
+      ],
+      "explain": "flex-grow defines how much a flex item expands to fill available space."
+    },
+    "answer": 1
+  },
+  {
+    "id": 60,
+    "unit": 4,
+    "lesson": "Lesson 17",
+    "codeLang": "CSS",
+    "code": ".c {\n  flex-shrink: 2;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية flex-shrink في عناصر Flexbox؟",
+      "options": [
+        "تمدد العنصر لملء المساحة",
+        "تغيير ترتيب ظهور العنصر",
+        "تحديد ارتفاع العنصر الثابت",
+        "مقدار انكماش العنصر عند ضيق المساحة"
+      ],
+      "explain": "flex-shrink تحدد مقدار انكماش العنصر عندما يكون عرض الحاوية أصغر من مجموع العناصر."
+    },
+    "en": {
+      "q": "What does the flex-shrink property control on a flex item?",
+      "options": [
+        "Expanding to fill extra space",
+        "Changing the visual order",
+        "Setting a fixed item height",
+        "How much it shrinks when tight"
+      ],
+      "explain": "flex-shrink controls how much a flex item shrinks when space is limited."
+    },
+    "answer": 3
+  },
+  {
+    "id": 61,
+    "unit": 4,
+    "lesson": "Lesson 18",
+    "codeLang": "CSS",
+    "code": ".container {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr) 100px;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "كم عدد الأعمدة التي ينشئها السطر grid-template-columns: repeat(2, 1fr) 100px;؟",
+      "options": [
+        "4 أعمدة",
+        "عمودان فقط",
+        "3 أعمدة",
+        "عمود واحد"
+      ],
+      "explain": "repeat(2, 1fr) تنشئ عمودين، ومع 100px يصبح المجموع 3 أعمدة."
+    },
+    "en": {
+      "q": "How many columns does grid-template-columns: repeat(2, 1fr) 100px; create?",
+      "options": [
+        "4 columns",
+        "2 columns only",
+        "3 columns",
+        "1 column"
+      ],
+      "explain": "repeat(2, 1fr) creates 2 columns plus the 100px column = 3 columns total."
+    },
+    "answer": 2
+  },
+  {
+    "id": 62,
+    "unit": 4,
+    "lesson": "Lesson 18",
+    "codeLang": null,
+    "code": null,
+    "codeOptions": true,
+    "ar": {
+      "q": "ما الخاصية المستخدمة لتحديد ارتفاع صفوف الشبكة في CSS Grid؟",
+      "options": [
+        "grid-template-rows",
+        "grid-template-columns",
+        "flex-direction",
+        "row-height"
+      ],
+      "explain": "grid-template-rows تحدد عدد وارتفاع الصفوف، بينما grid-template-columns للأعمدة."
+    },
+    "en": {
+      "q": "Which property defines the height of rows in CSS Grid?",
+      "options": [
+        "grid-template-rows",
+        "grid-template-columns",
+        "flex-direction",
+        "row-height"
+      ],
+      "explain": "grid-template-rows defines the number and sizes of rows in a grid."
+    },
+    "answer": 0
+  },
+  {
+    "id": 63,
+    "unit": 4,
+    "lesson": "Lesson 19",
+    "codeLang": "CSS",
+    "code": "table {\n  border-spacing: 5px;\n  width: 100%;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية border-spacing: 5px; في تنسيق الجداول؟",
+      "options": [
+        "تحذف حدود الجدول تماماً",
+        "تحدد المسافة بين خلايا الجدول",
+        "تغيّر لون خلايا الجدول",
+        "تضاعف عدد صفوف الجدول"
+      ],
+      "explain": "border-spacing تضبط المسافة الفاصلة بين حدود الخلايا المتجاورة في الجدول."
+    },
+    "en": {
+      "q": "What does border-spacing: 5px; do when styling a table?",
+      "options": [
+        "Removes all table borders",
+        "Sets spacing between table cells",
+        "Changes table cell colors",
+        "Doubles the number of rows"
+      ],
+      "explain": "border-spacing sets the distance between the borders of adjacent cells."
+    },
+    "answer": 1
+  },
+  {
+    "id": 64,
+    "unit": 4,
+    "lesson": "Lesson 19",
+    "codeLang": "CSS",
+    "code": "table {\n  border-collapse: collapse;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل الخاصية border-collapse: collapse; للجدول؟",
+      "options": [
+        "تخفي الجدول من الصفحة",
+        "تزيد المسافة بين الخلايا",
+        "تدوّر زوايا الجدول",
+        "تدمج حدود الخلايا في خط واحد"
+      ],
+      "explain": "border-collapse: collapse; تدمج الحدود المزدوجة بين الخلايا لتصبح حداً واحداً مرتباً."
+    },
+    "en": {
+      "q": "What does border-collapse: collapse; do to an HTML table?",
+      "options": [
+        "Hides the table from view",
+        "Increases space between cells",
+        "Rounds the table corners",
+        "Merges cell borders into one line"
+      ],
+      "explain": "border-collapse: collapse; merges adjacent cell borders into a single border."
+    },
+    "answer": 3
+  },
+  {
+    "id": 65,
+    "unit": 4,
+    "lesson": "Lesson 21",
+    "codeLang": "CSS",
+    "code": "@keyframes x {\n  0% { translate: 0 0; }\n  50% { translate: 200px 0; }\n  100% { translate: 0 0; }\n}",
+    "codeOptions": true,
+    "ar": {
+      "q": "ما القاعدة المستخدمة لتعريف خطوات الحركة (Animation) في CSS؟",
+      "options": [
+        "@keyframes",
+        "@import",
+        "@media",
+        "@animate"
+      ],
+      "explain": "نستخدم القاعدة @keyframes لتحديد مراحل الحركة من 0% إلى 100% أو من from إلى to."
+    },
+    "en": {
+      "q": "Which CSS rule is used to define the steps of an animation?",
+      "options": [
+        "@keyframes",
+        "@import",
+        "@media",
+        "@animate"
+      ],
+      "explain": "@keyframes defines the stages of a CSS animation using percentages or from/to."
+    },
+    "answer": 0
+  },
+  {
+    "id": 66,
+    "unit": 4,
+    "lesson": "Lesson 21",
+    "codeLang": "CSS",
+    "code": "div {\n  animation-name: x;\n  animation-duration: 4s;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية animation-duration: 4s;؟",
+      "options": [
+        "عدد مرات تكرار الحركة",
+        "اسم الحركة المراد تشغيلها",
+        "مدة استمرار الحركة (4 ثوانٍ)",
+        "اتجاه بداية الحركة"
+      ],
+      "explain": "animation-duration تحدد الزمن الذي تستغرقه دورة واحدة كاملة من الحركة."
+    },
+    "en": {
+      "q": "What does animation-duration: 4s; specify?",
+      "options": [
+        "How many times it repeats",
+        "The name of the animation",
+        "How long one cycle lasts (4s)",
+        "The starting direction"
+      ],
+      "explain": "animation-duration sets the time it takes for one animation cycle to finish."
+    },
+    "answer": 2
+  },
+  {
+    "id": 67,
+    "unit": 4,
+    "lesson": "Lesson 21",
+    "codeLang": "CSS",
+    "code": "div {\n  animation-iteration-count: infinite;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل القيمة infinite في الخاصية animation-iteration-count؟",
+      "options": [
+        "توقف الحركة فوراً",
+        "تكرر الحركة إلى ما لا نهاية",
+        "تشغّل الحركة مرة واحدة فقط",
+        "تبطئ سرعة الحركة للنصف"
+      ],
+      "explain": "القيمة infinite تجعل الحركة تتكرر باستمرار دون توقف."
+    },
+    "en": {
+      "q": "What does the value infinite do in animation-iteration-count?",
+      "options": [
+        "Stops the animation immediately",
+        "Repeats the animation forever",
+        "Plays the animation once only",
+        "Slows the animation by half"
+      ],
+      "explain": "infinite causes the animation to repeat continuously forever."
+    },
+    "answer": 1
+  },
+  {
+    "id": 68,
+    "unit": 4,
+    "lesson": "Projects",
+    "codeLang": "CSS",
+    "code": "* {\n  margin: 0;\n  padding: 0;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "على ماذا يُطبَّق الرمز * (النجمة) في ملف portfolio.css و login_page.css؟",
+      "options": [
+        "العناوين الرئيسية فقط",
+        "الأزرار والروابط فقط",
+        "الصور داخل الصفحة فقط",
+        "جميع العناصر في الصفحة"
+      ],
+      "explain": "المحدد العام (*) يطبق التنسيق على كل العناصر الموجودة في صفحة HTML."
+    },
+    "en": {
+      "q": "What does the * (asterisk) selector target in portfolio.css and login_page.css?",
+      "options": [
+        "Main headings only",
+        "Buttons and links only",
+        "Images on the page only",
+        "All elements on the page"
+      ],
+      "explain": "The universal selector (*) applies styles to every element on the page."
+    },
+    "answer": 3
+  },
+  {
+    "id": 69,
+    "unit": 4,
+    "lesson": "Projects",
+    "codeLang": "CSS",
+    "code": "nav ul {\n  list-style: none;\n  display: flex;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ما وظيفة الخاصية list-style: none; المطبقة على <ul> في portfolio.css؟",
+      "options": [
+        "تحوّل القائمة إلى جدول بيانات",
+        "تخفي عناصر القائمة بالكامل",
+        "تزيل النقاط الافتراضية من القائمة",
+        "تضيف أرقاماً بجانب العناصر"
+      ],
+      "explain": "list-style: none; تزيل النقاط أو الأرقام الافتراضية التي تظهر بجانب عناصر القائمة."
+    },
+    "en": {
+      "q": "What does list-style: none; do when applied to <ul> in portfolio.css?",
+      "options": [
+        "Converts the list into a table",
+        "Hides all list items completely",
+        "Removes default list bullets",
+        "Adds numbers next to items"
+      ],
+      "explain": "list-style: none; removes the default bullet points from list items."
+    },
+    "answer": 2
+  },
+  {
+    "id": 70,
+    "unit": 4,
+    "lesson": "Projects",
+    "codeLang": "CSS",
+    "code": ".container {\n  width: fit-content;\n  margin: 30px auto;\n}",
+    "codeOptions": false,
+    "ar": {
+      "q": "ماذا تفعل القيمة auto في السطر margin: 30px auto; في login_page.css؟",
+      "options": [
+        "تلصق العنصر بيسار الشاشة",
+        "تزيل الهوامش من الأعلى والأسفل",
+        "تجعل العنصر يملأ الشاشة كلها",
+        "توسّط العنصر أفقياً في الصفحة"
+      ],
+      "explain": "إعطاء margin أفقياً القيمة auto يقوم بتوسيط العنصر أفقياً في منتصف الصفحة."
+    },
+    "en": {
+      "q": "What does the auto value do in margin: 30px auto; in login_page.css?",
+      "options": [
+        "Pins the box to the left edge",
+        "Removes top and bottom margins",
+        "Stretches the box full width",
+        "Centers the box horizontally"
+      ],
+      "explain": "Setting horizontal margins to auto centers a sized block element horizontally."
+    },
+    "answer": 3
+  }
+];
+
+      let state = {
+        lang: "ar",
+        screen: "start",
+        studentName: "",
+        currentIndex: 0,
+        selectedOption: null,
+        answers: [],
+        completed: false,
+        filter: "all"
+      };
+
+      const els = {
+        headerTitle: document.getElementById("headerTitle"),
+        langToggleBtn: document.getElementById("langToggleBtn"),
+        startScreen: document.getElementById("startScreen"),
+        quizScreen: document.getElementById("quizScreen"),
+        resultScreen: document.getElementById("resultScreen"),
+        unitPills: document.getElementById("unitPills"),
+        startHeading: document.getElementById("startHeading"),
+        startSubtitle: document.getElementById("startSubtitle"),
+        rulesTitle: document.getElementById("rulesTitle"),
+        rulesList: document.getElementById("rulesList"),
+        nameLabel: document.getElementById("nameLabel"),
+        studentNameInput: document.getElementById("studentNameInput"),
+        nameError: document.getElementById("nameError"),
+        startBtn: document.getElementById("startBtn"),
+        questionCounter: document.getElementById("questionCounter"),
+        lessonBadge: document.getElementById("lessonBadge"),
+        progressFill: document.getElementById("progressFill"),
+        questionText: document.getElementById("questionText"),
+        codeWrapper: document.getElementById("codeWrapper"),
+        codeLangLabel: document.getElementById("codeLangLabel"),
+        codeBlock: document.getElementById("codeBlock"),
+        optionsGrid: document.getElementById("optionsGrid"),
+        nextBtn: document.getElementById("nextBtn"),
+        quizFooterNote: document.getElementById("quizFooterNote"),
+        lockBanner: document.getElementById("lockBanner"),
+        resultStudentName: document.getElementById("resultStudentName"),
+        resultScoreText: document.getElementById("resultScoreText"),
+        resultPercentText: document.getElementById("resultPercentText"),
+        resultGradePill: document.getElementById("resultGradePill"),
+        unitStats: document.getElementById("unitStats"),
+        filterAll: document.getElementById("filterAll"),
+        filterCorrect: document.getElementById("filterCorrect"),
+        filterWrong: document.getElementById("filterWrong"),
+        reviewList: document.getElementById("reviewList")
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.lang === "ar" || parsed.lang === "en") state.lang = parsed.lang;
+            if (typeof parsed.studentName === "string") state.studentName = parsed.studentName;
+            if (Array.isArray(parsed.answers)) state.answers = parsed.answers;
+            if (parsed.completed) {
+              state.completed = true;
+              state.screen = "result";
+            } else if (state.studentName && state.answers.length < QUESTIONS.length && parsed.inProgress) {
+              state.screen = "quiz";
+              state.currentIndex = state.answers.length;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              lang: state.lang,
+              studentName: state.studentName,
+              answers: state.answers,
+              completed: state.completed,
+              inProgress: state.screen === "quiz"
+            })
+          );
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatOptionContent(text, isCode) {
+        const safe = escapeHtml(text);
+        return isCode ? `<code>${safe}</code>` : safe;
+      }
+
+      function applyLanguageChrome() {
+        const t = UI_TEXT[state.lang];
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+        document.title = t.pageTitle;
+        els.headerTitle.textContent = t.headerTitle;
+        els.langToggleBtn.textContent = t.langToggle;
+      }
+
+      function renderStartScreen() {
+        const t = UI_TEXT[state.lang];
+        els.unitPills.innerHTML = t.pills
+          .map((p) => `<span class="pill">${escapeHtml(p)}</span>`)
+          .join("");
+        els.startHeading.textContent = t.startHeading;
+        els.startSubtitle.textContent = t.startSubtitle;
+        els.rulesTitle.textContent = t.rulesTitle;
+        els.rulesList.innerHTML = t.rules
+          .map((r) => `<li><span class="rule-dot">&bull;</span><span>${escapeHtml(r)}</span></li>`)
+          .join("");
+        els.nameLabel.textContent = t.nameLabel;
+        els.studentNameInput.placeholder = t.namePlaceholder;
+        if (state.studentName && !els.studentNameInput.value) {
+          els.studentNameInput.value = state.studentName;
+        }
+        els.startBtn.textContent = t.startBtn;
+      }
+
+      function renderQuizScreen() {
+        const t = UI_TEXT[state.lang];
+        const qObj = QUESTIONS[state.currentIndex];
+        const qLang = qObj[state.lang];
+
+        els.questionCounter.textContent = t.questionOf(state.currentIndex + 1, QUESTIONS.length);
+        els.lessonBadge.textContent = qObj.lesson;
+
+        const progressPct = Math.round(((state.currentIndex + 1) / QUESTIONS.length) * 100);
+        els.progressFill.style.width = `${progressPct}%`;
+
+        els.questionText.textContent = `${state.currentIndex + 1}. ${qLang.q}`;
+
+        if (qObj.code) {
+          els.codeWrapper.classList.remove("hidden");
+          els.codeLangLabel.textContent = qObj.codeLang || "CODE";
+          els.codeBlock.textContent = qObj.code;
+        } else {
+          els.codeWrapper.classList.add("hidden");
+        }
+
+        els.optionsGrid.innerHTML = qLang.options
+          .map((opt, idx) => {
+            const selectedClass = state.selectedOption === idx ? " selected" : "";
+            return `
+              <button type="button" class="option-btn${selectedClass}" data-index="${idx}">
+                <span class="option-letter">${LETTERS[idx]}</span>
+                <span class="option-text">${formatOptionContent(opt, qObj.codeOptions)}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        const isLast = state.currentIndex === QUESTIONS.length - 1;
+        els.nextBtn.textContent = isLast ? t.submitBtn : t.nextBtn;
+        els.nextBtn.disabled = state.selectedOption === null;
+        els.quizFooterNote.textContent = t.quizFooterNote;
+      }
+
+      function renderResultScreen() {
+        const t = UI_TEXT[state.lang];
+        let totalCorrect = 0;
+        const unitCounts = {
+          1: { correct: 0, total: 0 },
+          2: { correct: 0, total: 0 },
+          3: { correct: 0, total: 0 },
+          4: { correct: 0, total: 0 }
+        };
+
+        QUESTIONS.forEach((q, idx) => {
+          const isCorrect = state.answers[idx] === q.answer;
+          if (isCorrect) totalCorrect++;
+          if (unitCounts[q.unit]) {
+            unitCounts[q.unit].total++;
+            if (isCorrect) unitCounts[q.unit].correct++;
+          }
+        });
+
+        const totalWrong = QUESTIONS.length - totalCorrect;
+        const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+        els.lockBanner.textContent = t.lockBanner;
+        els.resultStudentName.textContent = `${t.studentPrefix} ${state.studentName}`;
+        els.resultScoreText.textContent = `${totalCorrect} / ${QUESTIONS.length}`;
+        els.resultPercentText.textContent = t.percentLabel(pct);
+
+        let gradeText = t.grades.review;
+        let gradeClass = "grade-review";
+        if (pct >= 90) {
+          gradeText = t.grades.excellent;
+          gradeClass = "grade-excellent";
+        } else if (pct >= 75) {
+          gradeText = t.grades.veryGood;
+          gradeClass = "grade-good";
+        } else if (pct >= 60) {
+          gradeText = t.grades.good;
+          gradeClass = "grade-good";
+        }
+        els.resultGradePill.textContent = gradeText;
+        els.resultGradePill.className = `grade-pill ${gradeClass}`;
+
+        els.unitStats.innerHTML = [1, 2, 3, 4]
+          .map((u) => {
+            const st = unitCounts[u];
+            return `
+              <div class="stat-box">
+                <div class="stat-title">${escapeHtml(t.unitNames[u])}</div>
+                <div class="stat-value">${st.correct} / ${st.total}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        els.filterAll.textContent = t.filterAll(QUESTIONS.length);
+        els.filterCorrect.textContent = t.filterCorrect(totalCorrect);
+        els.filterWrong.textContent = t.filterWrong(totalWrong);
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === state.filter);
+        });
+
+        const filtered = QUESTIONS.map((q, idx) => ({
+          q,
+          idx,
+          userAns: state.answers[idx],
+          isCorrect: state.answers[idx] === q.answer
+        })).filter((item) => {
+          if (state.filter === "correct") return item.isCorrect;
+          if (state.filter === "wrong") return !item.isCorrect;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          els.reviewList.innerHTML = `<div class="review-item" style="text-align:center;color:#475569;">${escapeHtml(t.noItemsFilter)}</div>`;
+          return;
+        }
+
+        els.reviewList.innerHTML = filtered
+          .map(({ q, idx, userAns, isCorrect }) => {
+            const qLang = q[state.lang];
+            const userText =
+              typeof userAns === "number" && qLang.options[userAns] !== undefined
+                ? `${LETTERS[userAns]} — ${formatOptionContent(qLang.options[userAns], q.codeOptions)}`
+                : "—";
+            const correctText = `${LETTERS[q.answer]} — ${formatOptionContent(qLang.options[q.answer], q.codeOptions)}`;
+
+            const codeHtml = q.code
+              ? `<div class="code-wrapper" style="margin:10px 0;"><div class="code-header">${escapeHtml(q.codeLang || "CODE")}</div><pre class="code-block">${escapeHtml(q.code)}</pre></div>`
+              : "";
+
+            return `
+              <article class="review-item ${isCorrect ? "is-correct" : "is-wrong"}">
+                <div class="review-head">
+                  <span class="lesson-badge">${escapeHtml(q.lesson)}</span>
+                  <span class="review-status ${isCorrect ? "status-ok" : "status-err"}">
+                    ${escapeHtml(isCorrect ? t.statusCorrect : t.statusWrong)}
+                  </span>
+                </div>
+                <div class="review-q">${idx + 1}. ${escapeHtml(qLang.q)}</div>
+                ${codeHtml}
+                <div class="review-answers">
+                  <div class="ans-row ${isCorrect ? "correct-ans" : "user-wrong"}">
+                    <strong>${escapeHtml(t.yourAnswer)}</strong> ${userText}
+                  </div>
+                  ${
+                    isCorrect
+                      ? ""
+                      : `<div class="ans-row correct-ans"><strong>${escapeHtml(t.correctAnswer)}</strong> ${correctText}</div>`
+                  }
+                </div>
+                <div class="ans-explain">
+                  <strong>${escapeHtml(t.explanationLabel)}</strong> ${escapeHtml(qLang.explain)}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function render() {
+        applyLanguageChrome();
+        els.startScreen.classList.toggle("hidden", state.screen !== "start");
+        els.quizScreen.classList.toggle("hidden", state.screen !== "quiz");
+        els.resultScreen.classList.toggle("hidden", state.screen !== "result");
+
+        if (state.screen === "start") renderStartScreen();
+        else if (state.screen === "quiz") renderQuizScreen();
+        else renderResultScreen();
+      }
+
+      els.langToggleBtn.addEventListener("click", () => {
+        state.lang = state.lang === "ar" ? "en" : "ar";
+        saveState();
+        render();
+      });
+
+      els.studentNameInput.addEventListener("input", () => {
+        if (els.nameError.textContent) els.nameError.textContent = "";
+      });
+
+      els.startBtn.addEventListener("click", () => {
+        const name = els.studentNameInput.value.trim();
+        if (!name) {
+          els.nameError.textContent = UI_TEXT[state.lang].nameRequired;
+          els.studentNameInput.focus();
+          return;
+        }
+        state.studentName = name;
+        state.screen = "quiz";
+        state.currentIndex = 0;
+        state.selectedOption = null;
+        state.answers = [];
+        saveState();
+        render();
+      });
+
+      els.optionsGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-btn");
+        if (!btn) return;
+        const idx = Number(btn.dataset.index);
+        if (Number.isNaN(idx)) return;
+        state.selectedOption = idx;
+        renderQuizScreen();
+      });
+
+      els.nextBtn.addEventListener("click", () => {
+        if (state.selectedOption === null) return;
+        state.answers.push(state.selectedOption);
+        state.selectedOption = null;
+
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+        } else {
+          state.completed = true;
+          state.screen = "result";
+        }
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("filterRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        renderResultScreen();
+      });
+
+      loadSavedState();
+      render();
+    })();
+  </script>
+</body>
+</html>
