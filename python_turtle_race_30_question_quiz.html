@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Turtle Race — 30-Question Quiz</title>
+<style>
+  :root {
+    --bg-deep: #070c18;
+    --bg-mid: #0f172a;
+    --card-bg: rgba(17, 26, 46, 0.88);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.35);
+    --accent-2: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --code-bg: #060a14;
+    --radius: 18px;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background: radial-gradient(circle at 15% 15%, #12263f 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+
+  /* Animated ambient background orbs */
+  .bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.24;
+    animation: floatOrb 18s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 340px; height: 340px; background: #10b981; top: -80px; left: -60px; animation-duration: 16s; }
+  .orb-2 { width: 300px; height: 300px; background: #38bdf8; bottom: -80px; right: -60px; animation-duration: 21s; animation-delay: -5s; }
+  .orb-3 { width: 240px; height: 240px; background: #f59e0b; top: 45%; left: 60%; animation-duration: 24s; animation-delay: -9s; }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(35px, -30px) scale(1.1); }
+    100% { transform: translate(-25px, 25px) scale(0.95); }
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  /* Shared glass card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+  }
+
+  .hidden { display: none !important; }
+
+  /* Keyframes */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85); }
+    70% { transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes turtleBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+  }
+  @keyframes raceLane1 { 0% { left: 4%; } 50% { left: 78%; } 100% { left: 4%; } }
+  @keyframes raceLane2 { 0% { left: 8%; } 50% { left: 83%; } 100% { left: 8%; } }
+  @keyframes raceLane3 { 0% { left: 3%; } 50% { left: 72%; } 100% { left: 3%; } }
+  @keyframes raceLane4 { 0% { left: 6%; } 50% { left: 80%; } 100% { left: 6%; } }
+  @keyframes raceLane5 { 0% { left: 5%; } 50% { left: 76%; } 100% { left: 5%; } }
+
+  .animate-in {
+    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    color: var(--text-main);
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #03150e;
+    box-shadow: 0 8px 22px var(--accent-glow);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.48);
+  }
+
+  .btn-secondary {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: var(--text-main);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: rgba(56, 189, 248, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #1c1102;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+  }
+  .btn-amber:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+  .btn-ghost:hover { color: var(--text-main); background: rgba(148, 163, 184, 0.1); }
+
+  /* ==================== START SCREEN ==================== */
+  .start-card {
+    padding: 30px 26px 28px;
+    overflow: hidden;
+  }
+
+  .race-stage {
+    position: relative;
+    height: 162px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #0b192c 0%, #091322 100%);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .race-lane {
+    position: relative;
+    height: 20%;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    display: flex;
+    align-items: center;
+  }
+  .race-lane:last-child { border-bottom: none; }
+
+  .finish-strip {
+    position: absolute;
+    top: 0;
+    right: 18px;
+    width: 18px;
+    height: 100%;
+    background-image:
+      linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+      linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+      linear-gradient(-45deg, transparent 75%, #f8fafc 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    background-color: #0f172a;
+    border-left: 1px solid rgba(255,255,255,0.25);
+    border-right: 1px solid rgba(255,255,255,0.25);
+    z-index: 2;
+  }
+
+  .start-line {
+    position: absolute;
+    top: 0;
+    left: 26px;
+    width: 3px;
+    height: 100%;
+    background: rgba(16, 185, 129, 0.45);
+    z-index: 1;
+  }
+
+  .racer {
+    position: absolute;
+    width: 34px;
+    height: 24px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  }
+  .racer-1 { animation: raceLane1 9.5s ease-in-out infinite; }
+  .racer-2 { animation: raceLane2 8.2s ease-in-out infinite; }
+  .racer-3 { animation: raceLane3 10.4s ease-in-out infinite; }
+  .racer-4 { animation: raceLane4 8.9s ease-in-out infinite; }
+  .racer-5 { animation: raceLane5 9.1s ease-in-out infinite; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 4vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffffff 0%, #a7f3d0 55%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+    max-width: 680px;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+  .meta-pill.warn {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+  }
+
+  .start-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .input-wrap {
+    flex: 1 1 250px;
+    position: relative;
+  }
+  .text-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(7, 12, 24, 0.78);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .text-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  }
+  .input-error {
+    color: #fca5a5;
+    font-size: 0.84rem;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+
+  .start-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  /* ==================== QUIZ HEADER & TRACK PROGRESS ==================== */
+  .quiz-topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+
+  .topbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .student-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #e2e8f0;
+  }
+  .student-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .topbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-btn {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  /* Animated Turtle Progress Track */
+  .progress-track-wrap {
+    position: relative;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(7, 12, 24, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #059669 0%, #10b981 55%, #38bdf8 100%);
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-turtle {
+    position: absolute;
+    top: 50%;
+    left: 2%;
+    transform: translate(-50%, -50%);
+    transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 26px;
+    height: 18px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .progress-finish {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    z-index: 2;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* Question Navigator Grid */
+  .nav-grid-panel {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 7px;
+  }
+  .nav-pill {
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .nav-pill:hover { border-color: var(--accent-2); color: #fff; }
+  .nav-pill.answered {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #a7f3d0;
+  }
+  .nav-pill.current {
+    background: var(--accent-2);
+    border-color: #7dd3fc;
+    color: #04131e;
+    transform: scale(1.06);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+
+  /* ==================== QUESTION CARD ==================== */
+  .question-card {
+    padding: 24px 22px;
+    margin-bottom: 18px;
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .q-topic {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Code Snippet Block */
+  .code-box {
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 13px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .code-box-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 13px;
+    background: rgba(30, 41, 59, 0.55);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .dots { display: inline-flex; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #10b981; }
+
+  .code-pre {
+    padding: 13px 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    white-space: pre;
+  }
+  .tok-kw { color: #c084fc; font-weight: 600; }
+  .tok-fn { color: #38bdf8; }
+  .tok-str { color: #34d399; }
+  .tok-num { color: #fbbf24; }
+  .tok-bool { color: #fb923c; font-weight: 600; }
+
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .option-btn:hover {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: rgba(30, 41, 59, 0.88);
+    transform: translateX(4px);
+  }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), 0 8px 20px rgba(0, 0, 0, 0.25);
+    transform: translateX(4px);
+  }
+
+  .opt-letter {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .option-btn.selected .opt-letter {
+    background: var(--accent);
+    color: #03150e;
+  }
+
+  .quiz-nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  /* ==================== RESULTS & LOCK SCREEN ==================== */
+  .result-hero {
+    padding: 30px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .lock-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .score-ring-wrap {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 18px;
+    animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .score-ring-svg {
+    width: 168px;
+    height: 168px;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.16);
+    stroke-width: 12;
+  }
+  .ring-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .score-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-pct {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .score-frac {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 22px 0 8px;
+  }
+  .stat-box {
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .stat-val { font-size: 1.35rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  .review-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .filter-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .filter-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.84rem;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-tab.active {
+    background: var(--accent);
+    color: #03150e;
+  }
+
+  .review-item {
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--accent);
+  }
+  .review-item.wrong { border-left-color: var(--danger); }
+
+  .review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .review-badge.ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+  .review-badge.no { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+  .review-answers {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0;
+    font-size: 0.92rem;
+  }
+  .ans-row { padding: 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); }
+  .ans-row.correct-row { border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+  .ans-row.wrong-row { border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+
+  .review-exp {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 10px 13px;
+    border-radius: 10px;
+  }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(6px);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 680px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 24px;
+    animation: popIn 0.24s ease both;
+  }
+  .modal-card.small { max-width: 440px; }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .app-footer {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .start-card, .question-card, .result-hero { padding: 18px 15px; }
+    .race-stage { height: 136px; }
+    .code-pre { font-size: 0.82rem; }
+    .q-text { font-size: 1.02rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="start-screen" class="card start-card animate-in">
+      <div class="race-stage" aria-label="Animated Python Turtle Race">
+        <div class="start-line"></div>
+        <div class="finish-strip"></div>
+        <div class="race-lane"><div class="racer racer-1" data-color="#f97316"></div></div>
+        <div class="race-lane"><div class="racer racer-2" data-color="#ef4444"></div></div>
+        <div class="race-lane"><div class="racer racer-3" data-color="#334155"></div></div>
+        <div class="race-lane"><div class="racer racer-4" data-color="#3b82f6"></div></div>
+        <div class="race-lane"><div class="racer racer-5" data-color="#22c55e"></div></div>
+      </div>
+
+      <div class="hero-badge">🐢 Python Turtle Graphics • Beginner Quiz</div>
+      <h1 class="hero-title">Turtles Race — 30-Question Test</h1>
+      <p class="hero-sub">
+        Test your understanding of the Python Turtle Race program. Each question includes the exact code snippet you need. Review your answers carefully — you only get <strong>one try</strong>!
+      </p>
+
+      <div class="meta-pills">
+        <span class="meta-pill">📝 30 Multiple-Choice Questions</span>
+        <span class="meta-pill">✨ Easy Level</span>
+        <span class="meta-pill warn">🔒 One Try Only</span>
+        <span class="meta-pill">💻 Code Included</span>
+      </div>
+
+      <form id="start-form" class="start-form" novalidate>
+        <div class="input-wrap">
+          <input id="student-name-input" class="text-input" type="text" placeholder="Enter your full name to begin..." autocomplete="name" maxlength="60" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="start-quiz-btn">
+          Start Race Quiz 🚀
+        </button>
+      </form>
+      <div id="name-error" class="input-error" role="alert"></div>
+
+      <div class="start-footer-actions">
+        <button type="button" class="btn btn-secondary mini-btn" id="open-code-start-btn">
+          📄 Preview Full Python Code
+        </button>
+        <button type="button" class="btn btn-ghost mini-btn" id="sound-toggle-start">
+          🔊 Sound: On
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden">
+      <div class="card quiz-topbar">
+        <div class="topbar-row">
+          <div class="student-chip">
+            <span class="student-dot"></span>
+            <span id="display-student-name">Student</span>
+          </div>
+          <div class="topbar-controls">
+            <button type="button" class="btn btn-secondary mini-btn" id="toggle-map-btn">🗺️ Map</button>
+            <button type="button" class="btn btn-secondary mini-btn" id="toggle-view-btn">📋 Full View</button>
+            <button type="button" class="btn btn-secondary mini-btn" id="open-code-quiz-btn">📄 Full Code</button>
+            <button type="button" class="btn btn-ghost mini-btn" id="sound-toggle-quiz">🔊</button>
+          </div>
+        </div>
+
+        <div class="progress-track-wrap" aria-label="Quiz progress">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div id="progress-turtle" class="progress-turtle"></div>
+          <span class="progress-finish" aria-hidden="true">🏁</span>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-label">0 of 30 answered</span>
+          <span id="current-step-label">Question 1 / 30</span>
+        </div>
+      </div>
+
+      <div id="nav-grid-panel" class="card nav-grid-panel hidden">
+        <div id="nav-grid" class="nav-grid"></div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div id="single-nav-footer" class="quiz-nav-footer">
+        <button type="button" class="btn btn-secondary" id="prev-btn">← Previous</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="next-btn">Next →</button>
+          <button type="button" class="btn btn-amber" id="submit-trigger-btn">🏁 Submit Final Test</button>
+        </div>
+      </div>
+
+      <div id="full-submit-footer" class="quiz-nav-footer hidden" style="justify-content:center; margin-top:20px;">
+        <button type="button" class="btn btn-amber" id="submit-full-btn" style="padding:14px 28px; font-size:1.05rem;">
+          🏁 Submit Final Test (One Try Only)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT / LOCKED SCREEN ==================== -->
+    <section id="result-screen" class="hidden">
+      <div class="card result-hero animate-in">
+        <div class="lock-banner">🔒 Attempt Locked • One Try Completed</div>
+        <h2 id="result-heading" style="font-size:1.65rem; font-weight:800; margin-bottom:6px;">Great Job!</h2>
+        <p id="result-subtitle" style="color:var(--text-muted); margin-bottom:20px;"></p>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 160 160">
+            <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+            <circle id="ring-fg" class="ring-fg" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="score-ring-center">
+            <span id="score-pct" class="score-pct">0%</span>
+            <span id="score-frac" class="score-frac">0 / 30</span>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <div id="stat-correct" class="stat-val" style="color:#34d399;">0</div>
+            <div class="stat-lbl">Correct Answers</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-wrong" class="stat-val" style="color:#f87171;">0</div>
+            <div class="stat-lbl">Mistakes</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-grade" class="stat-val" style="color:#38bdf8;">-</div>
+            <div class="stat-lbl">Grade</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-controls">
+        <h3 style="font-size:1.15rem; font-weight:800;">Answer Review & Explanations</h3>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all">All (30)</button>
+          <button type="button" class="filter-tab" data-filter="wrong">Mistakes</button>
+          <button type="button" class="filter-tab" data-filter="correct">Correct</button>
+        </div>
+      </div>
+
+      <div id="review-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Python Turtle Race Assessment • Offline Ready</span>
+      <button type="button" class="btn btn-ghost mini-btn" id="instructor-unlock-open-btn">🔑 Instructor Unlock</button>
+    </footer>
+  </div>
+
+  <!-- ==================== FULL CODE MODAL ==================== -->
+  <div id="code-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <div class="card modal-card">
+      <div class="modal-head">
+        <h3 id="code-modal-title" class="modal-title">🐢 Full Python Turtle Race Code</h3>
+        <button type="button" class="btn btn-secondary mini-btn" id="close-code-modal-btn">Close ✕</button>
+      </div>
+      <div class="code-box" style="margin-bottom:0;">
+        <div class="code-box-bar">
+          <span class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+          <span>turtles_race.py</span>
+        </div>
+        <pre id="full-code-display" class="code-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="card modal-card small">
+      <div class="modal-head">
+        <h3 id="submit-modal-title" class="modal-title">🏁 Submit Final Test?</h3>
+        <button type="button" class="btn btn-ghost mini-btn" id="cancel-submit-btn">✕</button>
+      </div>
+      <p id="submit-modal-msg" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:10px;"></p>
+      <p style="color:#fcd34d; font-size:0.86rem; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:10px 12px; border-radius:10px;">
+        ⚠️ <strong>One Try Only:</strong> Once you submit, your answers are locked and you cannot retake the test.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="back-to-quiz-btn">Keep Checking</button>
+        <button type="button" class="btn btn-primary" id="confirm-submit-btn">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTRUCTOR UNLOCK MODAL ==================== -->
+  <div id="unlock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
+    <div class="card modal-card small">
+      <div class="modal-head">
+        <h3 id="unlock-modal-title" class="modal-title">🔑 Instructor Unlock</h3>
+        <button type="button" class="btn btn-ghost mini-btn" id="close-unlock-modal-btn">✕</button>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">
+        Enter the instructor passcode to clear the saved attempt and reset the quiz for a new student.
+      </p>
+      <form id="unlock-form" novalidate>
+        <input id="unlock-passcode-input" class="text-input" type="password" placeholder="Enter passcode..." autocomplete="off">
+        <div id="unlock-error" class="input-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-unlock-btn">Cancel</button>
+          <button type="submit" class="btn btn-amber">Unlock & Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "turtle_race_quiz_v1_lock";
+  const INSTRUCTOR_CODE = "TEACHER";
+
+  const FULL_PYTHON_CODE = `from turtle import *
+from random import randint
+
+f_l_t = Turtle()
+s = Screen()
+f_l_t.speed(0)
+def square():
+    for x in range(4):
+        f_l_t.fd(10)
+        f_l_t.left(90)
+s.tracer(0)
+f_l_t.penup()
+f_l_t.goto(350, 350)        
+for i in range(36):        
+    f_l_t.pendown() 
+    square()
+    f_l_t.fd(10)
+    f_l_t.begin_fill()
+    square()
+    f_l_t.end_fill()
+    f_l_t.bk(10)
+    f_l_t.rt(90)
+    f_l_t.fd(10)
+    f_l_t.lt(90)
+    f_l_t.begin_fill()
+    square()
+    f_l_t.end_fill()  
+    f_l_t.fd(10)
+    square()
+    f_l_t.bk(10)
+    f_l_t.rt(90)
+    f_l_t.fd(10)
+    f_l_t.lt(90)
+s.tracer(1)
+
+y_position = [200, 100, 0, -100, -200]
+colors = ['orange', 'red', 'black', 'blue', 'green']
+turtles = []
+for i in range(5):
+    t = Turtle('turtle')
+    t.penup()
+    t.setx(-370)
+    t.sety(y_position[i])
+    t.fillcolor(colors[i])
+    turtles.append(t)
+user = s.textinput(title='Turtles Race', prompt='Guess the color of the winning turtle')
+race = True
+while race:
+    for i in turtles:
+        i.fd(randint(3, 10))
+        if i.xcor() > 330:
+            wincolor = i.fillcolor()
+            if user == wincolor:
+                t = Turtle()
+                t.hideturtle()
+                t.penup()
+                t.pencolor('green')
+                t.write('🏆 You Won 🏆', font=('algerian', 20, 'bold'), align='center')
+                t.sety(-80) 
+                t.write(f'You Won You have guessed the color {user}', font=('algerian', 20, 'bold'), align='center') 
+            else:
+                t = Turtle()
+                t.hideturtle()
+                t.penup()
+                t.pencolor('red')
+                t.write('💀 You Lost 💀', font=('algerian', 20, 'bold'), align='center')
+                t.sety(-80) 
+                t.write(f'You have guessed the color {user}', font=('algerian', 20, 'bold'), align='center')
+            race = False
+            break
+
+s.mainloop()`;
+
+  // 30 easy, balanced English MCQs with randomized answer positions (A/B/C/D)
+  const QUESTIONS = [
+    {
+      id: 1,
+      topic: "Imports",
+      code: "from turtle import *",
+      q: "What does this first line of code do?",
+      options: [
+        "Closes the turtle graphics window",
+        "Imports all tools from the turtle module",
+        "Draws a star shape on the screen",
+        "Deletes all turtles from memory"
+      ],
+      answer: 1,
+      explanation: "The asterisk (*) imports all functions and classes from Python's turtle module."
+    },
+    {
+      id: 2,
+      topic: "Random Module",
+      code: "from random import randint",
+      q: "Why does the program import randint from the random module?",
+      options: [
+        "To generate random whole numbers",
+        "To pick random font styles automatically",
+        "To change the screen background color",
+        "To sort the turtles in alphabetical order"
+      ],
+      answer: 0,
+      explanation: "randint(a, b) returns a random integer between a and b, used to move turtles randomly."
+    },
+    {
+      id: 3,
+      topic: "Objects",
+      code: "f_l_t = Turtle()",
+      q: "What does this line create?",
+      options: [
+        "A list of five racing turtles",
+        "A text input dialog box",
+        "A new turtle object named f_l_t",
+        "A finished race track image"
+      ],
+      answer: 2,
+      explanation: "Turtle() creates a new turtle object and stores it in the variable f_l_t (finish line turtle)."
+    },
+    {
+      id: 4,
+      topic: "Screen Setup",
+      code: "s = Screen()",
+      q: "What does the variable s represent in this program?",
+      options: [
+        "The speed of the fastest turtle",
+        "The size of one small square",
+        "The score of the winning player",
+        "The drawing window screen object"
+      ],
+      answer: 3,
+      explanation: "Screen() creates the graphics window where all turtles are drawn and move."
+    },
+    {
+      id: 5,
+      topic: "Turtle Speed",
+      code: "f_l_t.speed(0)",
+      q: "What speed does passing 0 to speed() set for the turtle?",
+      options: [
+        "Stops the turtle completely",
+        "Sets the fastest drawing speed",
+        "Sets the slowest drawing speed",
+        "Moves the turtle backward"
+      ],
+      answer: 1,
+      explanation: "In Python Turtle, speed(0) disables animation delay and sets the maximum speed."
+    },
+    {
+      id: 6,
+      topic: "Functions",
+      code: "def square():\n    for x in range(4):\n        f_l_t.fd(10)\n        f_l_t.left(90)",
+      q: "What does the keyword def do in Python?",
+      options: [
+        "Defines a new reusable function",
+        "Deletes an existing variable",
+        "Draws a default rectangle",
+        "Stops a running while loop"
+      ],
+      answer: 0,
+      explanation: "The def keyword defines a function that can be called multiple times later in the code."
+    },
+    {
+      id: 7,
+      topic: "Loops",
+      code: "def square():\n    for x in range(4):\n        f_l_t.fd(10)\n        f_l_t.left(90)",
+      q: "Why does the for loop inside square() use range(4)?",
+      options: [
+        "Because there are 4 racing turtles",
+        "Because the screen has 4 colors",
+        "Because a square has 4 equal sides",
+        "Because the race lasts 4 seconds"
+      ],
+      answer: 2,
+      explanation: "A square has 4 sides and 4 corners, so repeating forward and turn 4 times draws a square."
+    },
+    {
+      id: 8,
+      topic: "Movement",
+      code: "f_l_t.fd(10)",
+      q: "What does f_l_t.fd(10) tell the turtle to do?",
+      options: [
+        "Turn left by 10 degrees",
+        "Wait for 10 full seconds",
+        "Draw 10 separate circles",
+        "Move forward by 10 pixels"
+      ],
+      answer: 3,
+      explanation: "fd() is short for forward(), moving the turtle forward by the given number of pixels."
+    },
+    {
+      id: 9,
+      topic: "Turning",
+      code: "f_l_t.left(90)",
+      q: "What does f_l_t.left(90) do?",
+      options: [
+        "Moves the turtle left 90 pixels",
+        "Turns the turtle left by 90 degrees",
+        "Moves the turtle to x = -90",
+        "Rotates the screen by 90 degrees"
+      ],
+      answer: 1,
+      explanation: "left(90) rotates the turtle counterclockwise by 90 degrees (a right angle)."
+    },
+    {
+      id: 10,
+      topic: "Animation Control",
+      code: "s.tracer(0)\nf_l_t.penup()\nf_l_t.goto(350, 350)",
+      q: "Why is s.tracer(0) called before drawing the finish line?",
+      options: [
+        "To turn off screen animation for instant drawing",
+        "To erase all turtles from the window",
+        "To make the finish line invisible forever",
+        "To slow down the race by half"
+      ],
+      answer: 0,
+      explanation: "tracer(0) turns off automatic screen updates so the checkered finish line draws instantly."
+    },
+    {
+      id: 11,
+      topic: "Pen Control",
+      code: "f_l_t.penup()\nf_l_t.goto(350, 350)",
+      q: "What happens after calling f_l_t.penup()?",
+      options: [
+        "The turtle draws a thicker line",
+        "The turtle changes its pen color",
+        "The turtle moves without drawing a line",
+        "The turtle disappears from the screen"
+      ],
+      answer: 2,
+      explanation: "penup() lifts the pen off the canvas so moving the turtle leaves no trail."
+    },
+    {
+      id: 12,
+      topic: "Coordinates",
+      code: "f_l_t.goto(350, 350)",
+      q: "Where does goto(350, 350) move the turtle f_l_t?",
+      options: [
+        "To the exact center (0, 0)",
+        "To the bottom-left corner (-350, -350)",
+        "To the left side (-350, 0)",
+        "To position x = 350 and y = 350"
+      ],
+      answer: 3,
+      explanation: "goto(x, y) moves the turtle directly to the specified x and y coordinates."
+    },
+    {
+      id: 13,
+      topic: "Finish Line Loop",
+      code: "for i in range(36):\n    f_l_t.pendown()\n    square()",
+      q: "How many times does the finish-line for loop repeat?",
+      options: [
+        "35 times",
+        "36 times",
+        "37 times",
+        "4 times"
+      ],
+      answer: 1,
+      explanation: "range(36) produces 36 numbers (from 0 to 35), so the loop runs 36 times."
+    },
+    {
+      id: 14,
+      topic: "Filling Shapes",
+      code: "f_l_t.begin_fill()\nsquare()\nf_l_t.end_fill()",
+      q: "What do begin_fill() and end_fill() do around square()?",
+      options: [
+        "Fill the drawn square with color",
+        "Resize the square to twice its width",
+        "Hide the square after drawing it",
+        "Rotate the square in a full circle"
+      ],
+      answer: 0,
+      explanation: "Any closed shape drawn between begin_fill() and end_fill() is filled with the current fill color."
+    },
+    {
+      id: 15,
+      topic: "Movement",
+      code: "f_l_t.bk(10)",
+      q: "What does f_l_t.bk(10) do?",
+      options: [
+        "Changes background color to black",
+        "Breaks out of the current loop",
+        "Moves the turtle backward 10 pixels",
+        "Blinks the turtle 10 times"
+      ],
+      answer: 2,
+      explanation: "bk() is short for backward(), moving the turtle in the opposite direction it is facing."
+    },
+    {
+      id: 16,
+      topic: "Turning",
+      code: "f_l_t.rt(90)\nf_l_t.fd(10)\nf_l_t.lt(90)",
+      q: "What are rt(90) and lt(90) short for?",
+      options: [
+        "repeat(90) and list(90)",
+        "reset(90) and line(90)",
+        "run(90) and loop(90)",
+        "right(90) and left(90)"
+      ],
+      answer: 3,
+      explanation: "rt() is the shorthand for right(), and lt() is the shorthand for left()."
+    },
+    {
+      id: 17,
+      topic: "Animation Control",
+      code: "s.tracer(1)",
+      q: "Why is s.tracer(1) called right after drawing the finish line?",
+      options: [
+        "To draw only one racing turtle",
+        "To turn screen animation back on",
+        "To clear the finish line squares",
+        "To close the graphics screen"
+      ],
+      answer: 1,
+      explanation: "tracer(1) re-enables normal screen updates so you can watch the turtles race."
+    },
+    {
+      id: 18,
+      topic: "Lists",
+      code: "y_position = [200, 100, 0, -100, -200]",
+      q: "What type of Python collection is y_position?",
+      options: [
+        "A list of integers",
+        "A single text string",
+        "A boolean true/false value",
+        "A turtle function"
+      ],
+      answer: 0,
+      explanation: "Square brackets [ ] create a Python list, holding 5 starting Y coordinates here."
+    },
+    {
+      id: 19,
+      topic: "Lists",
+      code: "colors = ['orange', 'red', 'black', 'blue', 'green']",
+      q: "How many turtles compete in the race?",
+      options: [
+        "4 turtles",
+        "6 turtles",
+        "5 turtles",
+        "3 turtles"
+      ],
+      answer: 2,
+      explanation: "The colors list has 5 items, and the setup loop runs for i in range(5), creating 5 turtles."
+    },
+    {
+      id: 20,
+      topic: "Turtle Shape",
+      code: "t = Turtle('turtle')",
+      q: "What does passing 'turtle' inside Turtle('turtle') do?",
+      options: [
+        "Names the window 'turtle'",
+        "Sets the color to dark green",
+        "Makes the turtle move slower",
+        "Sets the turtle icon shape to a turtle"
+      ],
+      answer: 3,
+      explanation: "Passing 'turtle' sets the cursor shape to a turtle instead of the default arrow."
+    },
+    {
+      id: 21,
+      topic: "Starting Line",
+      code: "t.penup()\nt.setx(-370)\nt.sety(y_position[i])",
+      q: "Why is t.setx(-370) the same for every racing turtle?",
+      options: [
+        "So all turtles finish at the left edge",
+        "So all turtles start on the same left line",
+        "So all turtles stack on top of each other",
+        "So all turtles stay hidden off-screen"
+      ],
+      answer: 1,
+      explanation: "Giving every turtle the same X coordinate (-370) aligns them on a fair starting line."
+    },
+    {
+      id: 22,
+      topic: "List Indexing",
+      code: "colors = ['orange', 'red', 'black', 'blue', 'green']\nt.fillcolor(colors[i])",
+      q: "When i is 0, which color does the first turtle get?",
+      options: [
+        "orange",
+        "red",
+        "green",
+        "blue"
+      ],
+      answer: 0,
+      explanation: "Python lists start at index 0, so colors[0] is 'orange'."
+    },
+    {
+      id: 23,
+      topic: "List Methods",
+      code: "turtles = []\nfor i in range(5):\n    ...\n    turtles.append(t)",
+      q: "What does turtles.append(t) do inside the loop?",
+      options: [
+        "Removes the turtle from the screen",
+        "Counts how many colors are left",
+        "Adds the new turtle t to the list",
+        "Starts the race immediately"
+      ],
+      answer: 2,
+      explanation: "append() adds each newly created turtle object to the end of the turtles list."
+    },
+    {
+      id: 24,
+      topic: "User Input",
+      code: "user = s.textinput(\n    title='Turtles Race',\n    prompt='Guess the color of the winning turtle'\n)",
+      q: "What does s.textinput() display to the player?",
+      options: [
+        "A scoreboard of previous winners",
+        "A list of clickable radio buttons",
+        "A timer counting down from 10",
+        "A popup box to type their color guess"
+      ],
+      answer: 3,
+      explanation: "textinput() opens a small popup dialog where the player types a text answer."
+    },
+    {
+      id: 25,
+      topic: "While Loop",
+      code: "race = True\nwhile race:\n    for i in turtles:",
+      q: "When does the while race: loop stop running?",
+      options: [
+        "After every turtle moves once",
+        "When race is changed to False",
+        "When the user closes the popup",
+        "After exactly 5 iterations"
+      ],
+      answer: 1,
+      explanation: "A while loop keeps repeating as long as its condition (race) stays True."
+    },
+    {
+      id: 26,
+      topic: "Random Movement",
+      code: "i.fd(randint(3, 10))",
+      q: "What is the maximum distance a turtle can move in one step?",
+      options: [
+        "10 pixels",
+        "3 pixels",
+        "13 pixels",
+        "7 pixels"
+      ],
+      answer: 0,
+      explanation: "randint(3, 10) picks a random whole number from 3 up to 10 inclusive."
+    },
+    {
+      id: 27,
+      topic: "Checking Winner",
+      code: "if i.xcor() > 330:\n    wincolor = i.fillcolor()",
+      q: "What does i.xcor() return for a turtle?",
+      options: [
+        "Its current vertical Y position",
+        "Its current fill color name",
+        "Its current horizontal X position",
+        "Its current heading angle"
+      ],
+      answer: 2,
+      explanation: "xcor() returns the turtle's current X coordinate to check if it crossed the finish line (330)."
+    },
+    {
+      id: 28,
+      topic: "Conditionals",
+      code: "if user == wincolor:\n    ...\n    t.write('🏆 You Won 🏆', ...)",
+      q: "When does the screen show the '🏆 You Won 🏆' message?",
+      options: [
+        "Whenever the green turtle finishes first",
+        "Whenever the user types any color name",
+        "Whenever all turtles cross x = 330",
+        "When the player's guess equals wincolor"
+      ],
+      answer: 3,
+      explanation: "The == operator checks if the player's guess (user) matches the winning turtle's color (wincolor)."
+    },
+    {
+      id: 29,
+      topic: "Displaying Text",
+      code: "t = Turtle()\nt.hideturtle()\nt.penup()\nt.pencolor('green')",
+      q: "Why is t.hideturtle() called before writing the winner text?",
+      options: [
+        "To hide all five racing turtles",
+        "To hide the turtle cursor while writing text",
+        "To make the written text invisible",
+        "To clear the checkered finish line"
+      ],
+      answer: 1,
+      explanation: "hideturtle() hides the small arrow icon of the text-writing turtle so only the message appears."
+    },
+    {
+      id: 30,
+      topic: "Main Loop",
+      code: "s.mainloop()",
+      q: "What is the purpose of s.mainloop() at the very end of the file?",
+      options: [
+        "Keeps the turtle window open until closed",
+        "Restarts the turtle race automatically",
+        "Saves the winning color to a file",
+        "Prints the code in the terminal"
+      ],
+      answer: 0,
+      explanation: "mainloop() tells Python to keep the graphics window open and responsive until the user closes it."
+    }
+  ];
+
+  // State
+  let studentName = "";
+  let answers = {}; // { questionId: optionIndex }
+  let currentIndex = 0;
+  let fullViewMode = false;
+  let soundEnabled = true;
+  let audioCtx = null;
+  let lockedAttempt = null;
+  let reviewFilter = "all";
+
+  // DOM refs
+  const startScreen = document.getElementById("start-screen");
+  const quizScreen = document.getElementById("quiz-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const startForm = document.getElementById("start-form");
+  const nameInput = document.getElementById("student-name-input");
+  const nameError = document.getElementById("name-error");
+  const displayStudentName = document.getElementById("display-student-name");
+
+  const progressFill = document.getElementById("progress-fill");
+  const progressTurtle = document.getElementById("progress-turtle");
+  const progressLabel = document.getElementById("progress-label");
+  const currentStepLabel = document.getElementById("current-step-label");
+
+  const navGridPanel = document.getElementById("nav-grid-panel");
+  const navGrid = document.getElementById("nav-grid");
+  const questionsContainer = document.getElementById("questions-container");
+
+  const singleNavFooter = document.getElementById("single-nav-footer");
+  const fullSubmitFooter = document.getElementById("full-submit-footer");
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const toggleViewBtn = document.getElementById("toggle-view-btn");
+  const toggleMapBtn = document.getElementById("toggle-map-btn");
+
+  const codeModal = document.getElementById("code-modal");
+  const fullCodeDisplay = document.getElementById("full-code-display");
+  const submitModal = document.getElementById("submit-modal");
+  const submitModalMsg = document.getElementById("submit-modal-msg");
+  const unlockModal = document.getElementById("unlock-modal");
+  const unlockForm = document.getElementById("unlock-form");
+  const unlockInput = document.getElementById("unlock-passcode-input");
+  const unlockError = document.getElementById("unlock-error");
+
+  const soundToggleStart = document.getElementById("sound-toggle-start");
+  const soundToggleQuiz = document.getElementById("sound-toggle-quiz");
+
+  // SVG turtle generator
+  function createTurtleSVG(fillColor) {
+    return `<svg viewBox="0 0 40 28" width="100%" height="100%" aria-hidden="true">
+      <ellipse cx="17" cy="14" rx="11" ry="8" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1.4"/>
+      <circle cx="31" cy="14" r="4.2" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <circle cx="32.5" cy="12.8" r="1" fill="#ffffff"/>
+      <ellipse cx="11" cy="6" rx="3.2" ry="2.2" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1"/>
+      <ellipse cx="22" cy="6" rx="3.2" ry="2.2" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1"/>
+      <ellipse cx="11" cy="22" rx="3.2" ry="2.2" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1"/>
+      <ellipse cx="22" cy="22" rx="3.2" ry="2.2" fill="${fillColor}" stroke="#e2e8f0" stroke-width="1"/>
+      <polygon points="6,14 2,12 2,16" fill="${fillColor}"/>
+    </svg>`;
+  }
+
+  // Render animated turtles on start stage and progress bar
+  function initTurtleIcons() {
+    document.querySelectorAll(".racer").forEach((el) => {
+      el.innerHTML = createTurtleSVG(el.getAttribute("data-color") || "#22c55e");
+    });
+    progressTurtle.innerHTML = createTurtleSVG("#10b981");
+  }
+
+  // Sound effects using Web Audio API (100% offline)
+  function playTone(freq, duration, type, gainVal) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal || 0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.12));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (duration || 0.12));
+    } catch (e) {
+      // Ignore audio errors
+    }
+  }
+
+  function playSelectSound() { playTone(540, 0.09, "triangle", 0.05); }
+  function playNavSound() { playTone(420, 0.07, "sine", 0.04); }
+  function playFanfare(passed) {
+    if (!soundEnabled) return;
+    const notes = passed ? [523, 659, 784, 1046] : [392, 349, 311];
+    notes.forEach((n, idx) => {
+      setTimeout(() => playTone(n, 0.22, "triangle", 0.07), idx * 110);
+    });
+  }
+
+  function updateSoundButtons() {
+    soundToggleStart.textContent = soundEnabled ? "🔊 Sound: On" : "🔇 Sound: Off";
+    soundToggleQuiz.textContent = soundEnabled ? "🔊" : "🔇";
+  }
+
+  // Safe HTML escape & Python syntax highlighter
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlightPython(code) {
+    const escaped = escapeHtml(code);
+    const tokenRegex = /('[^']*'|"[^"]*")|\b(from|import|def|for|in|if|else|while|break)\b|\b(True|False)\b|\b(Turtle|Screen|range|randint|square|fd|bk|lt|rt|left|right|speed|tracer|penup|pendown|goto|begin_fill|end_fill|setx|sety|fillcolor|append|textinput|xcor|hideturtle|pencolor|write|mainloop)\b|\b(-?\d+)\b/g;
+    return escaped.replace(tokenRegex, (match, str, kw, bool, fn, num) => {
+      if (str) return `<span class="tok-str">${str}</span>`;
+      if (kw) return `<span class="tok-kw">${kw}</span>`;
+      if (bool) return `<span class="tok-bool">${bool}</span>`;
+      if (fn) return `<span class="tok-fn">${fn}</span>`;
+      if (num) return `<span class="tok-num">${num}</span>`;
+      return match;
+    });
+  }
+
+  // LocalStorage helpers wrapped in try/catch
+  function loadLockedAttempt() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveLockedAttempt(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+      // Ignore storage failures in restricted contexts
+    }
+  }
+
+  function clearLockedAttempt() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  // Build single question card HTML
+  function buildQuestionCardHTML(qObj, idx) {
+    const letters = ["A", "B", "C", "D"];
+    const selected = answers[qObj.id];
+    const optionsHTML = qObj.options.map((opt, optIdx) => {
+      const isSelected = selected === optIdx;
+      return `
+        <button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-qid="${qObj.id}" data-opt="${optIdx}">
+          <span class="opt-letter">${letters[optIdx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <article class="card question-card animate-in" id="q-card-${qObj.id}">
+        <div class="q-header">
+          <span class="q-number">Question ${idx + 1} of ${QUESTIONS.length}</span>
+          <span class="q-topic">${escapeHtml(qObj.topic)}</span>
+        </div>
+        <div class="code-box">
+          <div class="code-box-bar">
+            <span class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+            <span>Python Snippet</span>
+          </div>
+          <pre class="code-pre">${highlightPython(qObj.code)}</pre>
+        </div>
+        <div class="q-text">${escapeHtml(qObj.q)}</div>
+        <div class="options-list">
+          ${optionsHTML}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNavGrid() {
+    navGrid.innerHTML = QUESTIONS.map((qObj, idx) => {
+      const isAns = answers[qObj.id] !== undefined;
+      const isCur = !fullViewMode && idx === currentIndex;
+      return `<button type="button" class="nav-pill ${isAns ? "answered" : ""} ${isCur ? "current" : ""}" data-jump="${idx}">${idx + 1}</button>`;
+    }).join("");
+  }
+
+  function updateProgressUI() {
+    const answeredCount = Object.keys(answers).length;
+    const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+    progressFill.style.width = pct + "%";
+    const turtleLeft = Math.min(93, Math.max(4, pct));
+    progressTurtle.style.left = turtleLeft + "%";
+    progressLabel.textContent = `${answeredCount} of ${QUESTIONS.length} answered (${pct}%)`;
+    currentStepLabel.textContent = fullViewMode
+      ? "Full View (All 30 Questions)"
+      : `Question ${currentIndex + 1} / ${QUESTIONS.length}`;
+    renderNavGrid();
+  }
+
+  function renderQuiz() {
+    if (fullViewMode) {
+      questionsContainer.innerHTML = QUESTIONS.map((qObj, idx) => buildQuestionCardHTML(qObj, idx)).join("");
+      singleNavFooter.classList.add("hidden");
+      fullSubmitFooter.classList.remove("hidden");
+      toggleViewBtn.textContent = "🎯 Single View";
+    } else {
+      questionsContainer.innerHTML = buildQuestionCardHTML(QUESTIONS[currentIndex], currentIndex);
+      singleNavFooter.classList.remove("hidden");
+      fullSubmitFooter.classList.add("hidden");
+      toggleViewBtn.textContent = "📋 Full View";
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === QUESTIONS.length - 1;
+    }
+    updateProgressUI();
+  }
+
+  // Handle option clicks via event delegation
+  questionsContainer.addEventListener("click", (e) => {
+    const btn = e.target.closest(".option-btn");
+    if (!btn) return;
+    const qid = Number(btn.getAttribute("data-qid"));
+    const optIdx = Number(btn.getAttribute("data-opt"));
+    answers[qid] = optIdx;
+    playSelectSound();
+
+    // Update UI cleanly without losing scroll position
+    const card = btn.closest(".question-card");
+    if (card) {
+      card.querySelectorAll(".option-btn").forEach((b) => {
+        b.classList.toggle("selected", Number(b.getAttribute("data-opt")) === optIdx);
+      });
+    }
+    updateProgressUI();
+  });
+
+  // Navigator jump
+  navGrid.addEventListener("click", (e) => {
+    const pill = e.target.closest(".nav-pill");
+    if (!pill) return;
+    const idx = Number(pill.getAttribute("data-jump"));
+    playNavSound();
+    if (fullViewMode) {
+      const target = document.getElementById(`q-card-${QUESTIONS[idx].id}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      currentIndex = idx;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  // Start quiz
+  startForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const trimmed = nameInput.value.trim();
+    if (!trimmed) {
+      nameError.textContent = "Please enter your name before starting the test.";
+      nameInput.focus();
+      return;
+    }
+    nameError.textContent = "";
+    studentName = trimmed;
+    displayStudentName.textContent = studentName;
+    playSelectSound();
+    startScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Navigation buttons
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      playNavSound();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < QUESTIONS.length - 1) {
+      currentIndex++;
+      playNavSound();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  toggleViewBtn.addEventListener("click", () => {
+    fullViewMode = !fullViewMode;
+    playNavSound();
+    renderQuiz();
+  });
+
+  toggleMapBtn.addEventListener("click", () => {
+    navGridPanel.classList.toggle("hidden");
+    playNavSound();
+  });
+
+  // Sound toggles
+  function handleSoundToggle() {
+    soundEnabled = !soundEnabled;
+    updateSoundButtons();
+    if (soundEnabled) playSelectSound();
+  }
+  soundToggleStart.addEventListener("click", handleSoundToggle);
+  soundToggleQuiz.addEventListener("click", handleSoundToggle);
+
+  // Code modal
+  function openCodeModal() {
+    fullCodeDisplay.innerHTML = highlightPython(FULL_PYTHON_CODE);
+    codeModal.classList.remove("hidden");
+    playNavSound();
+  }
+  function closeCodeModal() { codeModal.classList.add("hidden"); }
+  document.getElementById("open-code-start-btn").addEventListener("click", openCodeModal);
+  document.getElementById("open-code-quiz-btn").addEventListener("click", openCodeModal);
+  document.getElementById("close-code-modal-btn").addEventListener("click", closeCodeModal);
+  codeModal.addEventListener("click", (e) => { if (e.target === codeModal) closeCodeModal(); });
+
+  // Submit confirmation modal
+  function openSubmitModal() {
+    const answeredCount = Object.keys(answers).length;
+    const remaining = QUESTIONS.length - answeredCount;
+    if (remaining > 0) {
+      submitModalMsg.innerHTML = `You have answered <strong>${answeredCount} of ${QUESTIONS.length}</strong> questions. <strong>${remaining}</strong> question${remaining === 1 ? "" : "s"} ${remaining === 1 ? "is" : "are"} still unanswered and will be marked incorrect.`;
+    } else {
+      submitModalMsg.innerHTML = `Awesome! You have answered all <strong>${QUESTIONS.length}</strong> questions. Ready to lock in your score?`;
+    }
+    submitModal.classList.remove("hidden");
+    playNavSound();
+  }
+  function closeSubmitModal() { submitModal.classList.add("hidden"); }
+
+  document.getElementById("submit-trigger-btn").addEventListener("click", openSubmitModal);
+  document.getElementById("submit-full-btn").addEventListener("click", openSubmitModal);
+  document.getElementById("cancel-submit-btn").addEventListener("click", closeSubmitModal);
+  document.getElementById("back-to-quiz-btn").addEventListener("click", closeSubmitModal);
+  submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeSubmitModal(); });
+
+  // Final submission & locking
+  document.getElementById("confirm-submit-btn").addEventListener("click", () => {
+    closeSubmitModal();
+    let correctCount = 0;
+    QUESTIONS.forEach((qObj) => {
+      if (answers[qObj.id] === qObj.answer) correctCount++;
+    });
+
+    const record = {
+      studentName: studentName,
+      answers: answers,
+      correctCount: correctCount,
+      total: QUESTIONS.length,
+      submittedAt: new Date().toLocaleString()
+    };
+
+    lockedAttempt = record;
+    saveLockedAttempt(record);
+    showResultScreen(record, true);
+  });
+
+  function getGradeLabel(pct) {
+    if (pct >= 90) return "A+";
+    if (pct >= 80) return "A";
+    if (pct >= 70) return "B";
+    if (pct >= 60) return "C";
+    return "Needs Review";
+  }
+
+  function showResultScreen(record, celebrate) {
+    startScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    const pct = Math.round((record.correctCount / record.total) * 100);
+    const wrongCount = record.total - record.correctCount;
+    const passed = pct >= 60;
+
+    document.getElementById("result-heading").textContent = passed
+      ? `🏆 Awesome Race, ${record.studentName}!`
+      : `🐢 Good Effort, ${record.studentName}!`;
+    document.getElementById("result-subtitle").textContent =
+      `Submitted on ${record.submittedAt} • Review your answers and explanations below.`;
+
+    document.getElementById("score-pct").textContent = pct + "%";
+    document.getElementById("score-frac").textContent = `${record.correctCount} / ${record.total}`;
+    document.getElementById("stat-correct").textContent = String(record.correctCount);
+    document.getElementById("stat-wrong").textContent = String(wrongCount);
+    document.getElementById("stat-grade").textContent = getGradeLabel(pct);
+
+    const ringFg = document.getElementById("ring-fg");
+    ringFg.style.stroke = passed ? "#10b981" : "#f59e0b";
+    const circumference = 2 * Math.PI * 70; // ~439.8
+    ringFg.style.strokeDasharray = String(circumference);
+    ringFg.style.strokeDashoffset = String(circumference);
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        ringFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+      }, 60);
+    });
+
+    // Update filter tab counts
+    document.querySelector('[data-filter="all"]').textContent = `All (${record.total})`;
+    document.querySelector('[data-filter="wrong"]').textContent = `Mistakes (${wrongCount})`;
+    document.querySelector('[data-filter="correct"]').textContent = `Correct (${record.correctCount})`;
+
+    reviewFilter = "all";
+    document.querySelectorAll(".filter-tab").forEach((t) => {
+      t.classList.toggle("active", t.getAttribute("data-filter") === "all");
+    });
+
+    renderReviewList(record);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (celebrate) {
+      playFanfare(passed);
+      if (passed) launchConfetti();
+    }
+  }
+
+  function renderReviewList(record) {
+    const letters = ["A", "B", "C", "D"];
+    const reviewList = document.getElementById("review-list");
+
+    const items = QUESTIONS.filter((qObj) => {
+      const userAns = record.answers[qObj.id];
+      const isCorrect = userAns === qObj.answer;
+      if (reviewFilter === "wrong") return !isCorrect;
+      if (reviewFilter === "correct") return isCorrect;
+      return true;
+    });
+
+    if (items.length === 0) {
+      reviewList.innerHTML = `<div class="card review-item" style="text-align:center; color:var(--text-muted);">No questions in this filter category! 🎉</div>`;
+      return;
+    }
+
+    reviewList.innerHTML = items.map((qObj) => {
+      const userAns = record.answers[qObj.id];
+      const isCorrect = userAns === qObj.answer;
+      const userText = userAns !== undefined
+        ? `${letters[userAns]}. ${escapeHtml(qObj.options[userAns])}`
+        : "Not answered";
+      const correctText = `${letters[qObj.answer]}. ${escapeHtml(qObj.options[qObj.answer])}`;
+
+      return `
+        <article class="card review-item ${isCorrect ? "" : "wrong"}">
+          <div class="q-header" style="margin-bottom:10px;">
+            <span style="font-weight:800; color:#e2e8f0;">Question ${qObj.id} • ${escapeHtml(qObj.topic)}</span>
+            <span class="review-badge ${isCorrect ? "ok" : "no"}">${isCorrect ? "✓ Correct" : "✕ Incorrect"}</span>
+          </div>
+          <div class="code-box" style="margin-bottom:10px;">
+            <pre class="code-pre" style="padding:10px 13px; font-size:0.84rem;">${highlightPython(qObj.code)}</pre>
+          </div>
+          <div style="font-weight:700; margin-bottom:8px;">${escapeHtml(qObj.q)}</div>
+          <div class="review-answers">
+            <div class="ans-row ${isCorrect ? "correct-row" : "wrong-row"}">
+              <strong>Your Answer:</strong> ${userText}
+            </div>
+            ${!isCorrect ? `<div class="ans-row correct-row"><strong>Correct Answer:</strong> ${correctText}</div>` : ""}
+          </div>
+          <div class="review-exp">💡 <strong>Why:</strong> ${escapeHtml(qObj.explanation)}</div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  // Review filter tabs
+  document.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      reviewFilter = tab.getAttribute("data-filter");
+      document.querySelectorAll(".filter-tab").forEach((t) => {
+        t.classList.toggle("active", t === tab);
+      });
+      if (lockedAttempt) renderReviewList(lockedAttempt);
+      playNavSound();
+    });
+  });
+
+  // Instructor unlock modal
+  function openUnlockModal() {
+    unlockInput.value = "";
+    unlockError.textContent = "";
+    unlockModal.classList.remove("hidden");
+    setTimeout(() => unlockInput.focus(), 50);
+  }
+  function closeUnlockModal() { unlockModal.classList.add("hidden"); }
+
+  document.getElementById("instructor-unlock-open-btn").addEventListener("click", openUnlockModal);
+  document.getElementById("close-unlock-modal-btn").addEventListener("click", closeUnlockModal);
+  document.getElementById("cancel-unlock-btn").addEventListener("click", closeUnlockModal);
+  unlockModal.addEventListener("click", (e) => { if (e.target === unlockModal) closeUnlockModal(); });
+
+  unlockForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (unlockInput.value.trim().toUpperCase() !== INSTRUCTOR_CODE) {
+      unlockError.textContent = "Incorrect passcode. Please try again.";
+      unlockInput.focus();
+      return;
+    }
+    clearLockedAttempt();
+    lockedAttempt = null;
+    answers = {};
+    studentName = "";
+    currentIndex = 0;
+    fullViewMode = false;
+    nameInput.value = "";
+    closeUnlockModal();
+    resultScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+    playSelectSound();
+  });
+
+  // Offline Canvas Confetti Animation
+  let confettiAnimId = null;
+  function launchConfetti() {
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const palette = ["#10b981", "#38bdf8", "#f59e0b", "#f97316", "#ef4444", "#a78bfa"];
+    const pieces = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      w: 7 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: 2.5 + Math.random() * 4.2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.2
+    }));
+
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    let frames = 0;
+
+    function tick() {
+      frames++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = 0;
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y < canvas.height + 30) active++;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (active > 0 && frames < 240) {
+        confettiAnimId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+    tick();
+  }
+
+  // Initialize app
+  initTurtleIcons();
+  updateSoundButtons();
+  const existing = loadLockedAttempt();
+  if (existing && existing.studentName && existing.total) {
+    lockedAttempt = existing;
+    showResultScreen(existing, false);
+  }
+})();
+</script>
+</body>
+</html>
