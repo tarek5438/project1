@@ -1,0 +1,2519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار — CSS Grid &amp; Flexbox Layout (50 Questions)</title>
+<style>
+  :root {
+    --bg-deep: #070c18;
+    --bg-mid: #0f172a;
+    --card-bg: rgba(17, 26, 46, 0.88);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.35);
+    --accent-2: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #ef4444;
+    --code-bg: #060a14;
+    --radius: 18px;
+    --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, Arial, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background: radial-gradient(circle at 15% 15%, #12263f 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  .bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.24;
+    animation: floatOrb 18s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 340px; height: 340px; background: #10b981; top: -80px; right: -60px; animation-duration: 16s; }
+  .orb-2 { width: 300px; height: 300px; background: #38bdf8; bottom: -80px; left: -60px; animation-duration: 21s; animation-delay: -5s; }
+  .orb-3 { width: 240px; height: 240px; background: #f59e0b; top: 45%; right: 58%; animation-duration: 24s; animation-delay: -9s; }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-35px, -30px) scale(1.1); }
+    100% { transform: translate(25px, 25px) scale(0.95); }
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+  }
+
+  .hidden { display: none !important; }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85); }
+    70% { transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes navGlow {
+    0%, 100% { background: rgba(255,255,255,0.12); color: #fff; transform: scale(1); }
+    50% { background: #facc15; color: darkcyan; transform: scale(1.08); }
+  }
+  @keyframes projPulse {
+    0%, 100% { transform: scale(1); background: darkgoldenrod; }
+    50% { transform: scale(1.06); background: rgb(216, 159, 12); }
+  }
+
+  .animate-in {
+    animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 11px 18px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    color: var(--text-main);
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #03150e;
+    box-shadow: 0 8px 22px var(--accent-glow);
+  }
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.48);
+  }
+
+  .btn-secondary {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: var(--text-main);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: rgba(56, 189, 248, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #1c1102;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+  }
+  .btn-amber:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    font-size: 0.86rem;
+  }
+  .btn-ghost:hover { color: var(--text-main); background: rgba(148, 163, 184, 0.1); }
+
+  /* ==================== START SCREEN & MINI LIVE LAYOUT ==================== */
+  .start-card {
+    padding: 28px 24px 26px;
+    overflow: hidden;
+  }
+
+  .mini-grid-stage {
+    direction: ltr;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    margin-bottom: 22px;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "h h"
+      "s m"
+      "f f";
+    min-height: 175px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .mg-header {
+    grid-area: h;
+    background: darkcyan;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .mg-nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  .mg-nav-links li {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.14);
+  }
+  .mg-nav-links li:nth-child(2) {
+    animation: navGlow 2.8s ease-in-out infinite;
+  }
+  .mg-aside {
+    grid-area: s;
+    background: lightgoldenrodyellow;
+    color: #1e293b;
+    padding: 10px;
+    font-size: 0.72rem;
+  }
+  .mg-aside-title {
+    font-weight: 800;
+    margin-bottom: 7px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.22);
+  }
+  .mg-aside-item {
+    background: burlywood;
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 0.66rem;
+  }
+  .mg-main {
+    grid-area: m;
+    background: lightblue;
+    color: #0f172a;
+    padding: 10px 14px;
+    font-size: 0.74rem;
+  }
+  .mg-main-title {
+    font-weight: 800;
+    border-bottom: 2px solid #0f172a;
+    width: fit-content;
+    margin-bottom: 8px;
+  }
+  .mg-projects {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mg-proj {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: darkgoldenrod;
+    color: #fff;
+    border: 2px solid #0f172a;
+    font-weight: 800;
+    font-size: 0.7rem;
+  }
+  .mg-proj:nth-child(1) { animation: projPulse 3.1s ease-in-out infinite; }
+  .mg-proj:nth-child(3) { animation: projPulse 3.1s ease-in-out 1.4s infinite; }
+
+  .mg-footer {
+    grid-area: f;
+    background: rgb(33, 33, 33);
+    color: rgb(198, 198, 198);
+    text-align: center;
+    padding: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #ffffff 0%, #a7f3d0 55%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .meta-pill.warn {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+  }
+
+  .start-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .input-wrap { flex: 1 1 250px; }
+  .text-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(7, 12, 24, 0.78);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .text-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  }
+  .input-error {
+    color: #fca5a5;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+
+  .start-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  /* ==================== QUIZ HEADER & PROGRESS ==================== */
+  .quiz-topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .topbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .student-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #e2e8f0;
+  }
+  .student-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .topbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .mini-btn {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  .progress-track-wrap {
+    position: relative;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(7, 12, 24, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    direction: ltr;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #059669 0%, #10b981 55%, #38bdf8 100%);
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .progress-runner {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    transform: translate(-50%, -50%);
+    transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    font-size: 0.95rem;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .progress-finish {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    z-index: 2;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .nav-grid-panel {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 6px;
+    direction: ltr;
+  }
+  .nav-pill {
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.75);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .nav-pill:hover { border-color: var(--accent-2); color: #fff; }
+  .nav-pill.answered {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #a7f3d0;
+  }
+  .nav-pill.current {
+    background: var(--accent-2);
+    border-color: #7dd3fc;
+    color: #04131e;
+    transform: scale(1.06);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+  }
+
+  /* ==================== QUESTION CARD ==================== */
+  .question-card {
+    padding: 24px 22px;
+    margin-bottom: 18px;
+  }
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .q-topic {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    direction: ltr;
+  }
+
+  /* Code Snippet Block (Single-pass clean syntax highlighting) */
+  .code-box {
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 13px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    direction: ltr;
+    text-align: left;
+  }
+  .code-box-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 13px;
+    background: rgba(30, 41, 59, 0.55);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .dots { display: inline-flex; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #10b981; }
+
+  .code-pre {
+    padding: 13px 16px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    white-space: pre;
+  }
+  .tok-cmt { color: #64748b; font-style: italic; }
+  .tok-str { color: #34d399; }
+  .tok-prop { color: #7dd3fc; }
+  .tok-num { color: #fbbf24; }
+  .tok-pseudo { color: #f472b6; font-weight: 600; }
+
+  .q-bilingual { margin-bottom: 18px; }
+  .q-ar { font-size: 1.15rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
+  .q-en { font-size: 0.95rem; font-weight: 600; color: #93c5fd; direction: ltr; text-align: left; }
+
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .option-btn {
+    width: 100%;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--text-main);
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .option-btn:hover {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: rgba(30, 41, 59, 0.88);
+    transform: translateX(-4px);
+  }
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), 0 8px 20px rgba(0, 0, 0, 0.25);
+    transform: translateX(-4px);
+  }
+
+  .opt-letter {
+    flex: 0 0 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .option-btn.selected .opt-letter { background: var(--accent); color: #03150e; }
+  .opt-text-wrap { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .opt-ar { font-size: 0.98rem; font-weight: 700; color: #f8fafc; }
+  .opt-en { font-size: 0.86rem; color: #94a3b8; direction: ltr; text-align: left; }
+
+  .quiz-nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  /* ==================== RESULTS & LOCK SCREEN ==================== */
+  .result-hero {
+    padding: 30px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .lock-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .score-ring-wrap {
+    position: relative;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto 18px;
+    animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .score-ring-svg { width: 168px; height: 168px; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: rgba(148, 163, 184, 0.16); stroke-width: 12; }
+  .ring-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .score-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-pct { font-size: 2.1rem; font-weight: 800; line-height: 1.1; }
+  .score-frac { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; direction: ltr; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 22px 0 8px;
+  }
+  .stat-box {
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .stat-val { font-size: 1.35rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  .review-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .filter-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .filter-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 7px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-tab.active { background: var(--accent); color: #03150e; }
+
+  .review-item {
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    border-right: 4px solid var(--accent);
+  }
+  .review-item.wrong { border-right-color: var(--danger); }
+
+  .review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .review-badge.ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+  .review-badge.no { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+
+  .review-answers { display: grid; gap: 6px; margin: 10px 0; font-size: 0.92rem; }
+  .ans-row { padding: 8px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.65); }
+  .ans-row.correct-row { border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+  .ans-row.wrong-row { border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+
+  .review-exp {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 10px 13px;
+    border-radius: 10px;
+  }
+  .review-exp-en { direction: ltr; text-align: left; color: #93c5fd; font-size: 0.83rem; margin-top: 4px; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(6px);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 720px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 24px;
+    animation: popIn 0.24s ease both;
+  }
+  .modal-card.small { max-width: 450px; }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .modal-title { font-size: 1.12rem; font-weight: 800; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+  .app-footer {
+    text-align: center;
+    margin-top: 26px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .start-card, .question-card, .result-hero { padding: 18px 14px; }
+    .mini-grid-stage { grid-template-columns: 105px 1fr; }
+    .code-pre { font-size: 0.82rem; }
+    .q-ar { font-size: 1.04rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="start-screen" class="card start-card animate-in">
+      <div class="mini-grid-stage" aria-label="Animated CSS Grid and Flexbox Layout Preview">
+        <div class="mg-header">
+          <span>Logo (header / nav)</span>
+          <ul class="mg-nav-links">
+            <li>Home</li>
+            <li>Projects</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div class="mg-aside">
+          <div class="mg-aside-title">aside (s)</div>
+          <div class="mg-aside-item">Menu 1</div>
+          <div class="mg-aside-item">Menu 2</div>
+          <div class="mg-aside-item">Menu 3</div>
+        </div>
+        <div class="mg-main">
+          <div class="mg-main-title">main (m) • Projects</div>
+          <div class="mg-projects">
+            <div class="mg-proj">Project 1</div>
+            <div class="mg-proj">Project 2</div>
+            <div class="mg-proj">Project 3</div>
+          </div>
+        </div>
+        <div class="mg-footer">footer (f) — Grid &amp; Flexbox Layout</div>
+      </div>
+
+      <div class="hero-badge">📐 CSS Grid, Flexbox &amp; Hover Effects • 50 Questions</div>
+      <h1 class="hero-title">اختبار</h1>
+
+      <div class="meta-pills">
+        <span class="meta-pill">📝 50 سؤال اختيارات • 50 MCQs</span>
+        <span class="meta-pill">🌐 عربي + English</span>
+        <span class="meta-pill">✨ مستوى سهل • Easy</span>
+        <span class="meta-pill warn">🔒 محاولة واحدة فقط • One Try</span>
+      </div>
+
+      <form id="start-form" class="start-form" novalidate>
+        <div class="input-wrap">
+          <input id="student-name-input" class="text-input" type="text" placeholder="اكتب اسمك الكامل للبدء / Enter your full name..." autocomplete="name" maxlength="60" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="start-quiz-btn">
+          ابدأ الاختبار • Start 🚀
+        </button>
+      </form>
+      <div id="name-error" class="input-error" role="alert"></div>
+
+      <div class="start-footer-actions">
+        <button type="button" class="btn btn-secondary mini-btn" id="open-code-start-btn">
+          📄 عرض كود CSS بالكامل • View Full CSS
+        </button>
+        <button type="button" class="btn btn-ghost mini-btn" id="sound-toggle-start">
+          🔊 الصوت: يعمل
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden">
+      <div class="card quiz-topbar">
+        <div class="topbar-row">
+          <div class="student-chip">
+            <span class="student-dot"></span>
+            <span id="display-student-name">الطالب</span>
+          </div>
+          <div class="topbar-controls">
+            <button type="button" class="btn btn-secondary mini-btn" id="toggle-map-btn">🗺️ الأسئلة</button>
+            <button type="button" class="btn btn-secondary mini-btn" id="toggle-view-btn">📋 عرض الكل</button>
+            <button type="button" class="btn btn-secondary mini-btn" id="open-code-quiz-btn">📄 الكود</button>
+            <button type="button" class="btn btn-ghost mini-btn" id="sound-toggle-quiz">🔊</button>
+          </div>
+        </div>
+
+        <div class="progress-track-wrap" aria-label="Quiz progress">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div id="progress-runner" class="progress-runner">🚀</div>
+          <span class="progress-finish" aria-hidden="true">🏁</span>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-label">تمت الإجابة على 0 من 50</span>
+          <span id="current-step-label">السؤال 1 / 50</span>
+        </div>
+      </div>
+
+      <div id="nav-grid-panel" class="card nav-grid-panel hidden">
+        <div id="nav-grid" class="nav-grid"></div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div id="single-nav-footer" class="quiz-nav-footer">
+        <button type="button" class="btn btn-secondary" id="prev-btn">→ السابق / Prev</button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="next-btn">التالي / Next ←</button>
+          <button type="button" class="btn btn-amber" id="submit-trigger-btn">🏁 تسليم الاختبار / Submit</button>
+        </div>
+      </div>
+
+      <div id="full-submit-footer" class="quiz-nav-footer hidden" style="justify-content:center; margin-top:20px;">
+        <button type="button" class="btn btn-amber" id="submit-full-btn" style="padding:14px 28px; font-size:1.04rem;">
+          🏁 تسليم الاختبار النهائي • Submit Final Test
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT / LOCKED SCREEN ==================== -->
+    <section id="result-screen" class="hidden">
+      <div class="card result-hero animate-in">
+        <div class="lock-banner">🔒 تم قفل الاختبار • محاولة واحدة مكتملة (Attempt Locked)</div>
+        <h2 id="result-heading" style="font-size:1.65rem; font-weight:800; margin-bottom:6px;">أحسنت!</h2>
+        <p id="result-subtitle" style="color:var(--text-muted); margin-bottom:20px;"></p>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 160 160">
+            <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+            <circle id="ring-fg" class="ring-fg" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="score-ring-center">
+            <span id="score-pct" class="score-pct">0%</span>
+            <span id="score-frac" class="score-frac">0 / 50</span>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <div id="stat-correct" class="stat-val" style="color:#34d399;">0</div>
+            <div class="stat-lbl">إجابات صحيحة / Correct</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-wrong" class="stat-val" style="color:#f87171;">0</div>
+            <div class="stat-lbl">أخطاء / Mistakes</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-grade" class="stat-val" style="color:#38bdf8;">-</div>
+            <div class="stat-lbl">التقدير / Grade</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-controls">
+        <h3 style="font-size:1.12rem; font-weight:800;">مراجعة الإجابات والشرح • Answer Review</h3>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all">الكل (50)</button>
+          <button type="button" class="filter-tab" data-filter="wrong">الأخطاء</button>
+          <button type="button" class="filter-tab" data-filter="correct">الصحيحة</button>
+        </div>
+      </div>
+
+      <div id="review-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>CSS Grid &amp; Flexbox Assessment • Offline Ready</span>
+      <button type="button" class="btn btn-ghost mini-btn" id="instructor-unlock-open-btn">🔑 فتح المعلم / Instructor Unlock</button>
+    </footer>
+  </div>
+
+  <!-- ==================== FULL CODE MODAL ==================== -->
+  <div id="code-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+    <div class="card modal-card">
+      <div class="modal-head">
+        <h3 id="code-modal-title" class="modal-title">📄 كود CSS الكامل (Full Stylesheet)</h3>
+        <button type="button" class="btn btn-secondary mini-btn" id="close-code-modal-btn">إغلاق ✕</button>
+      </div>
+      <div class="code-box" style="margin-bottom:0;">
+        <div class="code-box-bar">
+          <span class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+          <span>style.css</span>
+        </div>
+        <pre id="full-code-display" class="code-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+  <div id="submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="card modal-card small">
+      <div class="modal-head">
+        <h3 id="submit-modal-title" class="modal-title">🏁 تسليم الاختبار النهائي؟</h3>
+        <button type="button" class="btn btn-ghost mini-btn" id="cancel-submit-btn">✕</button>
+      </div>
+      <p id="submit-modal-msg" style="color:#cbd5e1; font-size:0.95rem; margin-bottom:10px;"></p>
+      <p style="color:#fcd34d; font-size:0.86rem; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:10px 12px; border-radius:10px;">
+        ⚠️ <strong>محاولة واحدة فقط (One Try Only):</strong> بعد التسليم سيتم قفل الإجابات ولا يمكنك إعادة الاختبار.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="back-to-quiz-btn">مراجعة الإجابات</button>
+        <button type="button" class="btn btn-primary" id="confirm-submit-btn">نعم، سلّم الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTRUCTOR UNLOCK MODAL ==================== -->
+  <div id="unlock-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title">
+    <div class="card modal-card small">
+      <div class="modal-head">
+        <h3 id="unlock-modal-title" class="modal-title">🔑 فتح المعلم (Instructor Unlock)</h3>
+        <button type="button" class="btn btn-ghost mini-btn" id="close-unlock-modal-btn">✕</button>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">
+        أدخل كلمة مرور المعلم لمسح المحاولة السابقة وإعادة فتح الاختبار لطالب جديد.
+      </p>
+      <form id="unlock-form" novalidate>
+        <input id="unlock-passcode-input" class="text-input" type="password" placeholder="أدخل الرمز / Enter passcode..." autocomplete="off">
+        <div id="unlock-error" class="input-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-unlock-btn">إلغاء</button>
+          <button type="submit" class="btn btn-amber">فتح وإعادة ضبط</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "css_grid_flex_50_quiz_v1_lock";
+  const INSTRUCTOR_CODE = "TEACHER";
+
+  const FULL_CSS_CODE = `* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav {
+    background-color: darkcyan;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    font-weight: bold;
+}
+nav ul li {
+    transition: 0.4s;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+}
+nav ul li:hover {
+    background-color: yellow;
+    color: darkcyan;
+    scale: 1.1;
+    box-shadow: 0 0 1px 1px rgb(1, 217, 206);
+}
+nav ul li:active {
+    scale: 0.93;
+}
+header {
+    grid-area: h;
+}
+aside {
+    grid-area: s;
+    background-color: lightgoldenrodyellow;
+    padding: 20px;
+}
+main {
+    grid-area: m;
+    background-color: lightblue;
+    padding: 20px;
+}
+footer {
+    grid-area: f;
+    background-color: rgb(33, 33, 33);
+    color: rgb(198, 198, 198);
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+.container {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "h h"
+        "s m"
+        "f f";
+}
+aside h4 {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.397);
+    margin-bottom: 25px;
+}
+aside ul {
+    list-style: none;
+}
+aside ul li {
+    border: 1px solid black;
+    padding: 2px;
+    border-radius: 5px;
+    background-color: burlywood;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 150px;
+}
+aside ul li:hover {
+    background-color: rgb(146, 119, 85);
+    color: white;
+}
+main h4 {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.397);
+    margin-bottom: 25px;
+    border-bottom: 2px solid;
+    width: fit-content;
+}
+.projects {
+    /* background-color: green; */
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+.projects div {
+    padding: 5px 10px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: darkgoldenrod;
+    color: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.projects div a {
+    text-decoration: none;
+    color: white;
+}
+.projects div:hover {
+    background-color: rgb(216, 159, 12);
+    color: rgb(235, 213, 190);
+}
+.projects div:active {
+    scale: 0.9;
+}`;
+
+  // 50 easy bilingual MCQs with balanced lengths & evenly distributed answers (A/B/C/D)
+  const QUESTIONS = [
+    {
+      id: 1,
+      topic: "CSS Reset",
+      code: `* {\n    margin: 0;\n    padding: 0;\n}`,
+      qAr: "لماذا نكتب margin: 0 و padding: 0 في بداية ملف CSS؟",
+      qEn: "Why do we write margin: 0 and padding: 0 at the start of CSS?",
+      options: [
+        { ar: "لحذف جميع النصوص في الصفحة", en: "To delete all text on the page" },
+        { ar: "لإزالة المسافات الافتراضية للمتصفح", en: "To remove default browser spacing" },
+        { ar: "لتغيير لون خلفية الصفحة", en: "To change the page background color" },
+        { ar: "لإخفاء شريط التنقل العلوي", en: "To hide the top navigation bar" }
+      ],
+      answer: 1,
+      expAr: "المتصفحات تضيف هوامش افتراضية، وتصفير margin و padding يوحّد التصميم.",
+      expEn: "Browsers add default margins/padding; resetting them to 0 gives a clean starting layout."
+    },
+    {
+      id: 2,
+      topic: "Typography",
+      code: `font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;`,
+      qAr: "ما وظيفة خاصية font-family؟",
+      qEn: "What does the font-family property control?",
+      options: [
+        { ar: "نوع خط الكتابة المستخدم", en: "The typeface used for text" },
+        { ar: "لون النص داخل العنصر", en: "The color of the text" },
+        { ar: "محاذاة النص إلى المنتصف", en: "Centering the text alignment" },
+        { ar: "سمك الإطار حول النص", en: "The border thickness around text" }
+      ],
+      answer: 0,
+      expAr: "font-family تحدد نوع الخط، مع خطوط بديلة إذا لم يتوفر الخط الأول على الجهاز.",
+      expEn: "font-family sets the text font, listing fallback fonts in case the first is unavailable."
+    },
+    {
+      id: 3,
+      topic: "Navbar",
+      code: `nav {\n    background-color: darkcyan;\n    color: white;\n}`,
+      qAr: "ما لون النص داخل شريط التنقل nav؟",
+      qEn: "What is the text color inside the nav bar?",
+      options: [
+        { ar: "أخضر داكن (darkcyan)", en: "Dark cyan" },
+        { ar: "أصفر (yellow)", en: "Yellow" },
+        { ar: "أبيض (white)", en: "White" },
+        { ar: "أسود (black)", en: "Black" }
+      ],
+      answer: 2,
+      expAr: "الخاصية color: white تحدد لون النص، بينما background-color تحدد لون الخلفية.",
+      expEn: "color: white sets the foreground text color, while background-color sets the background."
+    },
+    {
+      id: 4,
+      topic: "Flexbox",
+      code: `nav {\n    display: flex;\n    justify-content: space-between;\n}`,
+      qAr: "ماذا تفعل خاصية display: flex في nav؟",
+      qEn: "What does display: flex do to nav?",
+      options: [
+        { ar: "تخفي العناصر الموجودة بداخله", en: "Hides all elements inside it" },
+        { ar: "تحول النص إلى حروف كبيرة", en: "Converts text to uppercase" },
+        { ar: "تضيف إطاراً دائرياً حوله", en: "Adds a circular border around it" },
+        { ar: "ترتّب العناصر بداخله في صف مرن", en: "Arranges child items in a flexible row" }
+      ],
+      answer: 3,
+      expAr: "display: flex تجعل العنصر حاوية مرنة ترتّب أبناءها بجانب بعضهم افتراضياً.",
+      expEn: "display: flex turns an element into a flex container, aligning its children horizontally by default."
+    },
+    {
+      id: 5,
+      topic: "Flexbox",
+      code: `nav {\n    display: flex;\n    justify-content: space-between;\n}`,
+      qAr: "كيف توزّع القيمة justify-content: space-between العناصر؟",
+      qEn: "How does justify-content: space-between distribute items?",
+      options: [
+        { ar: "تجمع كل العناصر في المنتصف", en: "Groups all items in the center" },
+        { ar: "تدفع العناصر للأطراف وتضع المسافة بينها", en: "Pushes items to edges with space between" },
+        { ar: "ترتّب العناصر فوق بعضها رأسياً", en: "Stacks items vertically on top" },
+        { ar: "تضع كل العناصر في أقصى اليمين", en: "Pushes all items to the right" }
+      ],
+      answer: 1,
+      expAr: "space-between تضع أول عنصر في البداية وآخر عنصر في النهاية وتوزع الفراغ بينها.",
+      expEn: "space-between places the first and last items at opposite edges and distributes space between them."
+    },
+    {
+      id: 6,
+      topic: "Spacing",
+      code: `nav {\n    padding: 20px;\n}`,
+      qAr: "ماذا تضيف خاصية padding: 20px إلى nav؟",
+      qEn: "What does padding: 20px add to nav?",
+      options: [
+        { ar: "مسافة داخلية من جميع الجهات", en: "Inner spacing on all four sides" },
+        { ar: "مسافة خارجية أسفل الصفحة فقط", en: "Outer margin at the bottom only" },
+        { ar: "إطاراً سمكه 20 بكسل", en: "A 20-pixel thick border" },
+        { ar: "ظلاً خلف شريط التنقل", en: "A shadow behind the navbar" }
+      ],
+      answer: 0,
+      expAr: "padding تضيف حشوة (مسافة داخلية) بين محتوى العنصر وحدوده.",
+      expEn: "padding creates space inside the element between its content and its border."
+    },
+    {
+      id: 7,
+      topic: "Lists",
+      code: `nav ul {\n    list-style: none;\n}`,
+      qAr: "ما وظيفة list-style: none في القائمة ul؟",
+      qEn: "What does list-style: none do to the ul list?",
+      options: [
+        { ar: "تحذف عناصر القائمة بالكامل", en: "Deletes all items from the list" },
+        { ar: "تحوّل القائمة إلى جدول", en: "Turns the list into a table" },
+        { ar: "تزيل النقاط السوداء من بجانب العناصر", en: "Removes bullet points next to items" },
+        { ar: "تلوّن عناصر القائمة بالأصفر", en: "Colors the list items yellow" }
+      ],
+      answer: 2,
+      expAr: "list-style: none تُخفي النقاط (Bullets) الافتراضية التي تظهر بجانب عناصر القائمة.",
+      expEn: "list-style: none removes the default bullet dots from unordered lists."
+    },
+    {
+      id: 8,
+      topic: "Flexbox",
+      code: `nav ul {\n    display: flex;\n    gap: 15px;\n}`,
+      qAr: "ماذا تحدد خاصية gap: 15px بين عناصر القائمة؟",
+      qEn: "What does gap: 15px set between list items?",
+      options: [
+        { ar: "حجم الخط داخل كل عنصر", en: "The font size of each item" },
+        { ar: "عرض الشريط العلوي بالكامل", en: "The width of the top bar" },
+        { ar: "مدة الحركة عند الوقوف بالماوس", en: "The hover animation duration" },
+        { ar: "المسافة الفاصلة بين كل عنصر والآخر", en: "The spacing between each flex item" }
+      ],
+      answer: 3,
+      expAr: "gap تضيف مسافة منتظمة (15px) بين عناصر الـ Flex أو الـ Grid.",
+      expEn: "gap adds clean, consistent spacing (15px) between flex or grid items."
+    },
+    {
+      id: 9,
+      topic: "Typography",
+      code: `nav ul {\n    font-weight: bold;\n}`,
+      qAr: "ماذا تفعل خاصية font-weight: bold للنص؟",
+      qEn: "What does font-weight: bold do to the text?",
+      options: [
+        { ar: "تجعل الخط مائلاً", en: "Makes the text italic" },
+        { ar: "تجعل الخط عريضاً (سميكاً)", en: "Makes the text bold (thick)" },
+        { ar: "تضع خطاً تحت الكلمات", en: "Underlines all the words" },
+        { ar: "تصغّر حجم الخط للنصف", en: "Shrinks the font size in half" }
+      ],
+      answer: 1,
+      expAr: "font-weight: bold تجعل حروف النص أكثر سُمكاً ووضوحاً.",
+      expEn: "font-weight: bold increases the thickness of the text characters."
+    },
+    {
+      id: 10,
+      topic: "Transitions",
+      code: `nav ul li {\n    transition: 0.4s;\n}`,
+      qAr: "ما فائدة خاصية transition: 0.4s؟",
+      qEn: "What is the purpose of transition: 0.4s?",
+      options: [
+        { ar: "تجعل تغيّر الألوان والحجم ناعماً خلال 0.4 ثانية", en: "Makes style changes animate smoothly over 0.4s" },
+        { ar: "تؤخّر تحميل الصفحة 4 ثوانٍ", en: "Delays page loading by 4 seconds" },
+        { ar: "تغلق الصفحة بعد 0.4 ثانية", en: "Closes the page after 0.4 seconds" },
+        { ar: "تكرر النص أربع مرات متتالية", en: "Repeats the text four times" }
+      ],
+      answer: 0,
+      expAr: "transition تعطي حركة انتقال ناعمة عند تغيّر الخصائص (مثل :hover) خلال 0.4 ثانية.",
+      expEn: "transition smoothly animates property changes (like hover effects) over 0.4 seconds."
+    },
+    {
+      id: 11,
+      topic: "Border Radius",
+      code: `nav ul li {\n    border-radius: 5px;\n    padding: 5px;\n}`,
+      qAr: "ماذا تفعل border-radius: 5px لعناصر القائمة؟",
+      qEn: "What does border-radius: 5px do to the list items?",
+      options: [
+        { ar: "ترسم إطاراً سمكه 5 بكسل", en: "Draws a 5px thick border" },
+        { ar: "تحرّك العنصر 5 بكسل لليمين", en: "Moves the item 5px right" },
+        { ar: "تجعل زوايا العنصر مستديرة قليلاً", en: "Rounds the corners slightly" },
+        { ar: "تزيد حجم النص بمقدار 5 بكسل", en: "Increases text size by 5px" }
+      ],
+      answer: 2,
+      expAr: "border-radius تدوّر زوايا العنصر لتصبح ناعمة بدل الزوايا الحادة.",
+      expEn: "border-radius rounds the corners of an element's box."
+    },
+    {
+      id: 12,
+      topic: "Cursor",
+      code: `nav ul li {\n    cursor: pointer;\n}`,
+      qAr: "ماذا يحدث لمؤشر الماوس عند الوقوف على العنصر مع cursor: pointer؟",
+      qEn: "What happens to the mouse cursor with cursor: pointer?",
+      options: [
+        { ar: "يختفي مؤشر الماوس تماماً", en: "The mouse cursor disappears" },
+        { ar: "يتحول إلى علامة تحميل دائرية", en: "Changes to a loading spinner" },
+        { ar: "يتحول إلى خط كتابة النص", en: "Changes to a text beam" },
+        { ar: "يتحول إلى شكل يد قابلة للضغط", en: "Changes to a clickable hand icon" }
+      ],
+      answer: 3,
+      expAr: "cursor: pointer يظهر شكل اليد ليعرف المستخدم أن العنصر قابل للنقر.",
+      expEn: "cursor: pointer shows a pointing hand, signaling that the item is clickable."
+    },
+    {
+      id: 13,
+      topic: "Pseudo-classes",
+      code: `nav ul li:hover {\n    background-color: yellow;\n    color: darkcyan;\n}`,
+      qAr: "متى يتم تطبيق التنسيق داخل :hover؟",
+      qEn: "When are the styles inside :hover applied?",
+      options: [
+        { ar: "قبل فتح الصفحة في المتصفح", en: "Before opening the page" },
+        { ar: "عند تمرير مؤشر الماوس فوق العنصر", en: "When hovering the mouse over the item" },
+        { ar: "بعد إغلاق نافذة المتصفح", en: "After closing the browser window" },
+        { ar: "عند طباعة الصفحة على الورق", en: "When printing the page on paper" }
+      ],
+      answer: 1,
+      expAr: ":hover هي حالة تتفعل تلقائياً بمجرد وقوف مؤشر الماوس على العنصر.",
+      expEn: ":hover activates whenever the user's pointer hovers over the element."
+    },
+    {
+      id: 14,
+      topic: "Transform & Scale",
+      code: `nav ul li:hover {\n    scale: 1.1;\n}`,
+      qAr: "ماذا تفعل القيمة scale: 1.1 عند الوقوف بالماوس؟",
+      qEn: "What does scale: 1.1 do on hover?",
+      options: [
+        { ar: "تكبّر حجم العنصر بنسبة 10%", en: "Enlarges the element by 10%" },
+        { ar: "تصغّر العنصر إلى النصف", en: "Shrinks the element in half" },
+        { ar: "تدوّر العنصر دورة كاملة", en: "Rotates the element a full turn" },
+        { ar: "تخفي العنصر عن الشاشة", en: "Hides the element from view" }
+      ],
+      answer: 0,
+      expAr: "الحجم الطبيعي هو 1، لذلك scale: 1.1 تكبّر العنصر قليلاً بنسبة 10%.",
+      expEn: "Normal size is 1.0, so scale: 1.1 scales the element up by 10%."
+    },
+    {
+      id: 15,
+      topic: "Shadows",
+      code: `nav ul li:hover {\n    box-shadow: 0 0 1px 1px rgb(1, 217, 206);\n}`,
+      qAr: "ما وظيفة خاصية box-shadow هنا؟",
+      qEn: "What does the box-shadow property add here?",
+      options: [
+        { ar: "تضيف صوتاً عند الضغط", en: "Adds a click sound effect" },
+        { ar: "تضيف صورة خلف العنصر", en: "Adds an image behind the box" },
+        { ar: "تضيف ظلاً أو توهجاً حول الصندوق", en: "Adds a shadow or glow around the box" },
+        { ar: "تغيّر نوع الخط إلى عريض", en: "Changes the font weight to bold" }
+      ],
+      answer: 2,
+      expAr: "box-shadow ترسم ظلاً أو هالة لونية حول حدود العنصر.",
+      expEn: "box-shadow draws a shadow or colored glow effect around an element's frame."
+    },
+    {
+      id: 16,
+      topic: "Pseudo-classes",
+      code: `nav ul li:active {\n    scale: 0.93;\n}`,
+      qAr: "متى تعمل الحالة :active على العنصر؟",
+      qEn: "When does the :active pseudo-class trigger?",
+      options: [
+        { ar: "عند تحميل الصفحة لأول مرة", en: "When the page first loads" },
+        { ar: "عند التمرير لأسفل الصفحة", en: "When scrolling down the page" },
+        { ar: "عند تحريك الماوس بعيداً", en: "When moving the mouse away" },
+        { ar: "أثناء الضغط بزر الماوس على العنصر", en: "While clicking and holding the element" }
+      ],
+      answer: 3,
+      expAr: ":active تتفعل في اللحظة التي يضغط فيها المستخدم على العنصر.",
+      expEn: ":active applies at the moment an element is being pressed/clicked by the user."
+    },
+    {
+      id: 17,
+      topic: "Transform & Scale",
+      code: `nav ul li:active {\n    scale: 0.93;\n}`,
+      qAr: "لماذا تكون قيمة scale أقل من 1 (0.93) في حالة :active؟",
+      qEn: "Why is scale less than 1 (0.93) inside :active?",
+      options: [
+        { ar: "لإلغاء الإطار الخارجي", en: "To remove the outer border" },
+        { ar: "لتصغير الزر قليلاً كأنه ينضغط للداخل", en: "To shrink the button slightly like a press" },
+        { ar: "لتكبير الزر ضعف حجمه", en: "To double the button's size" },
+        { ar: "لجعل النص غير مرئي", en: "To make the text invisible" }
+      ],
+      answer: 1,
+      expAr: "أي قيمة أقل من 1 في scale تصغّر العنصر قليلاً فتعطي إحساساً واقعياً بالضغط.",
+      expEn: "A scale below 1 shrinks the element slightly, giving a tactile press-down effect."
+    },
+    {
+      id: 18,
+      topic: "CSS Grid",
+      code: `header {\n    grid-area: h;\n}`,
+      qAr: "ما اسم المنطقة (grid-area) المخصصة لوسم header؟",
+      qEn: "What is the grid-area name assigned to header?",
+      options: [
+        { ar: "h", en: "h" },
+        { ar: "s", en: "s" },
+        { ar: "m", en: "m" },
+        { ar: "f", en: "f" }
+      ],
+      answer: 0,
+      expAr: "تم تسمية منطقة الـ header بالحرف h لاستخدامها داخل grid-template-areas.",
+      expEn: "header is assigned the grid area name h for placement in grid-template-areas."
+    },
+    {
+      id: 19,
+      topic: "CSS Grid",
+      code: `aside {\n    grid-area: s;\n    background-color: lightgoldenrodyellow;\n    padding: 20px;\n}`,
+      qAr: "ما اسم المنطقة المخصصة للشريط الجانبي aside؟",
+      qEn: "What grid-area name is assigned to aside?",
+      options: [
+        { ar: "h", en: "h" },
+        { ar: "m", en: "m" },
+        { ar: "s", en: "s" },
+        { ar: "f", en: "f" }
+      ],
+      answer: 2,
+      expAr: "الشريط الجانبي aside أخذ اسم المنطقة s (اختصاراً لـ sidebar).",
+      expEn: "aside is mapped to the grid area s (short for sidebar)."
+    },
+    {
+      id: 20,
+      topic: "CSS Grid",
+      code: `main {\n    grid-area: m;\n    background-color: lightblue;\n    padding: 20px;\n}`,
+      qAr: "ما لون خلفية الجزء الرئيسي main؟",
+      qEn: "What is the background color of main?",
+      options: [
+        { ar: "أصفر فاتح (lightgoldenrodyellow)", en: "Light goldenrod yellow" },
+        { ar: "أخضر داكن (darkcyan)", en: "Dark cyan" },
+        { ar: "بني فاتح (burlywood)", en: "Burlywood" },
+        { ar: "أزرق فاتح (lightblue)", en: "Light blue" }
+      ],
+      answer: 3,
+      expAr: "الخاصية background-color: lightblue تلوّن خلفية main بالأزرق الفاتح.",
+      expEn: "background-color: lightblue gives the main section a light blue background."
+    },
+    {
+      id: 21,
+      topic: "CSS Grid",
+      code: `footer {\n    grid-area: f;\n    text-align: center;\n}`,
+      qAr: "ماذا تفعل text-align: center داخل footer؟",
+      qEn: "What does text-align: center do inside footer?",
+      options: [
+        { ar: "تحاذي النص إلى جهة اليسار", en: "Aligns text to the left" },
+        { ar: "تضع النص في منتصف الفوتر أفقياً", en: "Centers the text horizontally" },
+        { ar: "تضع خطاً في منتصف الكلمات", en: "Draws a line through text" },
+        { ar: "ترفع الفوتر إلى أعلى الصفحة", en: "Moves the footer to the top" }
+      ],
+      answer: 1,
+      expAr: "text-align: center توسّط النص أفقياً داخل العنصر.",
+      expEn: "text-align: center horizontally centers inline text inside the footer."
+    },
+    {
+      id: 22,
+      topic: "Colors",
+      code: `footer {\n    background-color: rgb(33, 33, 33);\n    color: rgb(198, 198, 198);\n}`,
+      qAr: "ماذا يمثل اللون rgb(33, 33, 33) في خلفية footer؟",
+      qEn: "What kind of color is rgb(33, 33, 33) in the footer?",
+      options: [
+        { ar: "رمادي داكن جداً (قريب من الأسود)", en: "Very dark gray (near black)" },
+        { ar: "أبيض ناصع تماماً", en: "Pure bright white" },
+        { ar: "أحمر فاقع", en: "Bright red" },
+        { ar: "أزرق سماوي", en: "Sky blue" }
+      ],
+      answer: 0,
+      expAr: "عندما تتساوى قيم R و G و B وتكون صغيرة (33)، ينتج لون رمادي غامق جداً.",
+      expEn: "Equal low RGB values (33, 33, 33) produce a very dark charcoal gray."
+    },
+    {
+      id: 23,
+      topic: "Viewport Units",
+      code: `.container {\n    height: 100vh;\n}`,
+      qAr: "ماذا تعني الوحدة 100vh في ارتفاع .container؟",
+      qEn: "What does height: 100vh mean for .container?",
+      options: [
+        { ar: "100 بكسل فقط", en: "Only 100 pixels tall" },
+        { ar: "100 سنتيمتر بالضبط", en: "Exactly 100 centimeters" },
+        { ar: "100% من ارتفاع شاشة العرض", en: "100% of the viewport height" },
+        { ar: "100% من عرض الشاشة فقط", en: "100% of the viewport width" }
+      ],
+      answer: 2,
+      expAr: "vh هي اختصار لـ Viewport Height، لذا 100vh تملأ كامل ارتفاع الشاشة.",
+      expEn: "vh stands for viewport height, so 100vh fills the full height of the browser window."
+    },
+    {
+      id: 24,
+      topic: "CSS Grid",
+      code: `.container {\n    display: grid;\n}`,
+      qAr: "ماذا تفعل خاصية display: grid للعنصر .container؟",
+      qEn: "What does display: grid do to .container?",
+      options: [
+        { ar: "تخفي حدود الصفحة", en: "Hides the page borders" },
+        { ar: "ترسم جدولاً نصياً فقط", en: "Draws a text table only" },
+        { ar: "تكرر خلفية الصفحة", en: "Repeats the page background" },
+        { ar: "تحوّله إلى شبكة من صفوف وأعمدة", en: "Turns it into a rows-and-columns grid" }
+      ],
+      answer: 3,
+      expAr: "display: grid تفعّل نظام الشبكة (CSS Grid) لتقسيم الصفحة إلى صفوف وأعمدة.",
+      expEn: "display: grid enables CSS Grid layout to organize elements into rows and columns."
+    },
+    {
+      id: 25,
+      topic: "CSS Grid",
+      code: `grid-template-columns: 220px 1fr;`,
+      qAr: "كم عدد الأعمدة في الشبكة حسب هذا السطر؟",
+      qEn: "How many columns does this grid have?",
+      options: [
+        { ar: "عمود واحد فقط", en: "Only 1 column" },
+        { ar: "عمودان (الأول 220px والثاني 1fr)", en: "2 columns (220px and 1fr)" },
+        { ar: "ثلاثة أعمدة متساوية", en: "3 equal columns" },
+        { ar: "أربعة أعمدة", en: "4 columns" }
+      ],
+      answer: 1,
+      expAr: "وجود قيمتين (220px و 1fr) يعني أن الشبكة مكوّنة من عمودين.",
+      expEn: "Two track values (220px and 1fr) define a 2-column grid."
+    },
+    {
+      id: 26,
+      topic: "CSS Grid",
+      code: `grid-template-columns: 220px 1fr;`,
+      qAr: "ماذا تعني الوحدة 1fr للعمود الثاني؟",
+      qEn: "What does 1fr mean for the second column?",
+      options: [
+        { ar: "يأخذ باقي المساحة المتاحة من العرض", en: "Takes the remaining available width" },
+        { ar: "عرضه 1 بكسل فقط", en: "Its width is only 1 pixel" },
+        { ar: "يكون مخفياً في الشاشات الكبيرة", en: "Hidden on large screens" },
+        { ar: "عرضه ثابت 220 بكسل دائماً", en: "Always fixed at 220 pixels" }
+      ],
+      answer: 0,
+      expAr: "fr تعني fraction (جزء متاح)، فتجعل العمود الثاني يملأ كل المساحة المتبقية بعد 220px.",
+      expEn: "1fr (one fraction) fills all remaining horizontal space after the 220px column."
+    },
+    {
+      id: 27,
+      topic: "CSS Grid",
+      code: `grid-template-rows: auto 1fr auto;`,
+      qAr: "كم عدد الصفوف في .container حسب هذا السطر؟",
+      qEn: "How many rows are defined in .container?",
+      options: [
+        { ar: "صف واحد", en: "1 row" },
+        { ar: "صفّان", en: "2 rows" },
+        { ar: "ثلاثة صفوف", en: "3 rows" },
+        { ar: "خمسة صفوف", en: "5 rows" }
+      ],
+      answer: 2,
+      expAr: "توجد ثلاث قيم (auto ثم 1fr ثم auto)، أي 3 صفوف: الهيدر، المحتوى، والفوتر.",
+      expEn: "Three values (auto, 1fr, auto) define 3 rows: header, middle content, and footer."
+    },
+    {
+      id: 28,
+      topic: "CSS Grid",
+      code: `grid-template-rows: auto 1fr auto;`,
+      qAr: "ماذا يعني auto في الصف الأول والأخير؟",
+      qEn: "What does auto mean for the first and last rows?",
+      options: [
+        { ar: "ارتفاع ثابت 500 بكسل", en: "Fixed height of 500 pixels" },
+        { ar: "ارتفاع يساوي صفر", en: "Height equal to zero" },
+        { ar: "ارتفاع يملأ كل الشاشة", en: "Height fills the whole screen" },
+        { ar: "يتحدد الارتفاع تلقائياً حسب المحتوى", en: "Height adjusts automatically to content" }
+      ],
+      answer: 3,
+      expAr: "القيمة auto تجعل ارتفاع الهيدر والفوتر مناسباً تماماً لحجم محتواهما.",
+      expEn: "auto sizes the header and footer rows automatically to fit their content."
+    },
+    {
+      id: 29,
+      topic: "CSS Grid",
+      code: `grid-template-areas:\n    "h h"\n    "s m"\n    "f f";`,
+      qAr: "لماذا تكرر الحرف h مرتين في الصف الأول \"h h\"؟",
+      qEn: "Why is h written twice in the first row \"h h\"?",
+      options: [
+        { ar: "لعمل صفّين للهيدر", en: "To create two header rows" },
+        { ar: "ليمـتد الهيدر عبر العمودين بالكامل", en: "So header spans across both columns" },
+        { ar: "لتكرار نص الهيدر مرتين", en: "To repeat header text twice" },
+        { ar: "لإخفاء الهيدر من العمود الأول", en: "To hide header in column one" }
+      ],
+      answer: 1,
+      expAr: "كتابة \"h h\" تجعل عنصر header يشغل العمود الأول والثاني معاً في أعلى الصفحة.",
+      expEn: "Writing \"h h\" makes the header span across both columns of the top row."
+    },
+    {
+      id: 30,
+      topic: "CSS Grid",
+      code: `grid-template-areas:\n    "h h"\n    "s m"\n    "f f";`,
+      qAr: "أي منطقتين تظهران بجانب بعضهما في الصف الأوسط؟",
+      qEn: "Which two areas sit side by side in the middle row?",
+      options: [
+        { ar: "aside (s) و main (m)", en: "aside (s) and main (m)" },
+        { ar: "header (h) و footer (f)", en: "header (h) and footer (f)" },
+        { ar: "header (h) و main (m)", en: "header (h) and main (m)" },
+        { ar: "aside (s) و footer (f)", en: "aside (s) and footer (f)" }
+      ],
+      answer: 0,
+      expAr: "الصف الثاني هو \"s m\"، فيظهر الشريط الجانبي s بجانب المحتوى الرئيسي m.",
+      expEn: "The second row \"s m\" places the sidebar (s) next to the main content (m)."
+    },
+    {
+      id: 31,
+      topic: "CSS Grid",
+      code: `grid-template-areas:\n    "h h"\n    "s m"\n    "f f";`,
+      qAr: "أين يقع عنصر footer (f) في تخطيط الصفحة؟",
+      qEn: "Where is footer (f) placed in the page layout?",
+      options: [
+        { ar: "في الصف الأول بالأعلى", en: "In the top first row" },
+        { ar: "في العمود الأيمن فقط", en: "In the right column only" },
+        { ar: "في الصف الأخير ويمتد على العمودين", en: "In the bottom row spanning both columns" },
+        { ar: "في منتصف الشاشة فوق main", en: "In the center over main" }
+      ],
+      answer: 2,
+      expAr: "السطر الأخير \"f f\" يضع الفوتر في أسفل الصفحة ممتداً عبر العمودين.",
+      expEn: "The bottom row \"f f\" spans the footer across the full width at the bottom."
+    },
+    {
+      id: 32,
+      topic: "Selectors",
+      code: `aside h4 {\n    margin-bottom: 25px;\n}`,
+      qAr: "أي عناصر يستهدفها المحدد aside h4؟",
+      qEn: "Which elements does the selector aside h4 target?",
+      options: [
+        { ar: "كل عناوين h4 في الصفحة بالكامل", en: "Every h4 on the entire page" },
+        { ar: "عنصر aside فقط بدون عناوين", en: "Only aside without headings" },
+        { ar: "عناوين h4 الموجودة داخل footer", en: "h4 headings inside footer" },
+        { ar: "عناوين h4 الموجودة داخل aside فقط", en: "Only h4 headings inside aside" }
+      ],
+      answer: 3,
+      expAr: "المسافة بين aside و h4 تعني: اختر فقط وسوم h4 التي تقع داخل aside.",
+      expEn: "The descendant selector aside h4 styles only h4 elements nested inside aside."
+    },
+    {
+      id: 33,
+      topic: "Shadows",
+      code: `aside h4 {\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.397);\n}`,
+      qAr: "ما وظيفة خاصية text-shadow؟",
+      qEn: "What does the text-shadow property do?",
+      options: [
+        { ar: "ترسم خطاً أسفل النص", en: "Draws a line under text" },
+        { ar: "تضيف ظلاً خفيفاً خلف حروف النص", en: "Adds a soft shadow behind text letters" },
+        { ar: "تغيّر خلفية الصندوق إلى الأسود", en: "Turns the box background black" },
+        { ar: "تزيد المسافة بين السطور", en: "Increases space between lines" }
+      ],
+      answer: 1,
+      expAr: "text-shadow تضيف ظلاً للنص نفسه، بعكس box-shadow التي تضيف ظلاً للصندوق.",
+      expEn: "text-shadow adds a shadow to text characters, whereas box-shadow shadows the box."
+    },
+    {
+      id: 34,
+      topic: "Colors & Alpha",
+      code: `rgba(0, 0, 0, 0.397)`,
+      qAr: "في ماذا تتحكم القيمة الرابعة (0.397) في rgba؟",
+      qEn: "What does the fourth value (0.397) control in rgba()?",
+      options: [
+        { ar: "درجة الشفافية (Alpha / Opacity)", en: "Transparency level (Alpha / Opacity)" },
+        { ar: "نسبة اللون الأصفر", en: "Amount of yellow color" },
+        { ar: "حجم الظل بالبكسل", en: "Size of the shadow in pixels" },
+        { ar: "زاوية دوران اللون", en: "Rotation angle of color" }
+      ],
+      answer: 0,
+      expAr: "الحرف a في rgba يعني Alpha (الشفافية)، وتتراوح قيمته من 0 (شفاف تماماً) إلى 1 (معتم).",
+      expEn: "The a in rgba() stands for alpha transparency, ranging from 0 (transparent) to 1 (opaque)."
+    },
+    {
+      id: 35,
+      topic: "Spacing",
+      code: `aside h4 {\n    margin-bottom: 25px;\n}`,
+      qAr: "أين تضيف خاصية margin-bottom: 25px المسافة؟",
+      qEn: "Where does margin-bottom: 25px add space?",
+      options: [
+        { ar: "أعلى العنوان فقط", en: "Above the heading only" },
+        { ar: "يمين العنوان فقط", en: "To the right of the heading" },
+        { ar: "أسفل العنوان خارجياً", en: "Below the heading (outer space)" },
+        { ar: "داخل حدود العنوان من الأعلى", en: "Inside the top of the heading" }
+      ],
+      answer: 2,
+      expAr: "margin-bottom تضيف مسافة فارغة أسفل العنصر لإبعاده عن العناصر التي تليه.",
+      expEn: "margin-bottom adds outer spacing below an element to separate it from what follows."
+    },
+    {
+      id: 36,
+      topic: "Sidebar Items",
+      code: `aside ul li {\n    border: 1px solid black;\n    width: 150px;\n}`,
+      qAr: "ما عرض كل عنصر قائمة داخل aside؟",
+      qEn: "What is the width of each list item inside aside?",
+      options: [
+        { ar: "220 بكسل", en: "220 pixels" },
+        { ar: "100 بكسل", en: "100 pixels" },
+        { ar: "20 بكسل", en: "20 pixels" },
+        { ar: "150 بكسل", en: "150 pixels" }
+      ],
+      answer: 3,
+      expAr: "الخاصية width: 150px تحدد عرض كل عنصر li داخل الشريط الجانبي بـ 150 بكسل.",
+      expEn: "width: 150px sets each sidebar list item to a width of 150 pixels."
+    },
+    {
+      id: 37,
+      topic: "Sidebar Items",
+      code: `aside ul li {\n    background-color: burlywood;\n    margin-bottom: 5px;\n}`,
+      qAr: "ما فائدة margin-bottom: 5px في عناصر قائمة aside؟",
+      qEn: "Why is margin-bottom: 5px used on aside list items?",
+      options: [
+        { ar: "لتغيير لون الخلفية إلى البني", en: "To change background color to brown" },
+        { ar: "لترك فراغ صغير بين كل عنصر والذي يليه", en: "To leave a small gap between stacked items" },
+        { ar: "لجعل العناصر بجانب بعضها أفقياً", en: "To place items side by side" },
+        { ar: "لإزالة الإطار الأسود حول العناصر", en: "To remove the black border" }
+      ],
+      answer: 1,
+      expAr: "margin-bottom: 5px تفصل بين أزرار القائمة الجانبية بمسافة 5 بكسل حتى لا تلتصق ببعضها.",
+      expEn: "margin-bottom: 5px separates each sidebar item vertically by 5 pixels."
+    },
+    {
+      id: 38,
+      topic: "Hover Effects",
+      code: `aside ul li:hover {\n    background-color: rgb(146, 119, 85);\n    color: white;\n}`,
+      qAr: "ماذا يحدث لنص عنصر القائمة في aside عند الوقوف عليه بالماوس؟",
+      qEn: "What happens to the text color of an aside list item on hover?",
+      options: [
+        { ar: "يتحول لون النص إلى الأبيض", en: "The text color turns white" },
+        { ar: "يتحول لون النص إلى الأصفر", en: "The text color turns yellow" },
+        { ar: "يتحول لون النص إلى الأزرق", en: "The text color turns blue" },
+        { ar: "يختفي النص تماماً", en: "The text disappears completely" }
+      ],
+      answer: 0,
+      expAr: "في قاعدة aside ul li:hover تم تعيين color: white فيصبح النص أبيض على خلفية بنية داكنة.",
+      expEn: "aside ul li:hover sets color: white so the text contrasts clearly on the darker background."
+    },
+    {
+      id: 39,
+      topic: "Borders",
+      code: `main h4 {\n    border-bottom: 2px solid;\n}`,
+      qAr: "أين يظهر الإطار عند استخدام border-bottom: 2px solid؟",
+      qEn: "Where does the border appear with border-bottom: 2px solid?",
+      options: [
+        { ar: "حول الجهات الأربع للعنوان", en: "On all four sides" },
+        { ar: "أعلى العنوان فقط", en: "On the top edge only" },
+        { ar: "أسفل العنوان فقط كخط سفلي", en: "Along the bottom edge only" },
+        { ar: "على اليسار فقط", en: "On the left edge only" }
+      ],
+      answer: 2,
+      expAr: "border-bottom يرسم خطاً أسفل العنصر فقط دون بقية الجوانب.",
+      expEn: "border-bottom draws a border strictly along the bottom edge of the heading."
+    },
+    {
+      id: 40,
+      topic: "Sizing",
+      code: `main h4 {\n    border-bottom: 2px solid;\n    width: fit-content;\n}`,
+      qAr: "ما فائدة width: fit-content مع العنوان main h4؟",
+      qEn: "What does width: fit-content do for main h4?",
+      options: [
+        { ar: "يجعل العنوان يملأ عرض الصفحة بالكامل", en: "Stretches heading across the full page" },
+        { ar: "يخفي الخط السفلي تماماً", en: "Hides the bottom border completely" },
+        { ar: "يجعل العرض 50% من الشاشة", en: "Sets width to 50% of the screen" },
+        { ar: "يجعل العرض والخط السفلي على قد النص فقط", en: "Sizes the width and underline to fit the text" }
+      ],
+      answer: 3,
+      expAr: "fit-content تجعل عرض h4 مساوياً تماماً لطول الكلمة، فلا يمتد الخط السفلي لنهاية السطر.",
+      expEn: "width: fit-content shrinks the block to match the text length so the bottom border fits neatly."
+    },
+    {
+      id: 41,
+      topic: "CSS Comments",
+      code: `.projects {\n    /* background-color: green; */\n    display: flex;\n}`,
+      qAr: "لماذا لا يظهر اللون الأخضر في خلفية .projects؟",
+      qEn: "Why does the green background not appear on .projects?",
+      options: [
+        { ar: "لأن اللون الأخضر غير مدعوم في CSS", en: "Because green is not valid in CSS" },
+        { ar: "لأن السطر مكتوب كتعليق /* ... */ فيتجاهله المتصفح", en: "Because it is commented out with /* ... */" },
+        { ar: "لأن display: flex تمنع الألوان", en: "Because display: flex blocks colors" },
+        { ar: "لأن اسم الكلاس غير صحيح", en: "Because the class name is invalid" }
+      ],
+      answer: 1,
+      expAr: "السطر محاط بـ /* و */ أي أنه تعليق معطّل لا ينفذه المتصفح.",
+      expEn: "Code wrapped inside /* ... */ is a CSS comment and is ignored by the browser."
+    },
+    {
+      id: 42,
+      topic: "Flexbox Wrap",
+      code: `.projects {\n    display: flex;\n    gap: 5px;\n    flex-wrap: wrap;\n}`,
+      qAr: "ما وظيفة خاصية flex-wrap: wrap؟",
+      qEn: "What does flex-wrap: wrap do?",
+      options: [
+        { ar: "تنقل العناصر الزائدة إلى سطر جديد عند ضيق المساحة", en: "Wraps extra items onto a new line when space runs out" },
+        { ar: "تضغط كل العناصر في سطر واحد بالقوة", en: "Forces all items onto a single line" },
+        { ar: "تحذف العناصر التي لا تتسع في الشاشة", en: "Deletes items that do not fit" },
+        { ar: "تقلب ترتيب العناصر من الأسفل للأعلى", en: "Reverses items from bottom to top" }
+      ],
+      answer: 0,
+      expAr: "flex-wrap: wrap تسمح لبطاقات المشاريع بالنزول لسطر جديد تلقائياً بدلاً من الخروج خارج الشاشة.",
+      expEn: "flex-wrap: wrap allows flex items to flow onto multiple lines when they run out of width."
+    },
+    {
+      id: 43,
+      topic: "Shorthand Padding",
+      code: `.projects div {\n    padding: 5px 10px;\n}`,
+      qAr: "ماذا تعني القيمتان 5px 10px في خاصية padding؟",
+      qEn: "What do the two values 5px 10px mean in padding?",
+      options: [
+        { ar: "5px لليسار و 10px لليمين", en: "5px left and 10px right" },
+        { ar: "5px للأعلى فقط و 10px للأسفل فقط", en: "5px top only and 10px bottom only" },
+        { ar: "5px للأعلى والأسفل، و 10px لليمين واليسار", en: "5px top/bottom, and 10px left/right" },
+        { ar: "15px لجميع الجهات الأربع", en: "15px on all four sides" }
+      ],
+      answer: 2,
+      expAr: "عند كتابة قيمتين لـ padding: الأولى للأعلى والأسفل (5px)، والثانية لليمين واليسار (10px).",
+      expEn: "With two padding values, the first applies to top/bottom (5px) and the second to left/right (10px)."
+    },
+    {
+      id: 44,
+      topic: "Typography",
+      code: `.projects div {\n    font-size: 20px;\n    font-weight: bold;\n}`,
+      qAr: "ما حجم الخط داخل بطاقات المشاريع .projects div؟",
+      qEn: "What is the font size inside .projects div cards?",
+      options: [
+        { ar: "10 بكسل", en: "10 pixels" },
+        { ar: "15 بكسل", en: "15 pixels" },
+        { ar: "8 بكسل", en: "8 pixels" },
+        { ar: "20 بكسل", en: "20 pixels" }
+      ],
+      answer: 3,
+      expAr: "الخاصية font-size: 20px تحدد حجم النص بـ 20 بكسل.",
+      expEn: "font-size: 20px sets the text height to 20 pixels."
+    },
+    {
+      id: 45,
+      topic: "Borders",
+      code: `.projects div {\n    border: 3px solid black;\n    border-radius: 8px;\n}`,
+      qAr: "ما سُمك ولون الإطار حول كل مشروع في .projects div؟",
+      qEn: "What is the thickness and color of the border on .projects div?",
+      options: [
+        { ar: "1px رمادي", en: "1px gray" },
+        { ar: "3px أسود متصل", en: "3px solid black" },
+        { ar: "8px أصفر", en: "8px yellow" },
+        { ar: "2px أزرق", en: "2px blue" }
+      ],
+      answer: 1,
+      expAr: "border: 3px solid black ترسم إطاراً أسود متصلاً بسُمك 3 بكسل.",
+      expEn: "border: 3px solid black creates a 3-pixel thick solid black border."
+    },
+    {
+      id: 46,
+      topic: "Links Styling",
+      code: `.projects div a {\n    text-decoration: none;\n    color: white;\n}`,
+      qAr: "ماذا تفعل text-decoration: none للروابط <a>؟",
+      qEn: "What does text-decoration: none do to <a> links?",
+      options: [
+        { ar: "تزيل الخط الافتراضي الموجود أسفل الرابط", en: "Removes the default underline under links" },
+        { ar: "تعطّل الضغط على الرابط تماماً", en: "Disables clicking the link" },
+        { ar: "تحوّل الرابط إلى خط مائل", en: "Makes the link italic" },
+        { ar: "تخفي نص الرابط من الصفحة", en: "Hides the link text completely" }
+      ],
+      answer: 0,
+      expAr: "الروابط في المتصفح يظهر تحتها خط افتراضي، وtext-decoration: none تزيل هذا الخط.",
+      expEn: "Links are underlined by default; text-decoration: none removes that underline."
+    },
+    {
+      id: 47,
+      topic: "Selectors",
+      code: `.projects div a {\n    color: white;\n}`,
+      qAr: "ما الذي يمثله الحرف a في المحدد .projects div a؟",
+      qEn: "What does a represent in the selector .projects div a?",
+      options: [
+        { ar: "وسم الصورة في HTML", en: "An HTML image tag" },
+        { ar: "وسم الشريط الجانبي", en: "The sidebar element" },
+        { ar: "وسم الرابط التشعبي <a>", en: "An anchor link <a> tag" },
+        { ar: "اسم منطقة في Grid", en: "A CSS Grid area name" }
+      ],
+      answer: 2,
+      expAr: "الوسم <a> (Anchor) هو وسم الروابط في HTML.",
+      expEn: "a is the HTML anchor tag used for hyperlinks."
+    },
+    {
+      id: 48,
+      topic: "Hover Effects",
+      code: `.projects div:hover {\n    background-color: rgb(216, 159, 12);\n    color: rgb(235, 213, 190);\n}`,
+      qAr: "ما الذي يتغير في .projects div عند الوقوف بالماوس عليه؟",
+      qEn: "What changes on .projects div when you hover over it?",
+      options: [
+        { ar: "حجم الخط فقط", en: "Only the font size" },
+        { ar: "عرض الصفحة بالكامل", en: "The full page width" },
+        { ar: "سُمك الإطار فقط", en: "Only the border width" },
+        { ar: "لون الخلفية ولون النص", en: "The background color and text color" }
+      ],
+      answer: 3,
+      expAr: "قاعدة :hover تغيّر كلاً من background-color و color بلون ذهبي أفتح قليلاً.",
+      expEn: "The :hover rule updates both background-color and color."
+    },
+    {
+      id: 49,
+      topic: "Active Effects",
+      code: `.projects div:active {\n    scale: 0.9;\n}`,
+      qAr: "ماذا يحدث لبطاقة المشروع أثناء الضغط عليها بالماوس؟",
+      qEn: "What happens to a project card while it is clicked?",
+      options: [
+        { ar: "تكبر بنسبة 90%", en: "Grows larger by 90%" },
+        { ar: "تصغر قليلاً إلى 90% من حجمها", en: "Shrinks slightly to 90% of its size" },
+        { ar: "تنتقل إلى أسفل الفوتر", en: "Moves below the footer" },
+        { ar: "يتغير لونها إلى الأسود", en: "Turns completely black" }
+      ],
+      answer: 1,
+      expAr: "scale: 0.9 تصغّر البطاقة إلى 90% من حجمها الأصلي أثناء النقر لتعطي تأثير الضغط.",
+      expEn: "scale: 0.9 scales the card down to 90% while pressed, creating a click feedback effect."
+    },
+    {
+      id: 50,
+      topic: "Class Selectors",
+      code: `.container { ... }\n.projects { ... }`,
+      qAr: "لماذا بدأ كل من .container و .projects بنقطة (.) بينما nav و main بدون نقطة؟",
+      qEn: "Why do .container and .projects start with a dot (.) while nav and main do not?",
+      options: [
+        { ar: "لأن .container و .projects أسماء Classes بينما nav و main وسوم HTML", en: "Because .container & .projects are classes, while nav & main are HTML tags" },
+        { ar: "لأن النقطة تجعل العنصر أكبر حجماً", en: "Because a dot makes elements larger" },
+        { ar: "لأن nav و main أسماء IDs", en: "Because nav and main are IDs" },
+        { ar: "لا يوجد أي فرق بينهما في CSS", en: "There is no difference in CSS" }
+      ],
+      answer: 0,
+      expAr: "في CSS نكتب النقطة (.) قبل اسم الـ class، بينما نكتب اسم وسم HTML (مثل nav و main) مباشرة بدون نقطة.",
+      expEn: "CSS class selectors start with a dot (.), whereas HTML element/tag selectors like nav and main do not."
+    }
+  ];
+
+  // State
+  let studentName = "";
+  let answers = {};
+  let currentIndex = 0;
+  let fullViewMode = false;
+  let soundEnabled = true;
+  let audioCtx = null;
+  let lockedAttempt = null;
+  let reviewFilter = "all";
+
+  // DOM refs
+  const startScreen = document.getElementById("start-screen");
+  const quizScreen = document.getElementById("quiz-screen");
+  const resultScreen = document.getElementById("result-screen");
+
+  const startForm = document.getElementById("start-form");
+  const nameInput = document.getElementById("student-name-input");
+  const nameError = document.getElementById("name-error");
+  const displayStudentName = document.getElementById("display-student-name");
+
+  const progressFill = document.getElementById("progress-fill");
+  const progressRunner = document.getElementById("progress-runner");
+  const progressLabel = document.getElementById("progress-label");
+  const currentStepLabel = document.getElementById("current-step-label");
+
+  const navGridPanel = document.getElementById("nav-grid-panel");
+  const navGrid = document.getElementById("nav-grid");
+  const questionsContainer = document.getElementById("questions-container");
+
+  const singleNavFooter = document.getElementById("single-nav-footer");
+  const fullSubmitFooter = document.getElementById("full-submit-footer");
+  const prevBtn = document.getElementById("prev-btn");
+  const nextBtn = document.getElementById("next-btn");
+  const toggleViewBtn = document.getElementById("toggle-view-btn");
+  const toggleMapBtn = document.getElementById("toggle-map-btn");
+
+  const codeModal = document.getElementById("code-modal");
+  const fullCodeDisplay = document.getElementById("full-code-display");
+  const submitModal = document.getElementById("submit-modal");
+  const submitModalMsg = document.getElementById("submit-modal-msg");
+  const unlockModal = document.getElementById("unlock-modal");
+  const unlockForm = document.getElementById("unlock-form");
+  const unlockInput = document.getElementById("unlock-passcode-input");
+  const unlockError = document.getElementById("unlock-error");
+
+  const soundToggleStart = document.getElementById("sound-toggle-start");
+  const soundToggleQuiz = document.getElementById("sound-toggle-quiz");
+
+  // Offline Web Audio FX
+  function playTone(freq, duration, type, gainVal) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal || 0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.12));
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (duration || 0.12));
+    } catch (e) {}
+  }
+  function playSelectSound() { playTone(540, 0.09, "triangle", 0.05); }
+  function playNavSound() { playTone(420, 0.07, "sine", 0.04); }
+  function playFanfare(passed) {
+    if (!soundEnabled) return;
+    const notes = passed ? [523, 659, 784, 1046] : [392, 349, 311];
+    notes.forEach((n, idx) => setTimeout(() => playTone(n, 0.22, "triangle", 0.07), idx * 110));
+  }
+
+  function updateSoundButtons() {
+    soundToggleStart.textContent = soundEnabled ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+    soundToggleQuiz.textContent = soundEnabled ? "🔊" : "🔇";
+  }
+
+  // Safe HTML escape + SINGLE-PASS CSS syntax highlighter (never nests or corrupts tags!)
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlightCSS(code) {
+    const tokenRegex = /(\/\*[\s\S]*?\*\/)|('[^']*'|"[^"]*")|(:hover|:active)|([a-z-]+)(?=\s*:)|(\b\d+(?:\.\d+)?(?:px|vh|fr|s|%)?\b)/g;
+    let out = "";
+    let lastIndex = 0;
+    let m;
+    while ((m = tokenRegex.exec(code)) !== null) {
+      if (m.index > lastIndex) {
+        out += escapeHtml(code.slice(lastIndex, m.index));
+      }
+      const full = escapeHtml(m[0]);
+      if (m[1]) {
+        out += '<span class="tok-cmt">' + full + '</span>';
+      } else if (m[2]) {
+        out += '<span class="tok-str">' + full + '</span>';
+      } else if (m[3]) {
+        out += '<span class="tok-pseudo">' + full + '</span>';
+      } else if (m[4]) {
+        out += '<span class="tok-prop">' + full + '</span>';
+      } else if (m[5]) {
+        out += '<span class="tok-num">' + full + '</span>';
+      } else {
+        out += full;
+      }
+      lastIndex = tokenRegex.lastIndex;
+    }
+    if (lastIndex < code.length) {
+      out += escapeHtml(code.slice(lastIndex));
+    }
+    return out;
+  }
+
+  // LocalStorage wrapped in try/catch
+  function loadLockedAttempt() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function saveLockedAttempt(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function clearLockedAttempt() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function buildQuestionCardHTML(qObj, idx) {
+    const letters = ["A", "B", "C", "D"];
+    const selected = answers[qObj.id];
+    const optionsHTML = qObj.options.map((opt, optIdx) => {
+      const isSelected = selected === optIdx;
+      return `
+        <button type="button" class="option-btn ${isSelected ? "selected" : ""}" data-qid="${qObj.id}" data-opt="${optIdx}">
+          <span class="opt-letter">${letters[optIdx]}</span>
+          <span class="opt-text-wrap">
+            <span class="opt-ar">${escapeHtml(opt.ar)}</span>
+            <span class="opt-en">${escapeHtml(opt.en)}</span>
+          </span>
+        </button>
+      `;
+    }).join("");
+
+    return `
+      <article class="card question-card animate-in" id="q-card-${qObj.id}">
+        <div class="q-header">
+          <span class="q-number">السؤال ${idx + 1} من ${QUESTIONS.length} • Q${idx + 1}</span>
+          <span class="q-topic">${escapeHtml(qObj.topic)}</span>
+        </div>
+        <div class="code-box">
+          <div class="code-box-bar">
+            <span class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+            <span>CSS Snippet</span>
+          </div>
+          <pre class="code-pre">${highlightCSS(qObj.code)}</pre>
+        </div>
+        <div class="q-bilingual">
+          <div class="q-ar">${escapeHtml(qObj.qAr)}</div>
+          <div class="q-en">${escapeHtml(qObj.qEn)}</div>
+        </div>
+        <div class="options-list">
+          ${optionsHTML}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNavGrid() {
+    navGrid.innerHTML = QUESTIONS.map((qObj, idx) => {
+      const isAns = answers[qObj.id] !== undefined;
+      const isCur = !fullViewMode && idx === currentIndex;
+      return `<button type="button" class="nav-pill ${isAns ? "answered" : ""} ${isCur ? "current" : ""}" data-jump="${idx}">${idx + 1}</button>`;
+    }).join("");
+  }
+
+  function updateProgressUI() {
+    const answeredCount = Object.keys(answers).length;
+    const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+    progressFill.style.width = pct + "%";
+    progressRunner.style.left = Math.min(93, Math.max(4, pct)) + "%";
+    progressLabel.textContent = `تمت الإجابة على ${answeredCount} من ${QUESTIONS.length} (${pct}%)`;
+    currentStepLabel.textContent = fullViewMode
+      ? `عرض جميع الأسئلة (${QUESTIONS.length})`
+      : `السؤال ${currentIndex + 1} / ${QUESTIONS.length}`;
+    renderNavGrid();
+  }
+
+  function renderQuiz() {
+    if (fullViewMode) {
+      questionsContainer.innerHTML = QUESTIONS.map((qObj, idx) => buildQuestionCardHTML(qObj, idx)).join("");
+      singleNavFooter.classList.add("hidden");
+      fullSubmitFooter.classList.remove("hidden");
+      toggleViewBtn.textContent = "🎯 سؤال بسؤال";
+    } else {
+      questionsContainer.innerHTML = buildQuestionCardHTML(QUESTIONS[currentIndex], currentIndex);
+      singleNavFooter.classList.remove("hidden");
+      fullSubmitFooter.classList.add("hidden");
+      toggleViewBtn.textContent = "📋 عرض الكل";
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === QUESTIONS.length - 1;
+    }
+    updateProgressUI();
+  }
+
+  questionsContainer.addEventListener("click", (e) => {
+    const btn = e.target.closest(".option-btn");
+    if (!btn) return;
+    const qid = Number(btn.getAttribute("data-qid"));
+    const optIdx = Number(btn.getAttribute("data-opt"));
+    answers[qid] = optIdx;
+    playSelectSound();
+    const card = btn.closest(".question-card");
+    if (card) {
+      card.querySelectorAll(".option-btn").forEach((b) => {
+        b.classList.toggle("selected", Number(b.getAttribute("data-opt")) === optIdx);
+      });
+    }
+    updateProgressUI();
+  });
+
+  navGrid.addEventListener("click", (e) => {
+    const pill = e.target.closest(".nav-pill");
+    if (!pill) return;
+    const idx = Number(pill.getAttribute("data-jump"));
+    playNavSound();
+    if (fullViewMode) {
+      const target = document.getElementById(`q-card-${QUESTIONS[idx].id}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      currentIndex = idx;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  startForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const trimmed = nameInput.value.trim();
+    if (!trimmed) {
+      nameError.textContent = "من فضلك اكتب اسمك أولاً للبدء / Please enter your name first.";
+      nameInput.focus();
+      return;
+    }
+    nameError.textContent = "";
+    studentName = trimmed;
+    displayStudentName.textContent = studentName;
+    playSelectSound();
+    startScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      playNavSound();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+  nextBtn.addEventListener("click", () => {
+    if (currentIndex < QUESTIONS.length - 1) {
+      currentIndex++;
+      playNavSound();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+  toggleViewBtn.addEventListener("click", () => {
+    fullViewMode = !fullViewMode;
+    playNavSound();
+    renderQuiz();
+  });
+  toggleMapBtn.addEventListener("click", () => {
+    navGridPanel.classList.toggle("hidden");
+    playNavSound();
+  });
+
+  function handleSoundToggle() {
+    soundEnabled = !soundEnabled;
+    updateSoundButtons();
+    if (soundEnabled) playSelectSound();
+  }
+  soundToggleStart.addEventListener("click", handleSoundToggle);
+  soundToggleQuiz.addEventListener("click", handleSoundToggle);
+
+  function openCodeModal() {
+    fullCodeDisplay.innerHTML = highlightCSS(FULL_CSS_CODE);
+    codeModal.classList.remove("hidden");
+    playNavSound();
+  }
+  function closeCodeModal() { codeModal.classList.add("hidden"); }
+  document.getElementById("open-code-start-btn").addEventListener("click", openCodeModal);
+  document.getElementById("open-code-quiz-btn").addEventListener("click", openCodeModal);
+  document.getElementById("close-code-modal-btn").addEventListener("click", closeCodeModal);
+  codeModal.addEventListener("click", (e) => { if (e.target === codeModal) closeCodeModal(); });
+
+  function openSubmitModal() {
+    const answeredCount = Object.keys(answers).length;
+    const remaining = QUESTIONS.length - answeredCount;
+    if (remaining > 0) {
+      submitModalMsg.innerHTML = `لقد أجبت على <strong>${answeredCount} من ${QUESTIONS.length}</strong> سؤالاً. يتبقى <strong>${remaining}</strong> سؤال بدون إجابة وسيُحتسب خطأ.`;
+    } else {
+      submitModalMsg.innerHTML = `رائع! لقد أجبت على جميع الأسئلة (<strong>${QUESTIONS.length} / ${QUESTIONS.length}</strong>). هل أنت مستعد لتأكيد التسليم؟`;
+    }
+    submitModal.classList.remove("hidden");
+    playNavSound();
+  }
+  function closeSubmitModal() { submitModal.classList.add("hidden"); }
+
+  document.getElementById("submit-trigger-btn").addEventListener("click", openSubmitModal);
+  document.getElementById("submit-full-btn").addEventListener("click", openSubmitModal);
+  document.getElementById("cancel-submit-btn").addEventListener("click", closeSubmitModal);
+  document.getElementById("back-to-quiz-btn").addEventListener("click", closeSubmitModal);
+  submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeSubmitModal(); });
+
+  document.getElementById("confirm-submit-btn").addEventListener("click", () => {
+    closeSubmitModal();
+    let correctCount = 0;
+    QUESTIONS.forEach((qObj) => {
+      if (answers[qObj.id] === qObj.answer) correctCount++;
+    });
+    const record = {
+      studentName: studentName,
+      answers: answers,
+      correctCount: correctCount,
+      total: QUESTIONS.length,
+      submittedAt: new Date().toLocaleString()
+    };
+    lockedAttempt = record;
+    saveLockedAttempt(record);
+    showResultScreen(record, true);
+  });
+
+  function getGradeLabel(pct) {
+    if (pct >= 90) return "ممتاز (A+)";
+    if (pct >= 80) return "جيد جداً (A)";
+    if (pct >= 70) return "جيد (B)";
+    if (pct >= 60) return "مقبول (C)";
+    return "يحتاج مراجعة";
+  }
+
+  function showResultScreen(record, celebrate) {
+    startScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    const pct = Math.round((record.correctCount / record.total) * 100);
+    const wrongCount = record.total - record.correctCount;
+    const passed = pct >= 60;
+
+    document.getElementById("result-heading").textContent = passed
+      ? `🏆 ممتاز يا ${record.studentName}!`
+      : `💪 محاولة جيدة يا ${record.studentName}!`;
+    document.getElementById("result-subtitle").textContent =
+      `تم التسليم: ${record.submittedAt} • راجع إجاباتك والشرح أدناه.`;
+
+    document.getElementById("score-pct").textContent = pct + "%";
+    document.getElementById("score-frac").textContent = `${record.correctCount} / ${record.total}`;
+    document.getElementById("stat-correct").textContent = String(record.correctCount);
+    document.getElementById("stat-wrong").textContent = String(wrongCount);
+    document.getElementById("stat-grade").textContent = getGradeLabel(pct);
+
+    const ringFg = document.getElementById("ring-fg");
+    ringFg.style.stroke = passed ? "#10b981" : "#f59e0b";
+    const circumference = 2 * Math.PI * 70;
+    ringFg.style.strokeDasharray = String(circumference);
+    ringFg.style.strokeDashoffset = String(circumference);
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        ringFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+      }, 60);
+    });
+
+    document.querySelector('[data-filter="all"]').textContent = `الكل (${record.total})`;
+    document.querySelector('[data-filter="wrong"]').textContent = `الأخطاء (${wrongCount})`;
+    document.querySelector('[data-filter="correct"]').textContent = `الصحيحة (${record.correctCount})`;
+
+    reviewFilter = "all";
+    document.querySelectorAll(".filter-tab").forEach((t) => {
+      t.classList.toggle("active", t.getAttribute("data-filter") === "all");
+    });
+
+    renderReviewList(record);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (celebrate) {
+      playFanfare(passed);
+      if (passed) launchConfetti();
+    }
+  }
+
+  function renderReviewList(record) {
+    const letters = ["A", "B", "C", "D"];
+    const reviewList = document.getElementById("review-list");
+
+    const items = QUESTIONS.filter((qObj) => {
+      const isCorrect = record.answers[qObj.id] === qObj.answer;
+      if (reviewFilter === "wrong") return !isCorrect;
+      if (reviewFilter === "correct") return isCorrect;
+      return true;
+    });
+
+    if (items.length === 0) {
+      reviewList.innerHTML = `<div class="card review-item" style="text-align:center; color:var(--text-muted);">لا توجد أسئلة في هذا التصنيف! 🎉</div>`;
+      return;
+    }
+
+    reviewList.innerHTML = items.map((qObj) => {
+      const userAns = record.answers[qObj.id];
+      const isCorrect = userAns === qObj.answer;
+      const userText = userAns !== undefined
+        ? `${letters[userAns]}. ${escapeHtml(qObj.options[userAns].ar)} (${escapeHtml(qObj.options[userAns].en)})`
+        : "لم تتم الإجابة / Not answered";
+      const correctText = `${letters[qObj.answer]}. ${escapeHtml(qObj.options[qObj.answer].ar)} (${escapeHtml(qObj.options[qObj.answer].en)})`;
+
+      return `
+        <article class="card review-item ${isCorrect ? "" : "wrong"}">
+          <div class="q-header" style="margin-bottom:10px;">
+            <span style="font-weight:800; color:#e2e8f0;">السؤال ${qObj.id} • ${escapeHtml(qObj.topic)}</span>
+            <span class="review-badge ${isCorrect ? "ok" : "no"}">${isCorrect ? "✓ صحيح / Correct" : "✕ خطأ / Incorrect"}</span>
+          </div>
+          <div class="code-box" style="margin-bottom:10px;">
+            <pre class="code-pre" style="padding:10px 13px; font-size:0.84rem;">${highlightCSS(qObj.code)}</pre>
+          </div>
+          <div style="font-weight:800; margin-bottom:2px;">${escapeHtml(qObj.qAr)}</div>
+          <div class="q-en" style="margin-bottom:8px;">${escapeHtml(qObj.qEn)}</div>
+          <div class="review-answers">
+            <div class="ans-row ${isCorrect ? "correct-row" : "wrong-row"}">
+              <strong>إجابتك:</strong> ${userText}
+            </div>
+            ${!isCorrect ? `<div class="ans-row correct-row"><strong>الإجابة الصحيحة:</strong> ${correctText}</div>` : ""}
+          </div>
+          <div class="review-exp">
+            <div>💡 <strong>الشرح:</strong> ${escapeHtml(qObj.expAr)}</div>
+            <div class="review-exp-en">${escapeHtml(qObj.expEn)}</div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  document.querySelectorAll(".filter-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      reviewFilter = tab.getAttribute("data-filter");
+      document.querySelectorAll(".filter-tab").forEach((t) => {
+        t.classList.toggle("active", t === tab);
+      });
+      if (lockedAttempt) renderReviewList(lockedAttempt);
+      playNavSound();
+    });
+  });
+
+  function openUnlockModal() {
+    unlockInput.value = "";
+    unlockError.textContent = "";
+    unlockModal.classList.remove("hidden");
+    setTimeout(() => unlockInput.focus(), 50);
+  }
+  function closeUnlockModal() { unlockModal.classList.add("hidden"); }
+
+  document.getElementById("instructor-unlock-open-btn").addEventListener("click", openUnlockModal);
+  document.getElementById("close-unlock-modal-btn").addEventListener("click", closeUnlockModal);
+  document.getElementById("cancel-unlock-btn").addEventListener("click", closeUnlockModal);
+  unlockModal.addEventListener("click", (e) => { if (e.target === unlockModal) closeUnlockModal(); });
+
+  unlockForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (unlockInput.value.trim().toUpperCase() !== INSTRUCTOR_CODE) {
+      unlockError.textContent = "كلمة المرور غير صحيحة / Incorrect passcode.";
+      unlockInput.focus();
+      return;
+    }
+    clearLockedAttempt();
+    lockedAttempt = null;
+    answers = {};
+    studentName = "";
+    currentIndex = 0;
+    fullViewMode = false;
+    nameInput.value = "";
+    closeUnlockModal();
+    resultScreen.classList.add("hidden");
+    quizScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+    playSelectSound();
+  });
+
+  let confettiAnimId = null;
+  function launchConfetti() {
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const palette = ["#10b981", "#38bdf8", "#f59e0b", "#f97316", "#ef4444", "#a78bfa"];
+    const pieces = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      w: 7 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      vx: (Math.random() - 0.5) * 3.2,
+      vy: 2.5 + Math.random() * 4.2,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.2
+    }));
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    let frames = 0;
+    function tick() {
+      frames++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = 0;
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y < canvas.height + 30) active++;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (active > 0 && frames < 240) {
+        confettiAnimId = requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+    tick();
+  }
+
+  updateSoundButtons();
+  const existing = loadLockedAttempt();
+  if (existing && existing.studentName && existing.total) {
+    lockedAttempt = existing;
+    showResultScreen(existing, false);
+  }
+})();
+</script>
+</body>
+</html>
