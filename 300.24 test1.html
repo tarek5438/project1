@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #f0fdf4;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -0.01em;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .container {
+    max-width: 900px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .hidden { display: none !important; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+  .btn-success:hover:not(:disabled) { background: #15803d; }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: #cbd5e1;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+  .btn-sm { padding: 7px 12px; font-size: 0.85rem; border-radius: 8px; }
+
+  /* Start Screen */
+  .start-card {
+    max-width: 540px;
+    margin: 40px auto;
+    text-align: center;
+    padding: 36px 28px;
+  }
+  .start-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+  .start-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .start-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+  }
+  .meta-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pill-warn {
+    background: var(--warning-soft);
+    border-color: #fde68a;
+    color: #92400e;
+  }
+  .input-group {
+    text-align: right;
+    margin-bottom: 18px;
+  }
+  .input-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .text-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .text-input:focus { border-color: var(--primary); }
+  .error-text {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    min-height: 20px;
+  }
+
+  /* Progress Bar & Info Strip */
+  .status-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .status-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+  .student-badge { font-weight: 700; color: var(--text); }
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Navigator Grid */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .nav-dot {
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .nav-dot:hover { border-color: var(--primary); color: var(--primary); }
+  .nav-dot.answered {
+    background: var(--primary-soft);
+    border-color: #93c5fd;
+    color: var(--primary-dark);
+  }
+  .nav-dot.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Code Box */
+  .code-box {
+    direction: ltr;
+    text-align: left;
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    white-space: pre;
+    border: 1px solid #1e293b;
+  }
+  .tok-kw { color: #c084fc; font-weight: 700; }
+  .tok-fn { color: #60a5fa; }
+  .tok-str { color: #4ade80; }
+  .tok-num { color: #fbbf24; }
+  .tok-cmt { color: #94a3b8; font-style: italic; }
+
+  /* Question Card */
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .q-num {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .q-ar {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .q-en {
+    font-size: 0.94rem;
+    color: var(--muted);
+    direction: ltr;
+    text-align: right;
+  }
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: right;
+    padding: 13px 16px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover {
+    border-color: #93c5fd;
+    background: var(--surface-2);
+  }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+  }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .opt-text { flex: 1; font-weight: 500; }
+
+  /* Footer Nav */
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  /* Results & Review */
+  .score-hero {
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .score-circle {
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-big { font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; }
+  .score-pct { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 520px;
+    margin: 18px auto 0;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 8px;
+  }
+  .stat-val { font-size: 1.25rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+  .review-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    background: var(--surface);
+  }
+  .review-item.is-wrong { border-right: 4px solid var(--danger); }
+  .review-item.is-right { border-right: 4px solid var(--success); }
+  .ans-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+  .ans-wrong { background: var(--danger-soft); color: #991b1b; }
+  .ans-right { background: var(--success-soft); color: #166534; }
+  .exp-box {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .lock-notice {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--warning-soft);
+    color: #92400e;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    max-width: 440px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+  }
+  .modal-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+  .modal-desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 18px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  @media (max-width: 600px) {
+    .card { padding: 18px 14px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .header-inner { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">اختبار</div>
+    <div class="header-actions">
+      <button id="btnToggleCode" class="btn btn-outline btn-sm hidden" type="button">الكود الكامل / Full Code</button>
+      <button id="btnToggleView" class="btn btn-outline btn-sm hidden" type="button">عرض الكل / All</button>
+      <button id="btnUnlockTrigger" class="btn btn-ghost" type="button" title="فتح المعلم / Instructor Unlock">🔒</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Full Code Collapsible Panel -->
+  <section id="fullCodePanel" class="card hidden">
+    <div class="q-header">
+      <span class="q-num">الكود الكامل / Full Python Code</span>
+      <button id="btnCloseCode" class="btn btn-outline btn-sm" type="button">إخفاء / Hide</button>
+    </div>
+    <div id="fullCodeContent" class="code-box"></div>
+  </section>
+
+  <!-- Start Screen -->
+  <section id="startScreen" class="card start-card">
+    <div class="start-icon">🐢</div>
+    <div class="start-title">Python Turtle Race</div>
+    <div class="start-sub">أدخل اسمك لبدء الاختبار — Enter your name to start</div>
+    <div class="meta-pills">
+      <span class="pill">50 سؤالاً / 50 Questions</span>
+      <span class="pill pill-warn">محاولة واحدة فقط / Single Attempt</span>
+    </div>
+    <div class="input-group">
+      <label for="studentNameInput">اسم الطالب / Student Name</label>
+      <input id="studentNameInput" class="text-input" type="text" placeholder="اكتب اسمك هنا..." autocomplete="off">
+      <div id="nameError" class="error-text"></div>
+    </div>
+    <button id="btnStartQuiz" class="btn btn-primary" style="width: 100%;" type="button">ابدأ الاختبار / Start Quiz</button>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quizScreen" class="hidden">
+    <div class="status-bar">
+      <div class="status-top">
+        <span id="studentDisplay" class="student-badge"></span>
+        <span id="progressText" style="font-weight: 700; color: var(--primary-dark);">0 / 50</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="navGridWrapper">
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="quiz-footer">
+      <div style="display: flex; gap: 8px;">
+        <button id="btnPrev" class="btn btn-outline" type="button">السابق / Prev</button>
+        <button id="btnNext" class="btn btn-primary" type="button">التالي / Next</button>
+      </div>
+      <button id="btnSubmitOpen" class="btn btn-success" type="button">تسليم الاختبار / Submit</button>
+    </div>
+  </section>
+
+  <!-- Result / Locked Screen -->
+  <section id="resultScreen" class="hidden">
+    <div class="card score-hero">
+      <div class="score-circle">
+        <div id="scoreBig" class="score-big">0/50</div>
+        <div id="scorePct" class="score-pct">0%</div>
+      </div>
+      <h2 id="resultStudentName" style="margin-bottom: 4px;"></h2>
+      <div id="resultTimestamp" style="color: var(--muted); font-size: 0.88rem;"></div>
+      <div class="lock-notice">🔒 تم قفل الاختبار (محاولة واحدة فقط) — Quiz locked (single attempt)</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="statCorrect" class="stat-val" style="color: var(--success);">0</div>
+          <div class="stat-lbl">إجابات صحيحة / Correct</div>
+        </div>
+        <div class="stat-box">
+          <div id="statWrong" class="stat-val" style="color: var(--danger);">0</div>
+          <div class="stat-lbl">إجابات خاطئة / Wrong</div>
+        </div>
+        <div class="stat-box">
+          <div id="statTotal" class="stat-val">50</div>
+          <div class="stat-lbl">الإجمالي / Total</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="reviewSection" class="card">
+      <div class="review-tabs">
+        <button id="tabMistakes" class="btn btn-primary btn-sm" type="button">الأخطاء فقط / Mistakes</button>
+        <button id="tabAll" class="btn btn-outline btn-sm" type="button">كل الأسئلة / All</button>
+        <button id="tabCorrect" class="btn btn-outline btn-sm" type="button">الصحيحة / Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Submit Confirmation Modal -->
+<div id="submitModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title">تأكيد تسليم الاختبار / Confirm Submission</div>
+    <div id="submitModalDesc" class="modal-desc"></div>
+    <div class="modal-actions">
+      <button id="btnCancelSubmit" class="btn btn-outline" type="button">إلغاء / Cancel</button>
+      <button id="btnConfirmSubmit" class="btn btn-success" type="button">تسليم نهائي / Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Instructor Unlock Modal -->
+<div id="unlockModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-title">فتح القفل (للمعلم) / Instructor Unlock</div>
+    <div class="modal-desc">أدخل رمز المعلم لإعادة فتح الاختبار لمحاولة جديدة.<br>Enter instructor PIN to reset the quiz lock.</div>
+    <div class="input-group">
+      <input id="unlockPinInput" class="text-input" type="password" placeholder="PIN">
+      <div id="unlockError" class="error-text"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="btnCancelUnlock" class="btn btn-outline" type="button">إغلاق / Close</button>
+      <button id="btnConfirmUnlock" class="btn btn-primary" type="button">فتح القفل / Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'turtle_race_mcq_50_v1_locked';
+  const INSTRUCTOR_PIN = '2026';
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const FULL_CODE = "from turtle import *\nfrom random import randint\n\ndef square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)\ns = Screen()\ns.tracer(0)\nt = Turtle()\nt.speed(0)\nt.pu()\nt.goto(350, 350)\nt.pd()\nfor x in range(37):\n    square()\n    t.fd(10)\n    t.begin_fill()\n    square()\n    t.end_fill()\n    t.bk(10)\n    t.rt(90)\n    t.fd(10)\n    t.lt(90)\n    t.begin_fill()\n    square()\n    t.end_fill()\n    t.fd(10)\n    square()\n    t.bk(10)\n    t.rt(90)\n    t.fd(10)\n    t.lt(90)\ns.tracer(1)\n\nturtles = []\ny_position = [200, 100, 0, -100, -200]\ncolors = ['orange', 'blue', 'red', 'green', 'black']\nfor i in range(5):\n    t = Turtle('turtle')\n    t.penup()\n    t.setx(-370)\n    t.sety(y_position[i])\n    t.fillcolor(colors[i])\n    turtles.append(t)\n\nwhile True:\n    for i in turtles:\n        i.fd(randint(3, 10))\ns.mainloop()";
+  const QUESTIONS = [{"id": 1, "qAr": "ما وظيفة السطر التالي في بداية الكود؟", "qEn": "What is the purpose of this line at the start of the code?", "code": "from turtle import *", "options": ["إغلاق نافذة الرسم مباشرة — Close the drawing window", "استيراد أدوات الرسم — Import turtle tools", "استيراد مكتبة الأرقام العشوائية — Import random numbers", "تحديد لون خلفية الشاشة — Set screen background color"], "answer": 1, "expAr": "السطر from turtle import * يستورد جميع دوال وأدوات مكتبة الرسم turtle.", "expEn": "from turtle import * imports all functions and classes from the turtle graphics library."}, {"id": 2, "qAr": "لماذا نستورد randint من مكتبة random؟", "qEn": "Why do we import randint from the random library?", "code": "from random import randint", "options": ["إيقاف حركة الرسم على الشاشة — Stop drawing animation on screen", "توليد رقم صحيح عشوائي — Generate a random integer", "رسم مربع بأبعاد متساوية — Draw an equal-sided square", "تغيير لون السلحفاة بالترتيب — Change turtle color in order"], "answer": 1, "expAr": "الدالة randint تولد رقماً صحيحاً عشوائياً ضمن نطاق محدد.", "expEn": "randint generates a random whole number within a given range."}, {"id": 3, "qAr": "ماذا تنشئ الكلمة المفتاحية def في هذا السطر؟", "qEn": "What does the def keyword create in this line?", "code": "def square():", "options": ["قائمة ألوان جديدة — A new color list", "دالة جديدة — A new function", "نافذة رسم جديدة — A new drawing screen", "حلقة تكرار لا نهائية — An infinite repeat loop"], "answer": 1, "expAr": "الكلمة def تُستخدم لتعريف دالة جديدة يمكن استدعاؤها لاحقاً.", "expEn": "The def keyword is used to define a new reusable function."}, {"id": 4, "qAr": "ما اسم الدالة التي تم تعريفها في هذا السطر؟", "qEn": "What is the name of the function defined in this line?", "code": "def square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)", "options": ["اسمها square — Named square", "اسمها range — Named range", "اسمها turtle — Named turtle", "اسمها screen — Named screen"], "answer": 0, "expAr": "الاسم الذي يأتي بعد كلمة def مباشرة هو square.", "expEn": "The name immediately following def is square."}, {"id": 5, "qAr": "كم مرة تتكرر الحلقة داخل دالة square؟", "qEn": "How many times does the loop inside square() repeat?", "code": "def square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)", "options": ["4 مرات — 4 times", "90 مرة — 90 times", "10 مرات — 10 times", "37 مرة — 37 times"], "answer": 0, "expAr": "الدالة range(4) تجعل الحلقة تتكرر 4 مرات لرسم أضلاع المربع الأربعة.", "expEn": "range(4) repeats the loop 4 times to draw the four sides of a square."}, {"id": 6, "qAr": "ماذا يفعل الأمر t.fd(10)؟", "qEn": "What does the command t.fd(10) do?", "code": "t.fd(10)", "options": ["يدور جهة اليمين — Turns toward the right", "يتحرك للخلف مباشرة — Moves straight backward", "يرفع القلم عن الشاشة — Lifts pen off the screen", "يتحرك للأمام — Moves forward"], "answer": 3, "expAr": "الأمر fd اختصار لكلمة forward ويعني التحرك للأمام.", "expEn": "fd is short for forward, moving the turtle forward."}, {"id": 7, "qAr": "ما المسافة التي تتحركها السلحفاة في الأمر t.fd(10)؟", "qEn": "How far does the turtle move in t.fd(10)?", "code": "def square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)", "options": ["40 بكسل — 40 pixels", "350 بكسل — 350 pixels", "10 بكسل — 10 pixels", "90 بكسل — 90 pixels"], "answer": 2, "expAr": "الرقم 10 داخل الأقواس يحدد المسافة وهي 10 بكسل.", "expEn": "The argument 10 specifies a distance of 10 pixels."}, {"id": 8, "qAr": "ماذا يعني الاختصار lt في الأمر t.lt(90)؟", "qEn": "What does the abbreviation lt mean in t.lt(90)?", "code": "t.lt(90)", "options": ["دوران لليسار — Turn left", "تحرك للخلف — Move backward", "دوران لليمين — Turn right", "تحرك للأمام — Move forward"], "answer": 0, "expAr": "الأمر lt اختصار لكلمة left ويعني الدوران نحو اليسار.", "expEn": "lt is short for left, turning the turtle to the left."}, {"id": 9, "qAr": "ما قيمة الزاوية التي تدور بها السلحفاة في دالة square؟", "qEn": "What angle does the turtle turn in square()?", "code": "def square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)", "options": ["180 درجة — 180 degrees", "360 درجة — 360 degrees", "90 درجة — 90 degrees", "45 درجة — 45 degrees"], "answer": 2, "expAr": "الرقم 90 في t.lt(90) يعني زاوية قائمة مقدارها 90 درجة.", "expEn": "90 in t.lt(90) means a 90-degree right angle."}, {"id": 10, "qAr": "ما الشكل الهندسي الذي ترسمه دالة square؟", "qEn": "What geometric shape does square() draw?", "code": "def square():\n    for x in range(4):\n        t.fd(10)\n        t.lt(90)", "options": ["شكل دائرة — A circle", "شكل مربع — A square", "شكل نجمة — A star shape", "شكل مثلث — A triangle"], "answer": 1, "expAr": "الحلقة ترسم 4 أضلاع متساوية بزاوية 90 درجة، فينتج مربع.", "expEn": "Drawing 4 equal sides with 90-degree turns forms a square."}, {"id": 11, "qAr": "ماذا ينشئ السطر s = Screen()؟", "qEn": "What does the line s = Screen() create?", "code": "s = Screen()", "options": ["سلحفاة سباق جديدة — A new racing turtle", "مربع ملون بالأسود — A black filled square", "نافذة الرسم — Drawing window", "قائمة أرقام عشوائية — A random number list"], "answer": 2, "expAr": "الدالة Screen() تنشئ نافذة الرسم التي تظهر عليها السلاحف.", "expEn": "Screen() creates the graphics window where turtles draw and race."}, {"id": 12, "qAr": "ما اسم المتغير الذي يحفظ نافذة الرسم في الكود؟", "qEn": "What variable stores the drawing screen in the code?", "code": "s = Screen()\ns.tracer(0)", "options": ["المتغير i — Variable i", "المتغير s — Variable s", "المتغير x — Variable x", "المتغير t — Variable t"], "answer": 1, "expAr": "تم تخزين كائن الشاشة Screen() داخل المتغير s.", "expEn": "The Screen() object is stored in the variable s."}, {"id": 13, "qAr": "ما فائدة الأمر s.tracer(0) قبل رسم خط النهاية؟", "qEn": "What is the purpose of s.tracer(0) before drawing the finish line?", "code": "s = Screen()\ns.tracer(0)", "options": ["إيقاف حركة الرسم — Turn off animation", "تغيير لون الخلفية — Change background color", "إغلاق نافذة البرنامج — Close program window", "مسح جميع السلاحف — Delete all the turtles"], "answer": 0, "expAr": "الأمر s.tracer(0) يوقف تحديث الشاشة مؤقتاً ليظهر الرسم فوراً دون بطء.", "expEn": "s.tracer(0) turns off screen animation so the pattern draws instantly."}, {"id": 14, "qAr": "ماذا ينشئ السطر t = Turtle()؟", "qEn": "What does the line t = Turtle() create?", "code": "t = Turtle()", "options": ["سلحفاة رسم جديدة — A new turtle", "نافذة عرض جديدة — A new display window", "قائمة ألوان جديدة — A new list of colors", "دالة لرسم مربع — A square drawing function"], "answer": 0, "expAr": "الأمر Turtle() ينشئ كائن سلحفاة جديد يُستخدم للرسم.", "expEn": "Turtle() creates a new turtle object used for drawing."}, {"id": 15, "qAr": "ما معنى القيمة 0 في الأمر t.speed(0)؟", "qEn": "What does the value 0 mean in t.speed(0)?", "code": "t.speed(0)", "options": ["إيقاف السلحفاة تماماً — Stop turtle completely", "أبطأ سرعة ممكنة — Slowest possible speed", "إخفاء شكل السلحفاة — Hide the turtle shape", "أسرع سرعة — Fastest speed"], "answer": 3, "expAr": "في مكتبة turtle القيمة 0 تعني أقصى سرعة للرسم.", "expEn": "In the turtle library, speed 0 means the fastest drawing speed."}, {"id": 16, "qAr": "ماذا يفعل الأمر t.pu()؟", "qEn": "What does the command t.pu() do?", "code": "t.pu()\nt.goto(350, 350)", "options": ["يملأ الشكل باللون — Fills shape with color", "ينزل القلم للرسم — Puts pen down to draw", "يحرك السلحفاة للخلف — Moves turtle backward", "يرفع القلم — Lifts pen up"], "answer": 3, "expAr": "الأمر pu() اختصار لـ penup ويرفع القلم عن الشاشة.", "expEn": "pu() is short for penup and lifts the pen off the canvas."}, {"id": 17, "qAr": "هل ترسم السلحفاة خطاً أثناء تحركها بعد تنفيذ t.pu()؟", "qEn": "Does the turtle draw a line while moving after t.pu()?", "code": "t.pu()\nt.goto(350, 350)", "options": ["لا، لا ترسم — No, it does not", "نعم، ترسم خطاً متقطعاً — Yes, draws a dashed line", "نعم، ترسم خطاً أسود — Yes, draws a black line", "نعم، ترسم مربعات ملونة — Yes, draws filled squares"], "answer": 0, "expAr": "عند رفع القلم بـ pu() تتحرك السلحفاة دون ترك أثر على الشاشة.", "expEn": "When the pen is up with pu(), the turtle moves without drawing."}, {"id": 18, "qAr": "ماذا يفعل الأمر t.goto(350, 350)؟", "qEn": "What does t.goto(350, 350) do?", "code": "t.goto(350, 350)", "options": ["يغير سرعة السلحفاة فوراً — Changes turtle speed now", "ينقل السلحفاة لنقطة — Moves to a point", "يرسم دائرة نصف قطرها 350 — Draws a circle of 350", "يدور السلحفاة لليمين — Turns turtle to right"], "answer": 1, "expAr": "الأمر goto(x, y) ينقل السلحفاة مباشرة إلى الإحداثيات المحددة.", "expEn": "goto(x, y) moves the turtle directly to the specified coordinates."}, {"id": 19, "qAr": "ما قيمة الإحداثي الأفقي x في الأمر t.goto(350, 350)؟", "qEn": "What is the horizontal x-coordinate in t.goto(350, 350)?", "code": "t.goto(350, 350)", "options": ["القيمة -370 — Value -370", "القيمة 100 — Value 100", "القيمة 350 — Value 350", "القيمة 200 — Value 200"], "answer": 2, "expAr": "الرقم الأول داخل goto(350, 350) هو الإحداثي الأفقي x وقيمته 350.", "expEn": "The first number in goto(350, 350) is the x-coordinate, which is 350."}, {"id": 20, "qAr": "ماذا يفعل الأمر t.pd() بعد الوصول للنقطة (350, 350)؟", "qEn": "What does t.pd() do after reaching (350, 350)?", "code": "t.goto(350, 350)\nt.pd()", "options": ["ينزل القلم — Puts pen down", "يمسح الرسم السابق — Clears previous drawing", "يرفع القلم للأعلى — Lifts the pen back up", "يوقف تشغيل البرنامج — Stops running program"], "answer": 0, "expAr": "الأمر pd() اختصار لـ pendown ويُنزل القلم لتبدأ السلحفاة في الرسم.", "expEn": "pd() is short for pendown and lowers the pen so the turtle can draw."}, {"id": 21, "qAr": "كم مرة تتكرر حلقة رسم خط النهاية؟", "qEn": "How many times does the finish line loop repeat?", "code": "for x in range(37):\n    square()\n    ...", "options": ["5 مرات — 5 times", "4 مرات — 4 times", "10 مرات — 10 times", "37 مرة — 37 times"], "answer": 3, "expAr": "الدالة range(37) تكرر خطوات رسم مربعات خط النهاية 37 مرة.", "expEn": "range(37) repeats the finish line pattern 37 times."}, {"id": 22, "qAr": "ما وظيفة الأمر t.begin_fill()؟", "qEn": "What is the purpose of t.begin_fill()?", "code": "t.begin_fill()\nsquare()\nt.end_fill()", "options": ["رفع القلم عن الرسم — Lift pen off canvas", "بدء التلوين — Start filling", "تغيير شكل السلحفاة — Change turtle shape", "إنهاء التلوين فوراً — Finish filling now"], "answer": 1, "expAr": "الأمر begin_fill() يبدأ عملية تعبئة الشكل باللون قبل رسمه.", "expEn": "begin_fill() marks the start of a shape to be filled with color."}, {"id": 23, "qAr": "ما وظيفة الأمر t.end_fill()؟", "qEn": "What is the purpose of t.end_fill()?", "code": "t.begin_fill()\nsquare()\nt.end_fill()", "options": ["إنشاء قائمة فارغة — Create an empty list", "فتح نافذة جديدة — Open a new window", "إنهاء التلوين — End filling", "بدء حركة السباق — Start the race loop"], "answer": 2, "expAr": "الأمر end_fill() يُنهي التلوين ويملأ الشكل المرسوم بعد begin_fill().", "expEn": "end_fill() finishes and fills the shape drawn after begin_fill()."}, {"id": 24, "qAr": "ماذا يفعل الأمر t.bk(10)؟", "qEn": "What does the command t.bk(10) do?", "code": "t.bk(10)", "options": ["يتقدم للأمام مباشرة — Moves straight forward", "يغير لون التعبئة — Changes the fill color", "يدور جهة اليسار — Turns toward the left", "يرجع للخلف — Moves backward"], "answer": 3, "expAr": "الأمر bk اختصار لكلمة backward ويعني الرجوع للخلف 10 بكسل.", "expEn": "bk is short for backward, moving the turtle backward by 10 pixels."}, {"id": 25, "qAr": "ماذا يفعل الأمر t.rt(90)؟", "qEn": "What does the command t.rt(90) do?", "code": "t.rt(90)", "options": ["يتقدم للأمام — Moves forward", "يرجع للخلف — Moves backward", "يدور لليسار — Turns left", "يدور لليمين — Turns right"], "answer": 3, "expAr": "الأمر rt اختصار لكلمة right ويعني الدوران يميناً بزاوية 90 درجة.", "expEn": "rt is short for right, turning the turtle 90 degrees to the right."}, {"id": 26, "qAr": "عندما تتجه السلحفاة لليمين ثم تنفذ t.rt(90) و t.fd(10)، إلى أي اتجاه تتحرك؟", "qEn": "When facing right and running t.rt(90) then t.fd(10), which way does it move?", "code": "t.rt(90)\nt.fd(10)\nt.lt(90)", "options": ["نحو الأعلى — Upward", "نحو اليسار — To the left", "نحو الأسفل — Downward", "نحو اليمين — To the right"], "answer": 2, "expAr": "الدوران 90 درجة لليمين من اتجاه اليمين يجعل السلحفاة تتجه للأسفل.", "expEn": "Turning 90 degrees right from facing right points the turtle downward."}, {"id": 27, "qAr": "ماذا ترسم حلقة for x in range(37) في هذا البرنامج؟", "qEn": "What does the for x in range(37) loop draw in this program?", "code": "for x in range(37):\n    square()\n    t.fd(10)\n    t.begin_fill()\n    square()\n    t.end_fill()\n    ...", "options": ["مثلث أزرق كبير — A large blue triangle", "خمس سلاحف ملونة — Five colored turtles", "خط نهاية مربعات — Checkered finish line", "دائرة كبيرة ملونة — A large colored circle"], "answer": 2, "expAr": "الحلقة ترسم صفين متبادلين من المربعات البيضاء والسوداء لعمل خط النهاية.", "expEn": "The loop draws alternating white and black squares to form a checkered finish line."}, {"id": 28, "qAr": "لماذا نكتب s.tracer(1) بعد انتهاء رسم خط النهاية؟", "qEn": "Why do we write s.tracer(1) after drawing the finish line?", "code": "s.tracer(1)", "options": ["إغلاق شاشة السباق — Close the race screen", "إعادة تشغيل الحركة — Turn animation back on", "إيقاف حركة السلاحف — Freeze all the turtles", "حذف خط النهاية — Delete the finish line"], "answer": 1, "expAr": "الأمر s.tracer(1) يُعيد تفعيل حركة الرسم لنشاهد السلاحف وهي تتسابق.", "expEn": "s.tracer(1) turns animation back on so we can watch the turtles race."}, {"id": 29, "qAr": "ماذا ينشئ السطر turtles = []؟", "qEn": "What does the line turtles = [] create?", "code": "turtles = []", "options": ["نافذة رسم فارغة — An empty draw window", "قائمة فارغة — An empty list", "دالة رسم جديدة — A new draw function", "رقم صحيح صفر — Integer value zero"], "answer": 1, "expAr": "الأقواس المربعة الفارغة [] تنشئ قائمة فارغة لتخزين السلاحف لاحقاً.", "expEn": "Empty square brackets [] create an empty list to store the turtles."}, {"id": 30, "qAr": "كم عدد العناصر الموجودة في قائمة y_position؟", "qEn": "How many items are in the y_position list?", "code": "y_position = [200, 100, 0, -100, -200]", "options": ["6 عناصر — 6 items", "10 عناصر — 10 items", "4 عناصر — 4 items", "5 عناصر — 5 items"], "answer": 3, "expAr": "القائمة تحتوي على 5 أرقام تمثل المواقع الرأسية للسلاحف الخمس.", "expEn": "The list has 5 numbers representing the vertical positions of the 5 turtles."}, {"id": 31, "qAr": "ما قيمة العنصر الأول y_position[0]؟", "qEn": "What is the value of the first item y_position[0]?", "code": "y_position = [200, 100, 0, -100, -200]", "options": ["الرقم 100 — Number 100", "الرقم -200 — Number -200", "الرقم -100 — Number -100", "الرقم 200 — Number 200"], "answer": 3, "expAr": "الفهرس 0 يشير دائماً إلى أول عنصر في القائمة وهو 200.", "expEn": "Index 0 always refers to the first element in the list, which is 200."}, {"id": 32, "qAr": "ما قيمة العنصر y_position[2]؟", "qEn": "What is the value of y_position[2]?", "code": "y_position = [200, 100, 0, -100, -200]", "options": ["الرقم 200 — Number 200", "الرقم 100 — Number 100", "الرقم 0 — Number 0", "الرقم -100 — Number -100"], "answer": 2, "expAr": "العد يبدأ من 0: العنصر 0 هو 200، العنصر 1 هو 100، والعنصر 2 هو 0.", "expEn": "Indexing starts at 0: index 0 is 200, index 1 is 100, and index 2 is 0."}, {"id": 33, "qAr": "ما قيمة آخر عنصر y_position[4]؟", "qEn": "What is the value of the last item y_position[4]?", "code": "y_position = [200, 100, 0, -100, -200]", "options": ["الرقم -100 — Number -100", "الرقم 200 — Number 200", "الرقم -200 — Number -200", "الرقم 100 — Number 100"], "answer": 2, "expAr": "العنصر الخامس في القائمة له الفهرس 4 وقيمته -200.", "expEn": "The fifth item has index 4, and its value is -200."}, {"id": 34, "qAr": "كم عدد الألوان الموجودة في قائمة colors؟", "qEn": "How many colors are in the colors list?", "code": "colors = ['orange', 'blue', 'red', 'green', 'black']", "options": ["7 ألوان — 7 colors", "3 ألوان — 3 colors", "4 ألوان — 4 colors", "5 ألوان — 5 colors"], "answer": 3, "expAr": "قائمة colors تحتوي على 5 ألوان: برتقالي وأزرق وأحمر وأخضر وأسود.", "expEn": "The colors list contains 5 colors: orange, blue, red, green, and black."}, {"id": 35, "qAr": "ما هو اللون الموجود في colors[2]؟", "qEn": "What color is at colors[2]?", "code": "colors = ['orange', 'blue', 'red', 'green', 'black']", "options": ["أخضر — green", "أحمر — red", "أزرق — blue", "برتقالي — orange"], "answer": 1, "expAr": "العد يبدأ من 0: العنصر 0 برتقالي، 1 أزرق، والعنصر 2 هو الأحمر 'red'.", "expEn": "Indexing starts at 0: 0 is orange, 1 is blue, and index 2 is 'red'."}, {"id": 36, "qAr": "ما هو اللون الموجود في colors[1]؟", "qEn": "What color is at colors[1]?", "code": "colors = ['orange', 'blue', 'red', 'green', 'black']", "options": ["أحمر — red", "أسود — black", "برتقالي — orange", "أزرق — blue"], "answer": 3, "expAr": "الفهرس 1 يشير إلى ثاني عنصر في القائمة وهو 'blue'.", "expEn": "Index 1 refers to the second item in the list, which is 'blue'."}, {"id": 37, "qAr": "ما هو اللون الموجود في colors[3]؟", "qEn": "What color is at colors[3]?", "code": "colors = ['orange', 'blue', 'red', 'green', 'black']", "options": ["أزرق — blue", "أسود — black", "برتقالي — orange", "أخضر — green"], "answer": 3, "expAr": "العناصر هي: 0 برتقالي، 1 أزرق، 2 أحمر، 3 أخضر 'green'.", "expEn": "Index 0 is orange, 1 is blue, 2 is red, and index 3 is 'green'."}, {"id": 38, "qAr": "كم عدد السلاحف التي يتم إنشاؤها للسباق؟", "qEn": "How many turtles are created for the race?", "code": "for i in range(5):\n    t = Turtle('turtle')\n    ...\n    turtles.append(t)", "options": ["5 سلاحف — 5 turtles", "4 سلاحف — 4 turtles", "3 سلاحف — 3 turtles", "10 سلاحف — 10 turtles"], "answer": 0, "expAr": "الحلقة for i in range(5) تعمل 5 مرات، وفي كل مرة تنشئ سلحفاة.", "expEn": "for i in range(5) runs 5 times, creating one turtle each time."}, {"id": 39, "qAr": "ماذا تحدد الكلمة 'turtle' داخل Turtle('turtle')؟", "qEn": "What does 'turtle' specify inside Turtle('turtle')?", "code": "t = Turtle('turtle')", "options": ["لون السلحفاة — Turtle color", "سرعة السلحفاة — Turtle speed", "شكل السلحفاة — Turtle shape", "حجم النافذة — Window size"], "answer": 2, "expAr": "تمرير 'turtle' يجعل المؤشر يظهر على شكل سلحفاة بدلاً من السهم الافتراضي.", "expEn": "Passing 'turtle' sets the cursor appearance to a turtle shape instead of an arrow."}, {"id": 40, "qAr": "الأمر t.penup() يقوم بنفس وظيفة أي اختصار في الكود؟", "qEn": "Which shortcut in the code does the same job as t.penup()?", "code": "t.penup()", "options": ["الأمر t.fd() — Command t.fd()", "الأمر t.pd() — Command t.pd()", "الأمر t.pu() — Command t.pu()", "الأمر t.bk() — Command t.bk()"], "answer": 2, "expAr": "الأمر t.pu() هو الاختصار المباشر للأمر t.penup() لرفع القلم.", "expEn": "t.pu() is the short form of t.penup() for lifting the pen."}, {"id": 41, "qAr": "ماذا يحدد الأمر t.setx(-370)؟", "qEn": "What does t.setx(-370) set?", "code": "t.setx(-370)", "options": ["الموقع الأفقي X — Horizontal X position", "الموقع الرأسي Y — Vertical Y position", "سرعة حركة السلحفاة — Turtle moving speed", "زاوية دوران السلحفاة — Turtle turn angle"], "answer": 0, "expAr": "الأمر setx يحدد موضع السلحفاة على المحور الأفقي X.", "expEn": "setx sets the turtle's position along the horizontal X-axis."}, {"id": 42, "qAr": "في أي جهة من الشاشة تبدأ السلاحف السباق عند x = -370؟", "qEn": "On which side of the screen do turtles start at x = -370?", "code": "t.setx(-370)", "options": ["الجهة اليمنى — Right side", "منتصف الشاشة — Screen center", "الجهة اليسرى — Left side", "أعلى الشاشة — Top of screen"], "answer": 2, "expAr": "القيمة السالبة لـ X (-370) تضع السلاحف في أقصى يسار الشاشة.", "expEn": "A negative X value (-370) places the turtles on the far left side of the screen."}, {"id": 43, "qAr": "ماذا يحدد الأمر t.sety(y_position[i])؟", "qEn": "What does t.sety(y_position[i]) set?", "code": "t.sety(y_position[i])", "options": ["الموقع الرأسي Y — Vertical Y position", "الموقع الأفقي X — Horizontal X position", "لون جسم السلحفاة — Turtle body color", "عدد خطوات السباق — Number of race steps"], "answer": 0, "expAr": "الأمر sety يحدد ارتفاع السلحفاة على المحور الرأسي Y.", "expEn": "sety sets the turtle's position along the vertical Y-axis."}, {"id": 44, "qAr": "ماذا يغير الأمر t.fillcolor(colors[i])؟", "qEn": "What does t.fillcolor(colors[i]) change?", "code": "t.fillcolor(colors[i])", "options": ["لون السلحفاة — Turtle fill color", "حجم السلحفاة — Turtle body size", "شكل السلحفاة — Turtle icon shape", "سرعة السلحفاة — Turtle move speed"], "answer": 0, "expAr": "الأمر fillcolor يغير لون تعبئة السلحفاة حسب اللون في قائمة colors.", "expEn": "fillcolor sets the turtle's fill color using the matching color from colors."}, {"id": 45, "qAr": "ماذا يفعل السطر turtles.append(t)؟", "qEn": "What does the line turtles.append(t) do?", "code": "turtles.append(t)", "options": ["يغير لون السلحفاة للأسود — Changes turtle to black", "يضيف السلحفاة للقائمة — Adds turtle to list", "يحذف السلحفاة من القائمة — Removes turtle from list", "ينقل السلحفاة لخط النهاية — Moves turtle to finish"], "answer": 1, "expAr": "الدالة append() تضيف كل سلحفاة جديدة إلى قائمة turtles.", "expEn": "append() adds each newly created turtle into the turtles list."}, {"id": 46, "qAr": "ما نوع الحلقة while True: في هذا الكود؟", "qEn": "What type of loop is while True: in this code?", "code": "while True:\n    for i in turtles:\n        i.fd(randint(3, 10))", "options": ["حلقة تعمل مرة واحدة — Single run loop", "حلقة لا نهائية — Infinite loop", "حلقة تعمل خمس مرات — Five times loop", "دالة لرسم مربع — Square draw function"], "answer": 1, "expAr": "الشرط True يكون صحيحاً دائماً، لذلك تستمر الحلقة while True في التكرار بلا توقف.", "expEn": "Because True is always true, while True repeats indefinitely."}, {"id": 47, "qAr": "إلى ماذا يشير المتغير i في الحلقة for i in turtles:؟", "qEn": "What does the variable i represent in for i in turtles:?", "code": "while True:\n    for i in turtles:\n        i.fd(randint(3, 10))", "options": ["لون خلفية الشاشة — Screen background color", "كل سلحفاة بالقائمة — Each turtle in list", "عرض نافذة البرنامج — Program window width", "رقم خط النهاية — Finish line number"], "answer": 1, "expAr": "الحلقة تمر على قائمة turtles، وفي كل دورة يمثل i إحدى السلاحف الخمس.", "expEn": "The loop iterates through turtles, so i represents each turtle in turn."}, {"id": 48, "qAr": "ما أصغر خطوة يمكن أن تتحركها السلحفاة في randint(3, 10)؟", "qEn": "What is the smallest step a turtle can move in randint(3, 10)?", "code": "i.fd(randint(3, 10))", "options": ["3 بكسل — 3 pixels", "13 بكسل — 13 pixels", "10 بكسل — 10 pixels", "1 بكسل — 1 pixel"], "answer": 0, "expAr": "الرقم الأول 3 في randint(3, 10) هو الحد الأدنى للخطوة العشوائية.", "expEn": "The first argument 3 in randint(3, 10) is the minimum random step."}, {"id": 49, "qAr": "ما أكبر خطوة يمكن أن تتحركها السلحفاة في randint(3, 10)؟", "qEn": "What is the largest step a turtle can move in randint(3, 10)?", "code": "i.fd(randint(3, 10))", "options": ["10 بكسل — 10 pixels", "100 بكسل — 100 pixels", "3 بكسل — 3 pixels", "30 بكسل — 30 pixels"], "answer": 0, "expAr": "الرقم الثاني 10 في randint(3, 10) هو الحد الأقصى للخطوة العشوائية.", "expEn": "The second argument 10 in randint(3, 10) is the maximum random step."}, {"id": 50, "qAr": "ما وظيفة السطر الأخير s.mainloop()؟", "qEn": "What is the purpose of the final line s.mainloop()?", "code": "s.mainloop()", "options": ["إعادة تشغيل السباق — Restart the entire race", "إغلاق النافذة فوراً — Close window right now", "مسح جميع السلاحف — Clear all racing turtles", "إبقاء النافذة مفتوحة — Keep window open"], "answer": 3, "expAr": "الأمر mainloop() يُبقي نافذة الرسم مفتوحة حتى يقوم المستخدم بإغلاقها.", "expEn": "mainloop() keeps the graphics window open until the user closes it."}];
+
+  let state = {
+    studentName: '',
+    currentIndex: 0,
+    viewMode: 'single', // 'single' | 'all'
+    answers: {},
+    reviewFilter: 'mistakes',
+    lockedRecord: null
+  };
+
+  // Safe localStorage wrapper
+  function loadLockedRecord() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function saveLockedRecord(rec) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rec));
+    } catch (e) {
+      // Ignore storage quota / sandbox restrictions
+    }
+  }
+  function clearLockedRecord() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      // Ignore
+    }
+  }
+
+  // Escape HTML safely
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Single-pass Python syntax highlighter (no overlapping regex replacements)
+  const PY_TOKEN_RE = /(#[^\n]*)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")|\b(from|import|def|for|in|while|True|False|None|if|else|elif|return)\b|\b(range|Screen|Turtle|randint|len|print|append|fd|bk|lt|rt|pu|pd|penup|pendown|goto|setx|sety|speed|tracer|begin_fill|end_fill|fillcolor|mainloop|square)\b|\b(-?\d+)\b/g;
+
+  function highlightPython(code) {
+    let out = '';
+    let last = 0;
+    PY_TOKEN_RE.lastIndex = 0;
+    let m;
+    while ((m = PY_TOKEN_RE.exec(code)) !== null) {
+      if (m.index > last) {
+        out += escapeHtml(code.slice(last, m.index));
+      }
+      const text = escapeHtml(m[0]);
+      if (m[1]) out += '<span class="tok-cmt">' + text + '</span>';
+      else if (m[2]) out += '<span class="tok-str">' + text + '</span>';
+      else if (m[3]) out += '<span class="tok-kw">' + text + '</span>';
+      else if (m[4]) out += '<span class="tok-fn">' + text + '</span>';
+      else if (m[5]) out += '<span class="tok-num">' + text + '</span>';
+      else out += text;
+      last = PY_TOKEN_RE.lastIndex;
+    }
+    if (last < code.length) {
+      out += escapeHtml(code.slice(last));
+    }
+    return out;
+  }
+
+  // DOM refs
+  const startScreen = document.getElementById('startScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const resultScreen = document.getElementById('resultScreen');
+  const fullCodePanel = document.getElementById('fullCodePanel');
+  const fullCodeContent = document.getElementById('fullCodeContent');
+  const btnToggleCode = document.getElementById('btnToggleCode');
+  const btnCloseCode = document.getElementById('btnCloseCode');
+  const btnToggleView = document.getElementById('btnToggleView');
+  const studentNameInput = document.getElementById('studentNameInput');
+  const nameError = document.getElementById('nameError');
+  const btnStartQuiz = document.getElementById('btnStartQuiz');
+  const studentDisplay = document.getElementById('studentDisplay');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const navGridWrapper = document.getElementById('navGridWrapper');
+  const navGrid = document.getElementById('navGrid');
+  const questionsContainer = document.getElementById('questionsContainer');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnSubmitOpen = document.getElementById('btnSubmitOpen');
+
+  const submitModal = document.getElementById('submitModal');
+  const submitModalDesc = document.getElementById('submitModalDesc');
+  const btnCancelSubmit = document.getElementById('btnCancelSubmit');
+  const btnConfirmSubmit = document.getElementById('btnConfirmSubmit');
+
+  const unlockModal = document.getElementById('unlockModal');
+  const btnUnlockTrigger = document.getElementById('btnUnlockTrigger');
+  const unlockPinInput = document.getElementById('unlockPinInput');
+  const unlockError = document.getElementById('unlockError');
+  const btnCancelUnlock = document.getElementById('btnCancelUnlock');
+  const btnConfirmUnlock = document.getElementById('btnConfirmUnlock');
+
+  const scoreBig = document.getElementById('scoreBig');
+  const scorePct = document.getElementById('scorePct');
+  const resultStudentName = document.getElementById('resultStudentName');
+  const resultTimestamp = document.getElementById('resultTimestamp');
+  const statCorrect = document.getElementById('statCorrect');
+  const statWrong = document.getElementById('statWrong');
+  const statTotal = document.getElementById('statTotal');
+  const reviewSection = document.getElementById('reviewSection');
+  const reviewList = document.getElementById('reviewList');
+  const tabMistakes = document.getElementById('tabMistakes');
+  const tabAll = document.getElementById('tabAll');
+  const tabCorrect = document.getElementById('tabCorrect');
+
+  fullCodeContent.innerHTML = highlightPython(FULL_CODE);
+
+  function updateProgress() {
+    const answeredCount = Object.keys(state.answers).length;
+    progressText.textContent = 'تمت الإجابة: ' + answeredCount + ' / ' + QUESTIONS.length;
+    progressFill.style.width = ((answeredCount / QUESTIONS.length) * 100) + '%';
+  }
+
+  function renderNavGrid() {
+    if (state.viewMode === 'all') {
+      navGridWrapper.classList.add('hidden');
+      return;
+    }
+    navGridWrapper.classList.remove('hidden');
+    let html = '';
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const q = QUESTIONS[i];
+      const cls = ['nav-dot'];
+      if (state.answers[q.id] !== undefined) cls.push('answered');
+      if (i === state.currentIndex) cls.push('current');
+      html += '<button type="button" class="' + cls.join(' ') + '" data-nav-idx="' + i + '">' + (i + 1) + '</button>';
+    }
+    navGrid.innerHTML = html;
+  }
+
+  function buildQuestionCardHtml(q, index) {
+    const selected = state.answers[q.id];
+    let optsHtml = '';
+    for (let oi = 0; oi < q.options.length; oi++) {
+      const isSel = selected === oi ? ' selected' : '';
+      optsHtml +=
+        '<button type="button" class="opt-btn' + isSel + '" data-qid="' + q.id + '" data-oidx="' + oi + '">' +
+          '<span class="opt-letter">' + LETTERS[oi] + '</span>' +
+          '<span class="opt-text">' + escapeHtml(q.options[oi]) + '</span>' +
+        '</button>';
+    }
+    return (
+      '<article class="card">' +
+        '<div class="q-header">' +
+          '<span class="q-num">سؤال ' + (index + 1) + ' من ' + QUESTIONS.length + '</span>' +
+        '</div>' +
+        '<div class="q-ar">' + escapeHtml(q.qAr) + '</div>' +
+        '<div class="q-en">' + escapeHtml(q.qEn) + '</div>' +
+        '<div class="code-box">' + highlightPython(q.code) + '</div>' +
+        '<div class="options-list">' + optsHtml + '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderQuestions() {
+    updateProgress();
+    renderNavGrid();
+
+    if (state.viewMode === 'single') {
+      const q = QUESTIONS[state.currentIndex];
+      questionsContainer.innerHTML = buildQuestionCardHtml(q, state.currentIndex);
+      btnPrev.classList.remove('hidden');
+      btnNext.classList.remove('hidden');
+      btnPrev.disabled = state.currentIndex === 0;
+      btnNext.disabled = state.currentIndex === QUESTIONS.length - 1;
+      btnToggleView.textContent = 'عرض الكل / All';
+    } else {
+      let html = '';
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        html += buildQuestionCardHtml(QUESTIONS[i], i);
+      }
+      questionsContainer.innerHTML = html;
+      btnPrev.classList.add('hidden');
+      btnNext.classList.add('hidden');
+      btnToggleView.textContent = 'سؤال بسؤال / Single';
+    }
+  }
+
+  function renderResults(record, showReview) {
+    startScreen.classList.add('hidden');
+    quizScreen.classList.add('hidden');
+    fullCodePanel.classList.add('hidden');
+    btnToggleCode.classList.add('hidden');
+    btnToggleView.classList.add('hidden');
+    resultScreen.classList.remove('hidden');
+
+    const pct = Math.round((record.correct / record.total) * 100);
+    scoreBig.textContent = record.correct + ' / ' + record.total;
+    scorePct.textContent = pct + '%';
+    resultStudentName.textContent = record.studentName;
+    resultTimestamp.textContent = record.submittedAt || '';
+    statCorrect.textContent = String(record.correct);
+    statWrong.textContent = String(record.total - record.correct);
+    statTotal.textContent = String(record.total);
+
+    if (!showReview || !record.answers) {
+      reviewSection.classList.add('hidden');
+      return;
+    }
+
+    reviewSection.classList.remove('hidden');
+    const hasMistakes = record.correct < record.total;
+    if (!hasMistakes && state.reviewFilter === 'mistakes') {
+      state.reviewFilter = 'all';
+    }
+    renderReviewList(record);
+  }
+
+  function renderReviewList(record) {
+    tabMistakes.className = 'btn btn-sm ' + (state.reviewFilter === 'mistakes' ? 'btn-primary' : 'btn-outline');
+    tabAll.className = 'btn btn-sm ' + (state.reviewFilter === 'all' ? 'btn-primary' : 'btn-outline');
+    tabCorrect.className = 'btn btn-sm ' + (state.reviewFilter === 'correct' ? 'btn-primary' : 'btn-outline');
+
+    let html = '';
+    let shown = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const q = QUESTIONS[i];
+      const chosen = record.answers[q.id];
+      const isRight = chosen === q.answer;
+      if (state.reviewFilter === 'mistakes' && isRight) continue;
+      if (state.reviewFilter === 'correct' && !isRight) continue;
+      shown++;
+
+      const chosenText = chosen !== undefined ? (LETTERS[chosen] + ') ' + q.options[chosen]) : 'لم تتم الإجابة — Not answered';
+      const rightText = LETTERS[q.answer] + ') ' + q.options[q.answer];
+
+      html +=
+        '<div class="review-item ' + (isRight ? 'is-right' : 'is-wrong') + '">' +
+          '<div class="q-header"><span class="q-num">سؤال ' + q.id + '</span></div>' +
+          '<div class="q-ar">' + escapeHtml(q.qAr) + '</div>' +
+          '<div class="q-en">' + escapeHtml(q.qEn) + '</div>' +
+          '<div class="code-box">' + highlightPython(q.code) + '</div>' +
+          '<div>' +
+            (isRight
+              ? '<div class="ans-tag ans-right">✓ إجابتك / Your answer: ' + escapeHtml(chosenText) + '</div>'
+              : '<div class="ans-tag ans-wrong">✗ إجابتك / Your answer: ' + escapeHtml(chosenText) + '</div><br>' +
+                '<div class="ans-tag ans-right">✓ الإجابة الصحيحة / Correct: ' + escapeHtml(rightText) + '</div>'
+            ) +
+          '</div>' +
+          '<div class="exp-box">' +
+            '<div>' + escapeHtml(q.expAr) + '</div>' +
+            '<div style="direction:ltr; text-align:right; margin-top:4px;">' + escapeHtml(q.expEn) + '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    if (shown === 0) {
+      html = '<div style="text-align:center; padding: 24px; color: var(--muted);">لا توجد أسئلة في هذا القسم — No questions in this filter.</div>';
+    }
+    reviewList.innerHTML = html;
+  }
+
+  // Events
+  btnStartQuiz.addEventListener('click', function() {
+    const name = studentNameInput.value.trim();
+    if (!name) {
+      nameError.textContent = 'يرجى كتابة اسمك أولاً — Please enter your name first.';
+      studentNameInput.focus();
+      return;
+    }
+    nameError.textContent = '';
+    state.studentName = name;
+    state.currentIndex = 0;
+    state.answers = {};
+    studentDisplay.textContent = 'الطالب: ' + name;
+    startScreen.classList.add('hidden');
+    quizScreen.classList.remove('hidden');
+    btnToggleCode.classList.remove('hidden');
+    btnToggleView.classList.remove('hidden');
+    renderQuestions();
+  });
+
+  studentNameInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') btnStartQuiz.click();
+  });
+
+  questionsContainer.addEventListener('click', function(e) {
+    const btn = e.target.closest('.opt-btn');
+    if (!btn) return;
+    const qid = Number(btn.getAttribute('data-qid'));
+    const oidx = Number(btn.getAttribute('data-oidx'));
+    state.answers[qid] = oidx;
+
+    const parent = btn.closest('.options-list');
+    if (parent) {
+      const siblings = parent.querySelectorAll('.opt-btn');
+      for (let i = 0; i < siblings.length; i++) {
+        siblings[i].classList.remove('selected');
+      }
+      btn.classList.add('selected');
+    }
+    updateProgress();
+    renderNavGrid();
+  });
+
+  navGrid.addEventListener('click', function(e) {
+    const dot = e.target.closest('.nav-dot');
+    if (!dot) return;
+    state.currentIndex = Number(dot.getAttribute('data-nav-idx'));
+    renderQuestions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  btnPrev.addEventListener('click', function() {
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  btnNext.addEventListener('click', function() {
+    if (state.currentIndex < QUESTIONS.length - 1) {
+      state.currentIndex++;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  btnToggleView.addEventListener('click', function() {
+    state.viewMode = state.viewMode === 'single' ? 'all' : 'single';
+    renderQuestions();
+  });
+
+  btnToggleCode.addEventListener('click', function() {
+    fullCodePanel.classList.toggle('hidden');
+  });
+  btnCloseCode.addEventListener('click', function() {
+    fullCodePanel.classList.add('hidden');
+  });
+
+  btnSubmitOpen.addEventListener('click', function() {
+    const answered = Object.keys(state.answers).length;
+    const missing = QUESTIONS.length - answered;
+    if (missing > 0) {
+      submitModalDesc.innerHTML =
+        'أجبت على <strong>' + answered + '</strong> من <strong>' + QUESTIONS.length + '</strong> سؤالاً (يتبقى ' + missing + ' بدون إجابة).<br>' +
+        'بعد التسليم سيتم قفل الاختبار ولن تتمكن من إعادته.<br><br>' +
+        'You answered ' + answered + ' of ' + QUESTIONS.length + ' (' + missing + ' unanswered). Once submitted, the quiz will be locked.';
+    } else {
+      submitModalDesc.innerHTML =
+        'أجبت على جميع الأسئلة (' + QUESTIONS.length + ' / ' + QUESTIONS.length + ').<br>' +
+        'هل أنت متأكد من التسليم النهائي؟ (محاولة واحدة فقط)<br><br>' +
+        'All questions answered. Ready for final submission? (Single attempt only)';
+    }
+    submitModal.classList.remove('hidden');
+  });
+
+  btnCancelSubmit.addEventListener('click', function() {
+    submitModal.classList.add('hidden');
+  });
+
+  btnConfirmSubmit.addEventListener('click', function() {
+    submitModal.classList.add('hidden');
+    let correct = 0;
+    for (let i = 0; i < QUESTIONS.length; i++) {
+      const q = QUESTIONS[i];
+      if (state.answers[q.id] === q.answer) correct++;
+    }
+    const now = new Date();
+    const record = {
+      studentName: state.studentName,
+      correct: correct,
+      total: QUESTIONS.length,
+      submittedAt: now.toLocaleString('ar-EG'),
+      answers: state.answers
+    };
+    // Store locked summary only in localStorage (so reloading shows score summary only)
+    saveLockedRecord({
+      studentName: record.studentName,
+      correct: record.correct,
+      total: record.total,
+      submittedAt: record.submittedAt
+    });
+    state.lockedRecord = record;
+    state.reviewFilter = 'mistakes';
+    renderResults(record, true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  tabMistakes.addEventListener('click', function() {
+    state.reviewFilter = 'mistakes';
+    if (state.lockedRecord) renderReviewList(state.lockedRecord);
+  });
+  tabAll.addEventListener('click', function() {
+    state.reviewFilter = 'all';
+    if (state.lockedRecord) renderReviewList(state.lockedRecord);
+  });
+  tabCorrect.addEventListener('click', function() {
+    state.reviewFilter = 'correct';
+    if (state.lockedRecord) renderReviewList(state.lockedRecord);
+  });
+
+  // Instructor unlock modal
+  btnUnlockTrigger.addEventListener('click', function() {
+    unlockPinInput.value = '';
+    unlockError.textContent = '';
+    unlockModal.classList.remove('hidden');
+    unlockPinInput.focus();
+  });
+  btnCancelUnlock.addEventListener('click', function() {
+    unlockModal.classList.add('hidden');
+  });
+  btnConfirmUnlock.addEventListener('click', function() {
+    if (unlockPinInput.value.trim() === INSTRUCTOR_PIN) {
+      clearLockedRecord();
+      state.lockedRecord = null;
+      state.answers = {};
+      state.currentIndex = 0;
+      state.studentName = '';
+      studentNameInput.value = '';
+      unlockModal.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      fullCodePanel.classList.add('hidden');
+      btnToggleCode.classList.add('hidden');
+      btnToggleView.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    } else {
+      unlockError.textContent = 'الرمز غير صحيح — Incorrect PIN';
+    }
+  });
+  unlockPinInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') btnConfirmUnlock.click();
+  });
+
+  // Init: check if already locked
+  const existing = loadLockedRecord();
+  if (existing) {
+    state.lockedRecord = existing;
+    renderResults(existing, false);
+  }
+})();
+</script>
+</body>
+</html>
