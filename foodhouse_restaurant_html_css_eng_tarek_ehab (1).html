@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="espresso">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>شرح مشروع FoodHouse Restaurant خطوة بخطوة (HTML + CSS) | Eng: Tarek Ehab</title>
+<style>
+/* ===== 8 STUDIO THEMES ===== */
+:root, html[data-theme="espresso"] {
+  --font-scale: 1;
+  --bg: #14100d;
+  --bg-card: #1f1814;
+  --bg-elev: #2a201a;
+  --bg-code: #0e0a08;
+  --border: rgba(251, 146, 60, 0.20);
+  --text: #faf5ef;
+  --text-muted: #c8b6a6;
+  --primary: #fb923c;
+  --primary-soft: rgba(251, 146, 60, 0.14);
+  --accent: #f43f5e;
+  --accent-soft: rgba(244, 63, 94, 0.15);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+  --hero-grad: linear-gradient(135deg, #c2410c 0%, #e85d04 52%, #b91c1c 100%);
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+  --radius: 16px;
+}
+
+html[data-theme="midnight"] {
+  --bg: #0b1120;
+  --bg-card: #131c31;
+  --bg-elev: #1b2744;
+  --bg-code: #080d1a;
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --accent: #c084fc;
+  --accent-soft: rgba(192, 132, 252, 0.16);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.15);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.15);
+  --hero-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #7c3aed 100%);
+  --shadow: 0 12px 36px rgba(2, 6, 23, 0.48);
+}
+
+html[data-theme="emerald"] {
+  --bg: #071713;
+  --bg-card: #0e241e;
+  --bg-elev: #15332b;
+  --bg-code: #05110e;
+  --border: rgba(52, 211, 153, 0.20);
+  --text: #ecfdf5;
+  --text-muted: #99c2b5;
+  --primary: #34d399;
+  --primary-soft: rgba(52, 211, 153, 0.14);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --emerald: #4ade80;
+  --emerald-soft: rgba(74, 222, 128, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+  --hero-grad: linear-gradient(135deg, #047857 0%, #0d9488 55%, #065f46 100%);
+  --shadow: 0 12px 36px rgba(2, 20, 14, 0.5);
+}
+
+html[data-theme="violet"] {
+  --bg: #110b1f;
+  --bg-card: #1b1230;
+  --bg-elev: #261a42;
+  --bg-code: #0b0716;
+  --border: rgba(192, 132, 252, 0.22);
+  --text: #f5f3ff;
+  --text-muted: #b6a8d6;
+  --primary: #c084fc;
+  --primary-soft: rgba(192, 132, 252, 0.15);
+  --accent: #f472b6;
+  --accent-soft: rgba(244, 114, 182, 0.16);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+  --hero-grad: linear-gradient(135deg, #6d28d9 0%, #9333ea 50%, #db2777 100%);
+  --shadow: 0 12px 36px rgba(10, 4, 24, 0.52);
+}
+
+html[data-theme="ocean"] {
+  --bg: #07131e;
+  --bg-card: #0e2030;
+  --bg-elev: #152e45;
+  --bg-code: #050d15;
+  --border: rgba(34, 211, 238, 0.20);
+  --text: #f0f9ff;
+  --text-muted: #93b7cc;
+  --primary: #22d3ee;
+  --primary-soft: rgba(34, 211, 238, 0.14);
+  --accent: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.15);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+  --hero-grad: linear-gradient(135deg, #0369a1 0%, #0891b2 55%, #1e3a8a 100%);
+  --shadow: 0 12px 36px rgba(2, 12, 24, 0.5);
+}
+
+html[data-theme="rose"] {
+  --bg: #180c12;
+  --bg-card: #25131c;
+  --bg-elev: #341b27;
+  --bg-code: #11080c;
+  --border: rgba(251, 113, 133, 0.22);
+  --text: #fff1f2;
+  --text-muted: #cfa5b0;
+  --primary: #fb7185;
+  --primary-soft: rgba(251, 113, 133, 0.15);
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --rose: #fda4af;
+  --rose-soft: rgba(253, 164, 175, 0.15);
+  --hero-grad: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #9f1239 100%);
+  --shadow: 0 12px 36px rgba(20, 4, 10, 0.5);
+}
+
+html[data-theme="nordic"] {
+  --bg: #dde4ee;
+  --bg-card: #eef2f7;
+  --bg-elev: #e3e9f2;
+  --bg-code: #0f172a;
+  --border: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0284c7;
+  --primary-soft: rgba(2, 132, 199, 0.11);
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.11);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.12);
+  --hero-grad: linear-gradient(135deg, #0369a1 0%, #2563eb 55%, #4f46e5 100%);
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+html[data-theme="cream"] {
+  --bg: #ede5d8;
+  --bg-card: #f7f2ea;
+  --bg-elev: #efe7db;
+  --bg-code: #17120e;
+  --border: rgba(120, 53, 15, 0.16);
+  --text: #231810;
+  --text-muted: #634d3b;
+  --primary: #d94e04;
+  --primary-soft: rgba(217, 78, 4, 0.11);
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --emerald: #047857;
+  --emerald-soft: rgba(4, 120, 87, 0.12);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+  --rose: #be123c;
+  --rose-soft: rgba(190, 18, 60, 0.12);
+  --hero-grad: linear-gradient(135deg, #c2410c 0%, #e85d04 55%, #9a3412 100%);
+  --shadow: 0 10px 28px rgba(67, 20, 7, 0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Tahoma, system-ui, -apple-system, BlinkMacSystemFont, "Cairo", "Tajawal", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  min-height: 100vh;
+  transition: background .25s ease, color .25s ease;
+  padding-bottom: 92px;
+}
+
+html[lang="ar"] .en { display: none !important; }
+html[lang="en"] .ar { display: none !important; }
+
+/* Progress bar */
+.progress-track {
+  position: fixed; top: 0; left: 0; right: 0; height: 4px;
+  background: rgba(148,163,184,0.18); z-index: 1200;
+}
+.progress-fill {
+  height: 100%; width: 11%;
+  background: linear-gradient(90deg, var(--accent), var(--primary), var(--emerald));
+  transition: width .35s ease;
+}
+
+/* Slim Topbar */
+.topbar {
+  position: sticky; top: 4px; z-index: 1000;
+  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-badge {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: var(--hero-grad);
+  display: grid; place-items: center; font-size: 1.05rem; font-weight: 900; color: #fff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.brand-title { font-weight: 800; font-size: .98rem; letter-spacing: -.01em; }
+.instructor-pill {
+  font-size: .76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; position: relative; }
+.tb-btn {
+  background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 11px; border-radius: 10px; font-size: .82rem; font-weight: 700;
+  cursor: pointer; transition: all .2s ease; display: inline-flex; align-items: center; gap: 5px;
+}
+.tb-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+.tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Collapsible Theme & Tools Drawers (Inline under Topbar — Always Visible & Clickable) */
+.theme-popover, .tools-popover {
+  display: none;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 995;
+}
+.theme-popover.open, .tools-popover.open { display: block; }
+.drawer-inner { max-width: 1120px; margin: 0 auto; }
+.theme-pop-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; font-weight: 800; font-size: .9rem;
+}
+.theme-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
+}
+@media (max-width: 820px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.theme-chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 11px; border-radius: 12px; cursor: pointer;
+  background: var(--bg-elev); border: 1.5px solid var(--border);
+  color: var(--text); font-size: .82rem; font-weight: 700; text-align: start;
+  transition: all .18s ease;
+}
+.theme-chip:hover { border-color: var(--primary); transform: translateY(-1px); }
+.theme-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.theme-dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
+.theme-dots span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); }
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Slide Nav Strip */
+.slide-nav-strip {
+  display: flex; gap: 8px; overflow-x: auto; padding: 11px 18px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  scrollbar-width: thin;
+}
+.nav-pill {
+  flex: 0 0 auto; border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--text-muted); padding: 7px 14px; border-radius: 999px;
+  font-size: .82rem; font-weight: 700; cursor: pointer; transition: all .2s ease;
+  white-space: nowrap;
+}
+.nav-pill:hover { border-color: var(--primary); color: var(--text); }
+.nav-pill.active {
+  background: var(--hero-grad);
+  color: #ffffff; border-color: transparent;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* Main Deck Container */
+.deck-container { max-width: 1120px; margin: 22px auto; padding: 0 18px; }
+.slide {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  animation: slideIn .32s ease;
+  margin-bottom: 26px;
+}
+.slide.active { display: block; }
+body.scroll-mode .slide { display: block; }
+body.scroll-mode .deck-footer { display: none; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .78rem; font-weight: 800; letter-spacing: .03em;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary); margin-bottom: 10px;
+}
+.slide h1 { font-size: 1.85rem; font-weight: 900; line-height: 1.28; margin-bottom: 10px; }
+.slide h2 { font-size: 1.45rem; font-weight: 850; line-height: 1.3; margin-bottom: 10px; }
+.slide h3 { font-size: 1.08rem; font-weight: 800; margin: 14px 0 6px; color: var(--primary); }
+.lead { color: var(--text-muted); font-size: 1.01rem; margin-bottom: 18px; }
+
+/* Hero Banner */
+.hero-banner {
+  border-radius: 18px; padding: 24px; margin: 14px 0 20px;
+  background: var(--hero-grad);
+  color: #fff; border: 1px solid rgba(255,255,255,0.16);
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.hero-banner-pill {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 12px;
+  border-radius: 999px; font-size: .78rem; font-weight: 800; margin-bottom: 8px;
+}
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+@media (max-width: 820px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .slide { padding: 18px; }
+}
+.card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+}
+.card p, .card li { color: var(--text-muted); font-size: .93rem; }
+.card ul { padding-inline-start: 20px; margin-top: 6px; }
+
+/* Callouts */
+.callout {
+  border-radius: 14px; padding: 14px 16px; margin: 14px 0;
+  border-inline-start: 4px solid var(--primary);
+  background: var(--primary-soft);
+  font-size: .94rem;
+}
+.callout.warn { border-inline-start-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-inline-start-color: var(--rose); background: var(--rose-soft); }
+.callout.success { border-inline-start-color: var(--emerald); background: var(--emerald-soft); }
+
+/* Pipeline Strip */
+.pipeline {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+  margin: 16px 0; padding: 15px; background: var(--bg-elev); border-radius: 16px; border: 1px solid var(--border);
+}
+.pipe-step {
+  padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: .85rem;
+  background: var(--primary-soft); color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  direction: ltr; unicode-bidi: isolate;
+}
+.pipe-arrow { color: var(--text-muted); font-weight: 900; }
+
+/* Code Blocks (LTR + VS Code style) */
+.code-wrap {
+  background: var(--bg-code); border: 1px solid rgba(148,163,184,0.22);
+  border-radius: 14px; overflow: hidden; margin: 14px 0; text-align: left;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+}
+.code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 15px; background: rgba(15, 23, 42, 0.85); border-bottom: 1px solid rgba(148,163,184,0.16);
+}
+.code-lang { font-size: .8rem; font-weight: 700; color: #cbd5e1; }
+.code-dots { display: inline-flex; gap: 6px; margin-inline-end: 10px; vertical-align: middle; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.copy-btn {
+  background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35);
+  padding: 5px 11px; border-radius: 8px; font-size: .78rem; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { background: #38bdf8; color: #0b1120; }
+.code-pre {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+  white-space: pre;
+  tab-size: 4;
+  padding: 14px 0;
+  margin: 0;
+  font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: .86rem;
+  line-height: 1.66;
+  color: #e2e8f0;
+  background: var(--bg-code);
+  overflow-x: auto;
+}
+.code-pre.scrollable-code { max-height: 500px; overflow-y: auto; }
+.code-line { display: flex; padding: 0 18px 0 0; min-height: 1.66em; }
+.code-line:hover { background: rgba(255, 255, 255, 0.04); }
+.code-ln {
+  user-select: none; min-width: 44px; padding: 0 14px 0 12px;
+  text-align: right; color: #64748b;
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+  margin-right: 14px; flex-shrink: 0; font-size: .78rem;
+}
+.code-txt { white-space: pre; flex: 1; }
+code { font-family: "Cascadia Code", "Fira Code", Consolas, monospace; }
+p code, li code, h3 code, .callout code, .flip-front code {
+  direction: ltr; unicode-bidi: isolate; display: inline-block;
+  padding: 1px 7px; border-radius: 6px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: .88em; font-weight: 700;
+}
+.tok-tag { color: #38bdf8; font-weight: 600; }
+.tok-attr { color: #c084fc; }
+.tok-val { color: #34d399; }
+.tok-comment { color: #64748b; font-style: italic; }
+.tok-kw { color: #fb923c; font-weight: 700; }
+
+/* Interactive Simulator Panels */
+.sim-box {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 8%, var(--bg-elev)), var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 18px; padding: 18px; margin: 16px 0;
+}
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.sim-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sim-stage {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+}
+
+/* Mini FoodHouse Demo Components */
+.fh-mini-nav {
+  background: #ffffff; color: #222; padding: 14px 18px; border-radius: 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08); direction: ltr;
+}
+.fh-mini-card {
+  background: #ffffff; color: #222; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(0,0,0,.08); transition: transform .3s ease, box-shadow .3s ease;
+  direction: ltr; text-align: left;
+}
+.fh-mini-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
+
+/* Flip Cards */
+.flip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+@media (max-width: 820px) { .flip-grid { grid-template-columns: 1fr; } }
+.flip-card { perspective: 1000px; height: 170px; cursor: pointer; }
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px;
+  padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; border: 1px solid var(--border);
+}
+.flip-front { background: linear-gradient(145deg, var(--bg-elev), color-mix(in srgb, var(--primary) 12%, var(--bg-elev))); }
+.flip-back { background: linear-gradient(145deg, color-mix(in srgb, var(--emerald) 16%, var(--bg-elev)), var(--bg-elev)); transform: rotateY(180deg); font-size: .92rem; }
+
+/* Quiz */
+.quiz-card {
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px; margin-bottom: 12px;
+}
+.quiz-q { font-weight: 800; margin-bottom: 10px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 680px) { .quiz-opts { grid-template-columns: 1fr; } }
+.quiz-opt {
+  text-align: start; background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+  padding: 10px 13px; border-radius: 10px; font-size: .9rem; font-weight: 600; cursor: pointer;
+  transition: all .18s ease;
+}
+.quiz-opt:hover { border-color: var(--primary); }
+.quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+.quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+.ex-badge {
+  display: inline-block; font-size: .8rem; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+  background: var(--emerald-soft); color: var(--emerald);
+}
+
+/* Footer Deck Controls */
+.deck-footer {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 16px; display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow); z-index: 950;
+}
+.foot-btn {
+  background: var(--primary); color: #fff; border: none;
+  padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: .86rem; cursor: pointer;
+}
+.foot-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.slide-counter { font-weight: 800; font-size: .9rem; min-width: 60px; text-align: center; }
+
+/* Laser & Toast */
+#laser-dot {
+  position: fixed; width: 16px; height: 16px; border-radius: 50%;
+  background: #ef4444; box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.75);
+  pointer-events: none; z-index: 2000; display: none; transform: translate(-50%, -50%);
+}
+#toast {
+  position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%) translateY(16px);
+  background: #0f172a; color: #f8fafc; border: 1px solid var(--primary);
+  padding: 9px 18px; border-radius: 999px; font-size: .86rem; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 2100;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 4px;
+  vertical-align: middle; margin-inline-end: 6px; border: 1px solid rgba(255,255,255,.3);
+}
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div id="laser-dot"></div>
+<div id="toast"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">FH</div>
+    <div class="brand-title">
+      <span class="ar">شرح مشروع FoodHouse Restaurant (HTML + CSS)</span>
+      <span class="en">FoodHouse Restaurant Step-by-Step Guide (HTML + CSS)</span>
+    </div>
+    <span class="instructor-pill">Eng: Tarek Ehab</span>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="tb-btn" id="btnThemeMenu" aria-expanded="false">
+      🎨 <span class="ar">الثيمات (8)</span><span class="en">Themes (8)</span>
+    </button>
+    <button type="button" class="tb-btn" id="btnLang">🌐 English</button>
+    <button type="button" class="tb-btn" id="btnToolsMenu" aria-expanded="false">
+      ⚙️ <span class="ar">الأدوات</span><span class="en">Tools</span>
+    </button>
+  </div>
+</header>
+
+<!-- Theme Picker Drawer (8 Themes) -->
+<div class="theme-popover" id="themePopover" role="region" aria-label="Theme Picker">
+  <div class="drawer-inner">
+    <div class="theme-pop-head">
+      <span>🎨 <span class="ar">اختر الثيم المناسب للعرض (8 ثيمات داكنة وفاتحة)</span><span class="en">Choose Display Theme (8 Dark &amp; Light Themes)</span></span>
+      <button type="button" class="tb-btn" id="btnCloseThemes" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </div>
+</div>
+
+<!-- Compact Tools Drawer -->
+<div class="tools-popover" id="toolsPopover" role="region" aria-label="Display Tools">
+  <div class="drawer-inner">
+    <div class="theme-pop-head">
+      <span>⚙️ <span class="ar">أدوات العرض والتحكم</span><span class="en">Display Controls</span></span>
+      <button type="button" class="tb-btn" id="btnCloseTools" style="padding:3px 10px;">✕</button>
+    </div>
+    <div class="tools-row">
+      <button type="button" class="tb-btn" id="btnMode">
+        <span class="ar">📜 وضع التمرير</span><span class="en">📜 Scroll Mode</span>
+      </button>
+      <button type="button" class="tb-btn" id="btnFontDown">A-</button>
+      <button type="button" class="tb-btn" id="btnFontReset">100%</button>
+      <button type="button" class="tb-btn" id="btnFontUp">A+</button>
+      <button type="button" class="tb-btn" id="btnLaser">
+        <span class="ar">🔴 مؤشر ليزر</span><span class="en">🔴 Laser</span>
+      </button>
+      <button type="button" class="tb-btn" id="btnFullscreen">
+        ⛶ <span class="ar">ملء الشاشة</span><span class="en">Fullscreen</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<nav class="slide-nav-strip" id="navStrip" aria-label="Slides Navigation"></nav>
+
+<main class="deck-container">
+
+  <!-- ==================== SLIDE 1 ==================== -->
+  <section class="slide active" data-title-ar="1. مقدمة المشروع" data-title-en="1. Project Intro">
+    <span class="slide-kicker"><span class="ar">الخطوة 1 • نظرة عامة</span><span class="en">Step 1 • Overview</span></span>
+    <h1>
+      <span class="ar">بناء صفحة مطعم FoodHouse المتجاوبة بـ HTML5 و CSS3</span>
+      <span class="en">Building the Responsive FoodHouse Restaurant Landing Page</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">في هذا الشرح العملي المتكامل سنبني صفحة هبوط (Landing Page) احترافية لمطعم <strong>FoodHouse</strong> باستخدام <strong>Flexbox</strong> و<strong>CSS Grid</strong> و<strong>Media Queries</strong> بدون أي مكتبات خارجية، مع كامل الأكواد الجاهزة للنسخ والتشغيل.</span>
+      <span class="en">In this complete hands-on guide, we build a responsive <strong>FoodHouse</strong> restaurant landing page using pure <strong>HTML5</strong>, <strong>Flexbox</strong>, <strong>CSS Grid</strong>, and <strong>Media Queries</strong> with full copy-ready code.</span>
+    </p>
+
+    <div class="hero-banner">
+      <div style="width:82px;height:82px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex-shrink:0;" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+          <path d="M7 2v20"></path>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+        </svg>
+      </div>
+      <div style="flex:1;min-width:240px;">
+        <span class="hero-banner-pill">HTML5 • CSS3 Flexbox • CSS Grid • Responsive Design</span>
+        <h2>
+          <span class="ar">الأقسام الخمسة لصفحة FoodHouse</span>
+          <span class="en">The 5 Core Sections of FoodHouse</span>
+        </h2>
+        <p style="margin:0;opacity:.93;">
+          <span class="ar">شريط تنقل علوي مرن (Navbar)، قسم واجهة رئيسية (Hero) بعمودين، قسم تعريف بالمطعم (About)، شبكة بطاقات قائمة الطعام (Menu Grid) بحركة تفاعلية، وتذييل سفلي (Footer) مع استجابة كاملة للتابلت والموبايل.</span>
+          <span class="en">Flexible Navbar, two-column Hero banner, About section, 3-column interactive Menu Grid with hover lift, and Footer — fully responsive across tablet and mobile.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipe-step">1. Reset &amp; Palette</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">2. Flexbox Navbar</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">3. Hero &amp; About</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">4. CSS Grid Menu</div>
+      <span class="pipe-arrow">→</span>
+      <div class="pipe-step">5. Media Queries</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3><span class="ar">🎨 لوحة الألوان الدافئة</span><span class="en">🎨 Warm Food Palette</span></h3>
+        <p><span class="swatch" style="background:#fffaf3"></span><code>#fffaf3</code> <span class="ar">خلفية كريمية</span><span class="en">Cream BG</span></p>
+        <p><span class="swatch" style="background:#e85d04"></span><code>#e85d04</code> <span class="ar">برتقالي أساسي</span><span class="en">Primary Orange</span></p>
+        <p><span class="swatch" style="background:#222222"></span><code>#222</code> <span class="ar">رمادي داكن للعناوين</span><span class="en">Dark Charcoal</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ar">📐 تقنيات التخطيط</span><span class="en">📐 Layout Techniques</span></h3>
+        <p><span class="ar">استخدمنا <strong>Flexbox</strong> في Navbar وHero وAbout لترتيب العناصر أفقيًا، و<strong>CSS Grid</strong> في قائمة الطعام لتوزيع البطاقات بالتساوي.</span><span class="en"><strong>Flexbox</strong> powers Navbar, Hero, and About rows; <strong>CSS Grid</strong> structures equal-width Menu cards.</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="ar">📱 نقاط التوقف</span><span class="en">📱 Breakpoints</span></h3>
+        <p><span class="ar">شاشة التابلت عند <code>900px</code> (عمودان للقائمة) وشاشة الموبايل عند <code>600px</code> (عمود واحد وتراص عمودي).</span><span class="en">Tablet at <code>900px</code> (2 menu columns) and Mobile at <code>600px</code> (1 column stacked layout).</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2 ==================== -->
+  <section class="slide" data-title-ar="2. التنسيقات العامة Reset" data-title-en="2. Reset & Base CSS">
+    <span class="slide-kicker"><span class="ar">الخطوة 2 • التأسيس العام</span><span class="en">Step 2 • CSS Reset &amp; Base</span></span>
+    <h1>
+      <span class="ar">تصفير الهوامش (CSS Reset) وتنسيق الصفحة الأساسي</span>
+      <span class="en">CSS Reset, Box-Sizing &amp; Base Typography</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">قبل تصميم أي قسم، نقوم بتصفير الهوامش الافتراضية للمتصفح وضبط <code>box-sizing: border-box</code> على جميع العناصر، ثم تحديد الخط والخلفية الكريمية الدافئة للـ <code>body</code> وشكل مؤشر الأزرار.</span>
+      <span class="en">Before styling sections, we reset default browser spacing, apply <code>box-sizing: border-box</code> globally, and set the base font, warm cream background, and button defaults.</span>
+    </p>
+
+    <div class="callout danger">
+      <strong><span class="ar">⚠️ تصحيح خطأ مهم جدًا في الكود الأصلي:</span><span class="en">⚠️ Critical Typo Fix from Original Code:</span></strong>
+      <span class="ar">المحدد الشامل في CSS يجب أن يُكتب بعلامة النجمة <code>* { ... }</code> وليس بعلامة الشرطة <code>- { ... }</code>. كتابة <code>-</code> تجعل المتصفح يتجاهل القاعدة بالكامل فلا يتم تصفير الهوامش ولا تفعيل <code>box-sizing: border-box</code>. تم تصحيحها هنا وفي الكود الكامل!</span>
+      <span class="en">The universal selector must be an asterisk <code>* { ... }</code>, not a dash <code>- { ... }</code>. A dash invalidates the entire rule block. It is fixed here and in the complete code!</span>
+    </div>
+
+    <!-- Interactive Lab 1: Box-Sizing Demo -->
+    <div class="sim-box">
+      <div class="sim-head">
+        <strong><span class="ar">🧪 معمل تفاعلي 1: الفرق بين content-box و border-box</span><span class="en">🧪 Interactive Lab 1: content-box vs border-box</span></strong>
+        <div class="sim-controls">
+          <button type="button" class="tb-btn active" id="btnBorderBox" onclick="setBoxSim('border-box')">border-box ✅</button>
+          <button type="button" class="tb-btn" id="btnContentBox" onclick="setBoxSim('content-box')">content-box</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div id="boxDemo" style="width:260px;max-width:100%;padding:24px;border:8px solid var(--primary);background:var(--primary-soft);border-radius:12px;font-weight:800;box-sizing:border-box;transition:all .25s;">
+          width: 260px + padding: 24px + border: 8px
+        </div>
+        <div id="boxDesc" style="margin-top:10px;font-size:.88rem;color:var(--text-muted);">
+          border-box: العرض الفعلي يظل 260px تمامًا (الحشو والحدود محسبوان بالداخل).
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: التنسيقات العامة (مُصحّح)</span><span class="en">Complete CSS: General Styles (Fixed)</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre"><code>/* =========================
+   GENERAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #292929;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3 ==================== -->
+  <section class="slide" data-title-ar="3. شريط التنقل Navbar" data-title-en="3. Flexbox Navbar">
+    <span class="slide-kicker"><span class="ar">الخطوة 3 • Flexbox</span><span class="en">Step 3 • Flexbox Navigation</span></span>
+    <h1>
+      <span class="ar">تصميم شريط التنقل العلوي (Navbar) باستخدام Flexbox</span>
+      <span class="en">Building the Top Navbar with CSS Flexbox</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">يوزع <code>display: flex</code> مع <code>justify-content: space-between</code> الشعار والروابط وزر الطلب على سطر واحد متوازن، بينما يعطي <code>.logo span</code> لونًا برتقاليًا مميزًا لجزء من اسم المطعم.</span>
+      <span class="en"><code>display: flex</code> with <code>justify-content: space-between</code> places the logo, links, and CTA button cleanly across one row, while <code>.logo span</code> highlights "House" in signature orange.</span>
+    </p>
+
+    <!-- Interactive Lab 2: Navbar Flexbox Alignment -->
+    <div class="sim-box">
+      <div class="sim-head">
+        <strong><span class="ar">🧪 معمل تفاعلي 2: جرّب خصائص justify-content على شريط التنقل</span><span class="en">🧪 Interactive Lab 2: Navbar justify-content Playground</span></strong>
+        <div class="sim-controls">
+          <button type="button" class="tb-btn active" id="navBetween" onclick="setNavSim('space-between')">space-between</button>
+          <button type="button" class="tb-btn" id="navAround" onclick="setNavSim('space-around')">space-around</button>
+          <button type="button" class="tb-btn" id="navCenter" onclick="setNavSim('center')">center</button>
+          <button type="button" class="tb-btn" id="navCol" onclick="setNavSim('column')">Mobile (column)</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div class="fh-mini-nav" id="fhMiniNav">
+          <strong style="font-size:1.15rem;">Food<span style="color:#e85d04;">House</span></strong>
+          <div style="display:flex;gap:14px;font-size:.86rem;font-weight:700;color:#333;">
+            <span>Home</span><span>About</span><span>Menu</span><span>Contact</span>
+          </div>
+          <span style="background:#e85d04;color:#fff;padding:6px 12px;border-radius:6px;font-size:.8rem;font-weight:700;">Order Now</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود HTML الكامل: شريط التنقل (Navbar)</span><span class="en">Complete HTML: Navbar</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre"><code>&lt;!-- =========================
+     NAVBAR
+========================= --&gt;
+
+&lt;nav class="navbar"&gt;
+
+    &lt;h2 class="logo"&gt;
+        Food&lt;span&gt;House&lt;/span&gt;
+    &lt;/h2&gt;
+
+    &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class="nav-btn"&gt;
+        Order Now
+    &lt;/button&gt;
+
+&lt;/nav&gt;</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: تنسيقات Navbar</span><span class="en">Complete CSS: Navbar Styles</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: white;
+    padding: 20px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    color: #222;
+}
+
+.logo span {
+    color: #e85d04;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #e85d04;
+}
+
+.nav-btn {
+    background: #e85d04;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4 ==================== -->
+  <section class="slide" data-title-ar="4. قسم الواجهة Hero" data-title-en="4. Hero Section">
+    <span class="slide-kicker"><span class="ar">الخطوة 4 • الواجهة الرئيسية</span><span class="en">Step 4 • Split Hero Layout</span></span>
+    <h1>
+      <span class="ar">قسم الواجهة الرئيسية (Hero Section) وتقسيم العمودين بـ flex: 1</span>
+      <span class="en">Two-Column Hero Section with Equal flex: 1 Split</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">بإعطاء كل من <code>.hero-content</code> و<code>.hero-image</code> القيمة <code>flex: 1</code>، ينقسم القسم بالتساوي 50% للنصوص و50% للصورة مع مسافة <code>gap: 40px</code> بينهما، وتُضبط الصورة بـ <code>width: 100%</code> و<code>display: block</code> لمنع أي فراغ سفلي.</span>
+      <span class="en">Giving both <code>.hero-content</code> and <code>.hero-image</code> <code>flex: 1</code> splits the row 50/50 with a <code>40px</code> gap, while <code>width: 100%</code> and <code>display: block</code> keep the image crisp and responsive.</span>
+    </p>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود HTML الكامل: قسم Hero</span><span class="en">Complete HTML: Hero Section</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre"><code>&lt;!-- =========================
+     HERO SECTION
+========================= --&gt;
+
+&lt;section class="hero"&gt;
+
+    &lt;div class="hero-content"&gt;
+
+        &lt;h1&gt;
+            Enjoy Delicious
+            &lt;span&gt;Food&lt;/span&gt;
+            Every Day
+        &lt;/h1&gt;
+
+        &lt;p&gt;
+            Discover the taste of fresh ingredients
+            and delicious meals prepared with love.
+            Enjoy the best food with your family and friends.
+        &lt;/p&gt;
+
+        &lt;button&gt;
+            Explore Menu
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class="hero-image"&gt;
+        &lt;img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+            alt="Delicious Food"
+        &gt;
+    &lt;/div&gt;
+
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: تنسيقات Hero</span><span class="en">Complete CSS: Hero Styles</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding: 70px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #e85d04;
+}
+
+.hero-content p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-content button {
+    background: #e85d04;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5 ==================== -->
+  <section class="slide" data-title-ar="5. قسم من نحن About" data-title-en="5. About Section">
+    <span class="slide-kicker"><span class="ar">الخطوة 5 • التباين البصري</span><span class="en">Step 5 • Visual Rhythm</span></span>
+    <h1>
+      <span class="ar">قسم التعريف بالمطعم (About Section) وعكس ترتيب العمودين</span>
+      <span class="en">About Section &amp; Alternating Two-Column Rhythm</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">لخلق تنوع بصري مريح للعين، يأتي قسم <code>.about</code> بخلفية بيضاء (<code>background: white</code>) تفصله عن الخلفية الكريمية، وتوضع الصورة أولًا ثم النص بعكس قسم Hero، مع زر داكن <code>#222</code> للتباين.</span>
+      <span class="en">To create visual contrast against the cream page background, <code>.about</code> uses a crisp white surface, reverses the column order (image first, text second), and pairs an orange heading with a dark <code>#222</code> button.</span>
+    </p>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود HTML الكامل: قسم About</span><span class="en">Complete HTML: About Section</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre"><code>&lt;!-- =========================
+     ABOUT SECTION
+========================= --&gt;
+
+&lt;section class="about"&gt;
+
+    &lt;div class="about-image"&gt;
+        &lt;img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+            alt="Restaurant Food"
+        &gt;
+    &lt;/div&gt;
+
+    &lt;div class="about-content"&gt;
+
+        &lt;h2&gt;About Our Restaurant&lt;/h2&gt;
+
+        &lt;p&gt;
+            We believe that great food brings people together.
+            Our restaurant offers fresh ingredients,
+            amazing flavors and unforgettable experiences.
+            Every meal is prepared with passion and care.
+        &lt;/p&gt;
+
+        &lt;button&gt;
+            Read More
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: تنسيقات About</span><span class="en">Complete CSS: About Styles</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    background: white;
+    padding: 70px 8%;
+
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-content button {
+    background: #222;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 7px;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6 ==================== -->
+  <section class="slide" data-title-ar="6. قائمة الطعام Grid" data-title-en="6. Menu Grid & Cards">
+    <span class="slide-kicker"><span class="ar">الخطوة 6 • CSS Grid والبطاقات</span><span class="en">Step 6 • CSS Grid &amp; Hover Cards</span></span>
+    <h1>
+      <span class="ar">شبكة قائمة الطعام (Menu Grid) وتأثير الرفع عند التحويم</span>
+      <span class="en">3-Column Menu Grid, object-fit: cover &amp; Hover Lift</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">تستخدم <code>.menu-container</code> شبكة من 3 أعمدة متساوية عبر <code>grid-template-columns: repeat(3, 1fr)</code>. وتضمن <code>object-fit: cover</code> مع <code>height: 220px</code> تساوي ارتفاع كل الصور بدون مطّ، بينما ترفع <code>transform: translateY(-8px)</code> البطاقة بسلاسة عند مرور الفأرة.</span>
+      <span class="en"><code>.menu-container</code> uses <code>repeat(3, 1fr)</code> for 3 equal columns. <code>height: 220px; object-fit: cover</code> crops every dish cleanly without distortion, and <code>translateY(-8px)</code> adds a smooth hover lift.</span>
+    </p>
+
+    <!-- Interactive Lab 3: Menu Grid Columns & Hover Demo -->
+    <div class="sim-box">
+      <div class="sim-head">
+        <strong><span class="ar">🧪 معمل تفاعلي 3: جرّب تمرير الفأرة على البطاقات وتغيير عدد الأعمدة</span><span class="en">🧪 Interactive Lab 3: Hover Cards &amp; Grid Columns</span></strong>
+        <div class="sim-controls">
+          <button type="button" class="tb-btn active" id="mg3" onclick="setMenuGrid(3)">3 Columns</button>
+          <button type="button" class="tb-btn" id="mg2" onclick="setMenuGrid(2)">2 Columns</button>
+          <button type="button" class="tb-btn" id="mg1" onclick="setMenuGrid(1)">1 Column</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div id="menuGridDemo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div class="fh-mini-card">
+            <div style="height:68px;background:linear-gradient(135deg,#f97316,#b45309);display:grid;place-items:center;font-size:2rem;">🍔</div>
+            <div style="padding:12px;">
+              <strong style="display:block;margin-bottom:4px;">Classic Burger</strong>
+              <span style="font-size:.8rem;color:#666;display:block;margin-bottom:6px;">Fresh beef burger with cheese</span>
+              <strong style="color:#e85d04;">$12.00</strong>
+            </div>
+          </div>
+          <div class="fh-mini-card">
+            <div style="height:68px;background:linear-gradient(135deg,#ef4444,#c2410c);display:grid;place-items:center;font-size:2rem;">🍕</div>
+            <div style="padding:12px;">
+              <strong style="display:block;margin-bottom:4px;">Italian Pizza</strong>
+              <span style="font-size:.8rem;color:#666;display:block;margin-bottom:6px;">Fresh cheese &amp; special sauce</span>
+              <strong style="color:#e85d04;">$15.00</strong>
+            </div>
+          </div>
+          <div class="fh-mini-card">
+            <div style="height:68px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;font-size:2rem;">🥗</div>
+            <div style="padding:12px;">
+              <strong style="display:block;margin-bottom:4px;">Fresh Salad</strong>
+              <span style="font-size:.8rem;color:#666;display:block;margin-bottom:6px;">Healthy seasonal vegetables</span>
+              <strong style="color:#e85d04;">$8.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود HTML الكامل: قسم Menu (البطاقات الثلاث كاملة)</span><span class="en">Complete HTML: Menu Section (All 3 Cards)</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>&lt;!-- =========================
+     MENU SECTION
+========================= --&gt;
+
+&lt;section class="menu"&gt;
+
+    &lt;h2 class="section-title"&gt;
+        Our Popular &lt;span&gt;Menu&lt;/span&gt;
+    &lt;/h2&gt;
+
+    &lt;div class="menu-container"&gt;
+
+        &lt;!-- FOOD 1 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+                alt="Burger"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Classic Burger&lt;/h3&gt;
+                &lt;p&gt;
+                    Fresh beef burger with cheese,
+                    lettuce and delicious sauce.
+                &lt;/p&gt;
+                &lt;h4&gt;$12.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FOOD 2 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+                alt="Pizza"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Italian Pizza&lt;/h3&gt;
+                &lt;p&gt;
+                    Delicious pizza with fresh cheese,
+                    tomatoes and special sauce.
+                &lt;/p&gt;
+                &lt;h4&gt;$15.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FOOD 3 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
+                alt="Salad"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Fresh Salad&lt;/h3&gt;
+                &lt;p&gt;
+                    Healthy salad with fresh
+                    seasonal vegetables.
+                &lt;/p&gt;
+                &lt;h4&gt;$8.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: تنسيقات Menu والبطاقات</span><span class="en">Complete CSS: Menu &amp; Card Styles</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>/* =========================
+   MENU SECTION
+========================= */
+
+.menu {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #e85d04;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.food-info p {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.food-info h4 {
+    color: #e85d04;
+    font-size: 20px;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7 ==================== -->
+  <section class="slide" data-title-ar="7. التذييل والتجاوب" data-title-en="7. Footer & Responsive">
+    <span class="slide-kicker"><span class="ar">الخطوة 7 • Media Queries</span><span class="en">Step 7 • Footer &amp; Media Queries</span></span>
+    <h1>
+      <span class="ar">التذييل (Footer) وجعل الموقع متجاوبًا مع التابلت والموبايل</span>
+      <span class="en">Footer Styling &amp; Responsive Media Queries (900px / 600px)</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">تستهدف قاعدة <code>@media (max-width: 900px)</code> شاشات التابلت بتحويل القائمة إلى عمودين وتصغير العنوان، بينما تحوّل <code>@media (max-width: 600px)</code> كل الأقسام المرنة إلى اتجاه عمودي (<code>flex-direction: column</code>) وتعرض بطاقات القائمة في عمود واحد.</span>
+      <span class="en"><code>@media (max-width: 900px)</code> adapts the layout for tablets with a 2-column menu, while <code>@media (max-width: 600px)</code> stacks navbar, hero, and about vertically and switches the menu to 1 column.</span>
+    </p>
+
+    <!-- Interactive Lab 4: Breakpoint Simulator -->
+    <div class="sim-box">
+      <div class="sim-head">
+        <strong><span class="ar">🧪 معمل تفاعلي 4: محاكي الشاشات (Desktop / Tablet / Mobile)</span><span class="en">🧪 Interactive Lab 4: Responsive Breakpoint Simulator</span></strong>
+        <div class="sim-controls">
+          <button type="button" class="tb-btn active" id="bpDesk" onclick="setBpSim('desktop')">🖥️ Desktop (&gt;900px)</button>
+          <button type="button" class="tb-btn" id="bpTab" onclick="setBpSim('tablet')">📱 Tablet (≤900px)</button>
+          <button type="button" class="tb-btn" id="bpMob" onclick="setBpSim('mobile')">📲 Mobile (≤600px)</button>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <div id="bpSummary" style="font-weight:800;color:var(--primary);margin-bottom:10px;direction:ltr;text-align:left;">
+          Desktop: .hero/.about → row | .menu-container → repeat(3, 1fr) | h1 → 48px
+        </div>
+        <div id="bpHero" style="display:flex;gap:10px;margin-bottom:10px;">
+          <div style="flex:1;padding:12px;border-radius:10px;background:var(--primary-soft);border:1px dashed var(--primary);text-align:center;font-weight:700;">.hero-content</div>
+          <div style="flex:1;padding:12px;border-radius:10px;background:var(--accent-soft);border:1px dashed var(--accent);text-align:center;font-weight:700;">.hero-image</div>
+        </div>
+        <div id="bpMenu" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div style="padding:10px;border-radius:8px;background:var(--emerald-soft);border:1px solid var(--emerald);text-align:center;font-weight:700;">Card 1</div>
+          <div style="padding:10px;border-radius:8px;background:var(--emerald-soft);border:1px solid var(--emerald);text-align:center;font-weight:700;">Card 2</div>
+          <div style="padding:10px;border-radius:8px;background:var(--emerald-soft);border:1px solid var(--emerald);text-align:center;font-weight:700;">Card 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود HTML الكامل: التذييل (Footer)</span><span class="en">Complete HTML: Footer</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre"><code>&lt;!-- =========================
+     FOOTER
+========================= --&gt;
+
+&lt;footer&gt;
+
+    &lt;h2&gt;FoodHouse&lt;/h2&gt;
+
+    &lt;p&gt;Good Food, Good Mood!&lt;/p&gt;
+
+    &lt;p&gt;
+        © 2026 FoodHouse Restaurant.
+        All Rights Reserved.
+    &lt;/p&gt;
+
+&lt;/footer&gt;</code></pre>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">كود CSS الكامل: Footer + Tablet (900px) + Mobile (600px)</span><span class="en">Complete CSS: Footer + Media Queries</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ</span><span class="en">Copy</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    color: #e85d04;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .about {
+        gap: 25px;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* HERO */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    /* ABOUT */
+    .about {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .about-content h2 {
+        font-size: 28px;
+    }
+
+    /* MENU */
+    .menu {
+        padding: 45px 6%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8 ==================== -->
+  <section class="slide" data-title-ar="8. الكود الكامل للتشغيل" data-title-en="8. Complete Code">
+    <span class="slide-kicker"><span class="ar">الخطوة 8 • الملف الكامل الجاهز</span><span class="en">Step 8 • Ready-to-Run Single File</span></span>
+    <h1>
+      <span class="ar">الكود الكامل لمشروع FoodHouse Restaurant في ملف واحد</span>
+      <span class="en">Complete FoodHouse Restaurant Code in One File</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">اضغط على زر <strong>نسخ الكود الكامل</strong>، والصقه في ملف جديد باسم <code>foodhouse.html</code>، ثم افتحه في المتصفح مباشرة لتشغيل الصفحة كاملةً بكل تنسيقاتها وتجاوبها.</span>
+      <span class="en">Click <strong>Copy Full Code</strong>, paste into a new file named <code>foodhouse.html</code>, and open it directly in any browser.</span>
+    </p>
+
+    <div class="callout success">
+      <strong><span class="ar">✅ مُصحّح وكامل 100%:</span><span class="en">✅ Fixed &amp; 100% Complete:</span></strong>
+      <span class="ar">يتضمن تصحيح المحدد الشامل <code>* { margin: 0; padding: 0; box-sizing: border-box; }</code> وجميع الأقسام وقواعد التجاوب بدون أي اختصار.</span>
+      <span class="en">Includes the fixed <code>* { margin: 0; padding: 0; box-sizing: border-box; }</code> reset plus every section and responsive rule unabridged.</span>
+    </div>
+
+    <div class="code-wrap">
+      <div class="code-head">
+        <span class="code-lang"><span class="code-dots" aria-hidden="true"><span style="background:#ef4444"></span><span style="background:#f59e0b"></span><span style="background:#22c55e"></span></span><span class="ar">foodhouse.html — الملف الكامل (HTML + CSS)</span><span class="en">foodhouse.html — Complete Single File</span></span>
+        <button type="button" class="copy-btn" onclick="copyCode(this)">📋 <span class="ar">نسخ الكود الكامل</span><span class="en">Copy Full Code</span></button>
+      </div>
+<pre class="code-pre scrollable-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;FoodHouse Restaurant&lt;/title&gt;
+    &lt;style&gt;
+/* =========================
+   GENERAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #292929;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: white;
+    padding: 20px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    color: #222;
+}
+
+.logo span {
+    color: #e85d04;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #e85d04;
+}
+
+.nav-btn {
+    background: #e85d04;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding: 70px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #e85d04;
+}
+
+.hero-content p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-content button {
+    background: #e85d04;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    background: white;
+    padding: 70px 8%;
+
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-content button {
+    background: #222;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 7px;
+}
+
+/* =========================
+   MENU SECTION
+========================= */
+
+.menu {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #e85d04;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.food-info p {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.food-info h4 {
+    color: #e85d04;
+    font-size: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    color: #e85d04;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .about {
+        gap: 25px;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    /* NAVBAR */
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    /* HERO */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    /* ABOUT */
+    .about {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .about-content h2 {
+        font-size: 28px;
+    }
+
+    /* MENU */
+    .menu {
+        padding: 45px 6%;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+}
+    &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+&lt;!-- =========================
+     NAVBAR
+========================= --&gt;
+
+&lt;nav class="navbar"&gt;
+
+    &lt;h2 class="logo"&gt;
+        Food&lt;span&gt;House&lt;/span&gt;
+    &lt;/h2&gt;
+
+    &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Menu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;button class="nav-btn"&gt;
+        Order Now
+    &lt;/button&gt;
+
+&lt;/nav&gt;
+
+&lt;!-- =========================
+     HERO SECTION
+========================= --&gt;
+
+&lt;section class="hero"&gt;
+
+    &lt;div class="hero-content"&gt;
+
+        &lt;h1&gt;
+            Enjoy Delicious
+            &lt;span&gt;Food&lt;/span&gt;
+            Every Day
+        &lt;/h1&gt;
+
+        &lt;p&gt;
+            Discover the taste of fresh ingredients
+            and delicious meals prepared with love.
+            Enjoy the best food with your family and friends.
+        &lt;/p&gt;
+
+        &lt;button&gt;
+            Explore Menu
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class="hero-image"&gt;
+        &lt;img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+            alt="Delicious Food"
+        &gt;
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;!-- =========================
+     ABOUT SECTION
+========================= --&gt;
+
+&lt;section class="about"&gt;
+
+    &lt;div class="about-image"&gt;
+        &lt;img
+            src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+            alt="Restaurant Food"
+        &gt;
+    &lt;/div&gt;
+
+    &lt;div class="about-content"&gt;
+
+        &lt;h2&gt;About Our Restaurant&lt;/h2&gt;
+
+        &lt;p&gt;
+            We believe that great food brings people together.
+            Our restaurant offers fresh ingredients,
+            amazing flavors and unforgettable experiences.
+            Every meal is prepared with passion and care.
+        &lt;/p&gt;
+
+        &lt;button&gt;
+            Read More
+        &lt;/button&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;!-- =========================
+     MENU SECTION
+========================= --&gt;
+
+&lt;section class="menu"&gt;
+
+    &lt;h2 class="section-title"&gt;
+        Our Popular &lt;span&gt;Menu&lt;/span&gt;
+    &lt;/h2&gt;
+
+    &lt;div class="menu-container"&gt;
+
+        &lt;!-- FOOD 1 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+                alt="Burger"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Classic Burger&lt;/h3&gt;
+                &lt;p&gt;
+                    Fresh beef burger with cheese,
+                    lettuce and delicious sauce.
+                &lt;/p&gt;
+                &lt;h4&gt;$12.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FOOD 2 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700"
+                alt="Pizza"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Italian Pizza&lt;/h3&gt;
+                &lt;p&gt;
+                    Delicious pizza with fresh cheese,
+                    tomatoes and special sauce.
+                &lt;/p&gt;
+                &lt;h4&gt;$15.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- FOOD 3 --&gt;
+        &lt;div class="food-card"&gt;
+            &lt;img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
+                alt="Salad"
+            &gt;
+            &lt;div class="food-info"&gt;
+                &lt;h3&gt;Fresh Salad&lt;/h3&gt;
+                &lt;p&gt;
+                    Healthy salad with fresh
+                    seasonal vegetables.
+                &lt;/p&gt;
+                &lt;h4&gt;$8.00&lt;/h4&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+&lt;/section&gt;
+
+&lt;!-- =========================
+     FOOTER
+========================= --&gt;
+
+&lt;footer&gt;
+
+    &lt;h2&gt;FoodHouse&lt;/h2&gt;
+
+    &lt;p&gt;Good Food, Good Mood!&lt;/p&gt;
+
+    &lt;p&gt;
+        © 2026 FoodHouse Restaurant.
+        All Rights Reserved.
+    &lt;/p&gt;
+
+&lt;/footer&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9 ==================== -->
+  <section class="slide" data-title-ar="9. مراجعة واختبار" data-title-en="9. Review & Quiz">
+    <span class="slide-kicker"><span class="ar">الختام • التقييم التفاعلي</span><span class="en">Wrap-Up • Interactive Review</span></span>
+    <h1>
+      <span class="ar">بطاقات المراجعة السريعة والاختبار التفاعلي (10 أسئلة)</span>
+      <span class="en">Quick Flashcards &amp; 10-Question Interactive Quiz</span>
+    </h1>
+    <p class="lead">
+      <span class="ar">اضغط على أي بطاقة لقلبها ومراجعة أهم مفاهيم CSS في مشروع FoodHouse، ثم اختبر فهمك عبر الأسئلة التفاعلية أدناه.</span>
+      <span class="en">Click any flashcard to flip and review key CSS concepts in FoodHouse, then test yourself with the 10-question quiz below.</span>
+    </p>
+
+    <div class="flip-grid" id="flipGrid"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 12px;">
+      <h2 style="margin:0;"><span class="ar">🎯 الاختبار التفاعلي (10 أسئلة)</span><span class="en">🎯 Interactive Quiz (10 Questions)</span></h2>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="ex-badge" id="quizScore">0 / 10</span>
+        <button type="button" class="tb-btn" onclick="resetQuiz()">🔄 <span class="ar">إعادة الاختبار</span><span class="en">Reset Quiz</span></button>
+      </div>
+    </div>
+    <div id="quizContainer"></div>
+
+    <div class="callout" style="margin-top:20px;">
+      <strong><span class="ar">🚀 تحدي التطوير العملي:</span><span class="en">🚀 Practical Extension Challenge:</span></strong>
+      <span class="ar">أضف سمة <code>id="about"</code> و<code>id="menu"</code> على أقسام الصفحة، ثم اربط روابط الـ Navbar بها (<code>href="#menu"</code>) مع إضافة <code>html { scroll-behavior: smooth; }</code> للحصول على تمرير سلس بين أقسام المطعم!</span>
+      <span class="en">Add <code>id="about"</code> and <code>id="menu"</code> to the sections, point the navbar links to <code>#about</code> and <code>#menu</code>, and add <code>html { scroll-behavior: smooth; }</code> for smooth in-page scrolling!</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="deck-footer" id="deckFooter">
+  <button type="button" class="foot-btn" id="btnPrev" onclick="stepSlide(-1)">
+    <span class="ar">→ السابق</span><span class="en">← Prev</span>
+  </button>
+  <span class="slide-counter" id="slideCounter">1 / 9</span>
+  <button type="button" class="foot-btn" id="btnNext" onclick="stepSlide(1)">
+    <span class="ar">التالي ←</span><span class="en">Next →</span>
+  </button>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let currentSlide = 0;
+let currentLang = 'ar';
+let scrollMode = false;
+let fontScale = 1;
+let laserOn = false;
+
+/* ===== 8 THEMES CATALOG ===== */
+const THEMES = [
+  { id: 'espresso', ar: 'إسبريسو دافئ', en: 'Warm Espresso', c1: '#1f1814', c2: '#fb923c', c3: '#f43f5e' },
+  { id: 'midnight', ar: 'كحلي ليلي', en: 'Midnight Slate', c1: '#131c31', c2: '#38bdf8', c3: '#c084fc' },
+  { id: 'emerald',  ar: 'زمردي داكن', en: 'Emerald Forest', c1: '#0e241e', c2: '#34d399', c3: '#2dd4bf' },
+  { id: 'violet',   ar: 'بنفسجي نيون', en: 'Cyber Violet', c1: '#1b1230', c2: '#c084fc', c3: '#f472b6' },
+  { id: 'ocean',    ar: 'أزرق محيطي', en: 'Oceanic Deep', c1: '#0e2030', c2: '#22d3ee', c3: '#fbbf24' },
+  { id: 'rose',     ar: 'وردي داكن', en: 'Rose Quartz', c1: '#25131c', c2: '#fb7185', c3: '#f59e0b' },
+  { id: 'nordic',   ar: 'رمادي أزرق (فاتح)', en: 'Nordic Frost (Light)', c1: '#dde4ee', c2: '#0284c7', c3: '#7c3aed' },
+  { id: 'cream',    ar: 'كريمي مطاعم (فاتح)', en: 'Warm Cream (Light)', c1: '#ede5d8', c2: '#d94e04', c3: '#b45309' }
+];
+
+let activeTheme = 'espresso';
+try {
+  const saved = localStorage.getItem('foodhouse_deck_theme');
+  if (saved && THEMES.some(t => t.id === saved)) activeTheme = saved;
+} catch (e) {}
+
+function applyTheme(themeId, notify) {
+  activeTheme = themeId;
+  document.documentElement.setAttribute('data-theme', themeId);
+  document.body.setAttribute('data-theme', themeId);
+  try { localStorage.setItem('foodhouse_deck_theme', themeId); } catch (e) {}
+  document.querySelectorAll('#themeGrid .theme-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.themeId === themeId);
+  });
+  if (notify) {
+    const t = THEMES.find(x => x.id === themeId);
+    if (t) showToast((currentLang === 'ar' ? 'تم تفعيل ثيم: ' : 'Theme applied: ') + (currentLang === 'ar' ? t.ar : t.en));
+  }
+}
+
+function renderThemeGrid() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = '';
+  THEMES.forEach(t => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.themeId = t.id;
+    btn.className = 'theme-chip' + (t.id === activeTheme ? ' active' : '');
+    btn.addEventListener('click', () => applyTheme(t.id, true));
+    btn.innerHTML = `
+      <span class="theme-dots">
+        <span style="background:${t.c1}"></span>
+        <span style="background:${t.c2}"></span>
+        <span style="background:${t.c3}"></span>
+      </span>
+      <span>${currentLang === 'ar' ? t.ar : t.en}</span>`;
+    grid.appendChild(btn);
+  });
+}
+
+function closePopovers() {
+  const tp = document.getElementById('themePopover');
+  const tl = document.getElementById('toolsPopover');
+  tp.classList.remove('open');
+  tl.classList.remove('open');
+  tp.style.display = 'none';
+  tl.style.display = 'none';
+  const bt = document.getElementById('btnThemeMenu');
+  const bl = document.getElementById('btnToolsMenu');
+  bt.classList.remove('active');
+  bl.classList.remove('active');
+  bt.setAttribute('aria-expanded', 'false');
+  bl.setAttribute('aria-expanded', 'false');
+}
+
+function togglePopover(id) {
+  const el = document.getElementById(id);
+  const wasOpen = el.classList.contains('open');
+  closePopovers();
+  if (!wasOpen) {
+    el.classList.add('open');
+    el.style.display = 'block';
+    const trigger = document.getElementById(id === 'themePopover' ? 'btnThemeMenu' : 'btnToolsMenu');
+    if (trigger) {
+      trigger.classList.add('active');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+  }
+}
+
+document.getElementById('btnThemeMenu').addEventListener('click', () => togglePopover('themePopover'));
+document.getElementById('btnToolsMenu').addEventListener('click', () => togglePopover('toolsPopover'));
+document.getElementById('btnCloseThemes').addEventListener('click', closePopovers);
+document.getElementById('btnCloseTools').addEventListener('click', closePopovers);
+document.getElementById('btnLang').addEventListener('click', () => toggleLang());
+document.getElementById('btnMode').addEventListener('click', () => toggleMode());
+document.getElementById('btnFontDown').addEventListener('click', () => scaleFont(-0.08));
+document.getElementById('btnFontReset').addEventListener('click', () => {
+  fontScale = 1;
+  document.documentElement.style.setProperty('--font-scale', '1');
+  document.getElementById('btnFontReset').textContent = '100%';
+  showToast(currentLang === 'ar' ? 'حجم الخط: 100%' : 'Font size: 100%');
+});
+document.getElementById('btnFontUp').addEventListener('click', () => scaleFont(0.08));
+document.getElementById('btnLaser').addEventListener('click', () => toggleLaser());
+document.getElementById('btnFullscreen').addEventListener('click', () => toggleFullscreen());
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function buildNavStrip() {
+  const nav = document.getElementById('navStrip');
+  nav.innerHTML = '';
+  slides.forEach((s, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-pill' + (idx === currentSlide ? ' active' : '');
+    btn.textContent = currentLang === 'ar' ? s.dataset.titleAr : s.dataset.titleEn;
+    btn.onclick = () => goToSlide(idx);
+    nav.appendChild(btn);
+  });
+}
+
+function goToSlide(idx) {
+  if (idx < 0 || idx >= slides.length) return;
+  currentSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  document.querySelectorAll('.nav-pill').forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+    if (i === idx) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  });
+  document.getElementById('slideCounter').textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === slides.length - 1;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+  if (scrollMode) slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function stepSlide(delta) { goToSlide(currentSlide + delta); }
+
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('btnLang').textContent = currentLang === 'ar' ? '🌐 English' : '🌐 العربية';
+  buildNavStrip();
+  renderThemeGrid();
+  renderFlips();
+  renderQuiz();
+}
+
+function toggleMode() {
+  scrollMode = !scrollMode;
+  document.body.classList.toggle('scroll-mode', scrollMode);
+  const btn = document.getElementById('btnMode');
+  btn.classList.toggle('active', scrollMode);
+  btn.innerHTML = scrollMode
+    ? '<span class="ar">🖥️ وضع الشرائح</span><span class="en">🖥️ Deck Mode</span>'
+    : '<span class="ar">📜 وضع التمرير</span><span class="en">📜 Scroll Mode</span>';
+  showToast(scrollMode
+    ? (currentLang === 'ar' ? 'تم تفعيل وضع التمرير الكامل' : 'Scroll Mode enabled')
+    : (currentLang === 'ar' ? 'تم تفعيل وضع الشرائح' : 'Deck Mode enabled'));
+}
+
+function scaleFont(delta) {
+  fontScale = Math.min(1.36, Math.max(0.84, +(fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty('--font-scale', fontScale);
+  const pct = Math.round(fontScale * 100) + '%';
+  const resetBtn = document.getElementById('btnFontReset');
+  if (resetBtn) resetBtn.textContent = pct;
+  showToast((currentLang === 'ar' ? 'حجم الخط: ' : 'Font size: ') + pct);
+}
+
+function toggleLaser() {
+  laserOn = !laserOn;
+  document.getElementById('btnLaser').classList.toggle('active', laserOn);
+  document.getElementById('laser-dot').style.display = laserOn ? 'block' : 'none';
+  showToast(laserOn
+    ? (currentLang === 'ar' ? 'تم تشغيل مؤشر الليزر الأحمر' : 'Laser pointer ON')
+    : (currentLang === 'ar' ? 'تم إيقاف مؤشر الليزر' : 'Laser pointer OFF'));
+}
+document.addEventListener('mousemove', (e) => {
+  if (!laserOn) return;
+  const dot = document.getElementById('laser-dot');
+  dot.style.left = e.clientX + 'px';
+  dot.style.top = e.clientY + 'px';
+});
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        showToast(currentLang === 'ar' ? 'ملء الشاشة غير متاح داخل نافذة المعاينة' : 'Fullscreen unavailable in preview');
+      });
+    }
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  const code = pre.dataset.rawCode || pre.querySelector('code').innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => showToast(currentLang === 'ar' ? 'تم نسخ الكود بنجاح' : 'Code copied!')).catch(() => fallbackCopy(code));
+  } else {
+    fallbackCopy(code);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(currentLang === 'ar' ? 'تم نسخ الكود بنجاح' : 'Code copied!'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+/* ===== INTERACTIVE LABS ===== */
+function setBoxSim(mode) {
+  document.getElementById('btnBorderBox').classList.toggle('active', mode === 'border-box');
+  document.getElementById('btnContentBox').classList.toggle('active', mode === 'content-box');
+  const box = document.getElementById('boxDemo');
+  const desc = document.getElementById('boxDesc');
+  box.style.boxSizing = mode;
+  desc.textContent = mode === 'border-box'
+    ? (currentLang === 'ar' ? 'border-box: العرض الفعلي يظل 260px تمامًا (الحشو والحدود محسوبان بالداخل).' : 'border-box: Total width stays 260px (padding + border included inside).')
+    : (currentLang === 'ar' ? 'content-box: العرض الفعلي يتمدد إلى 324px (260 + 48 padding + 16 border) وقد يسبب كسر التخطيط!' : 'content-box: Total width expands to 324px (260 + 48 padding + 16 border), breaking layouts!');
+}
+
+function setNavSim(mode) {
+  ['navBetween', 'navAround', 'navCenter', 'navCol'].forEach(id => document.getElementById(id).classList.remove('active'));
+  const nav = document.getElementById('fhMiniNav');
+  if (mode === 'column') {
+    document.getElementById('navCol').classList.add('active');
+    nav.style.flexDirection = 'column';
+    nav.style.justifyContent = 'center';
+  } else {
+    nav.style.flexDirection = 'row';
+    nav.style.justifyContent = mode;
+    if (mode === 'space-between') document.getElementById('navBetween').classList.add('active');
+    if (mode === 'space-around') document.getElementById('navAround').classList.add('active');
+    if (mode === 'center') document.getElementById('navCenter').classList.add('active');
+  }
+}
+
+function setMenuGrid(cols) {
+  [3, 2, 1].forEach(c => document.getElementById('mg' + c).classList.toggle('active', c === cols));
+  document.getElementById('menuGridDemo').style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+}
+
+function setBpSim(bp) {
+  ['bpDesk', 'bpTab', 'bpMob'].forEach(id => document.getElementById(id).classList.remove('active'));
+  const hero = document.getElementById('bpHero');
+  const menu = document.getElementById('bpMenu');
+  const sum = document.getElementById('bpSummary');
+  if (bp === 'desktop') {
+    document.getElementById('bpDesk').classList.add('active');
+    hero.style.flexDirection = 'row';
+    menu.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    sum.textContent = 'Desktop (>900px): .hero/.about → row | .menu-container → repeat(3, 1fr) | h1 → 48px';
+  } else if (bp === 'tablet') {
+    document.getElementById('bpTab').classList.add('active');
+    hero.style.flexDirection = 'row';
+    menu.style.gridTemplateColumns = 'repeat(2, 1fr)';
+    sum.textContent = '@media (max-width: 900px): .menu-container → repeat(2, 1fr) | .about gap → 25px | h1 → 36px';
+  } else {
+    document.getElementById('bpMob').classList.add('active');
+    hero.style.flexDirection = 'column';
+    menu.style.gridTemplateColumns = '1fr';
+    sum.textContent = '@media (max-width: 600px): .navbar/.hero/.about → column | .menu-container → 1fr | h1 → 32px';
+  }
+}
+
+/* ===== FLASHCARDS ===== */
+const flipData = [
+  { front: '* { box-sizing: border-box; }', ar: 'يحسب الـ padding و border داخل العرض المحدد لكل عنصر في الصفحة لمنع تمدد الصناديق.', en: 'Includes padding and border inside each element’s declared width.' },
+  { front: 'justify-content: space-between', ar: 'يوزع عناصر الـ Navbar بالتساوي بحيث يلتصق الأول بالبداية والأخير بالنهاية.', en: 'Distributes Navbar items with the first at the start and last at the end.' },
+  { front: 'flex: 1', ar: 'يجعل عمودي النص والصورة في Hero وAbout يتقاسمان المساحة المتاحة بالتساوي.', en: 'Splits available horizontal space equally between text and image columns.' },
+  { front: 'repeat(3, 1fr)', ar: 'ينشئ 3 أعمدة متساوية العرض داخل شبكة قائمة الطعام باستخدام CSS Grid.', en: 'Creates 3 equal-width columns inside the Menu CSS Grid container.' },
+  { front: 'object-fit: cover', ar: 'يقص الصورة بذكاء لملء الارتفاع المحدد (220px) دون تشويه أو مطّ أبعادها.', en: 'Fills the fixed 220px image box cleanly without stretching or distortion.' },
+  { front: 'transform: translateY(-8px)', ar: 'يرفع بطاقة الطعام للأعلى بمقدار 8px بسلاسة عند تمرير مؤشر الفأرة عليها.', en: 'Smoothly lifts a food card upward by 8px on hover.' }
+];
+
+function renderFlips() {
+  const grid = document.getElementById('flipGrid');
+  grid.innerHTML = '';
+  flipData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.onclick = () => card.classList.toggle('flipped');
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front"><code>${item.front}</code></div>
+        <div class="flip-back">${currentLang === 'ar' ? item.ar : item.en}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ===== 10-QUESTION QUIZ ===== */
+const quizData = [
+  {
+    qAr: '1. ما المحدد الصحيح لتطبيق Reset الهوامش و box-sizing على جميع عناصر الصفحة؟',
+    qEn: '1. Which selector applies margin/padding reset to every element on the page?',
+    optsAr: ['النجمة *', 'الشرطة -', 'النقطة .', 'الشباك #'],
+    optsEn: ['Asterisk *', 'Dash -', 'Dot .', 'Hash #'],
+    ans: 0
+  },
+  {
+    qAr: '2. ما فائدة list-style: none داخل .nav-links؟',
+    qEn: '2. What does list-style: none do inside .nav-links?',
+    optsAr: ['إزالة النقاط الافتراضية لقائمة <ul>', 'تغيير لون الخط', 'تكبير المسافات', 'توسيط النص'],
+    optsEn: ['Removes default bullet points from <ul>', 'Changes font color', 'Increases spacing', 'Centers text'],
+    ans: 0
+  },
+  {
+    qAr: '3. كيف تم تلوين كلمة House داخل الشعار باللون البرتقالي دون تلوين كلمة Food؟',
+    qEn: '3. How is "House" colored orange inside the logo while "Food" stays dark?',
+    optsAr: ['بوضعها داخل <span> واستهداف .logo span', 'باستخدام وسم <br>', 'بإضافة margin-left', 'بتغيير لون الـ body'],
+    optsEn: ['Wrapping it in <span> and styling .logo span', 'Using <br>', 'Adding margin-left', 'Changing body color'],
+    ans: 0
+  },
+  {
+    qAr: '4. ما وظيفة flex: 1 في كل من .hero-content و .hero-image؟',
+    qEn: '4. What does flex: 1 do on .hero-content and .hero-image?',
+    optsAr: ['تقسيم عرض القسم بالتساوي بين النص والصورة', 'إخفاء الصورة على الموبايل', 'إضافة ظل للصورة', 'تثبيت القسم بالأعلى'],
+    optsEn: ['Splits the section width equally between text and image', 'Hides the image on mobile', 'Adds a box shadow', 'Pins the section to the top'],
+    ans: 0
+  },
+  {
+    qAr: '5. لماذا نضيف overflow: hidden على بطاقة الطعام .food-card؟',
+    qEn: '5. Why add overflow: hidden on .food-card?',
+    optsAr: ['لكي تأخذ الصورة العلوية نفس الزوايا الدائرية (border-radius) للبطاقة', 'لتسريع تحميل الصورة', 'لمنع النقر على البطاقة', 'لتغيير لون السعر'],
+    optsEn: ['So the top image clips cleanly to the card’s rounded corners', 'To speed up image loading', 'To disable clicks', 'To change price color'],
+    ans: 0
+  },
+  {
+    qAr: '6. ما الخاصية التي تمنع تشوّه أو مطّ صور الأطعمة عند تثبيت ارتفاعها بـ 220px؟',
+    qEn: '6. Which property prevents food images from stretching at a fixed 220px height?',
+    optsAr: ['object-fit: cover', 'text-align: center', 'display: inline', 'cursor: pointer'],
+    optsEn: ['object-fit: cover', 'text-align: center', 'display: inline', 'cursor: pointer'],
+    ans: 0
+  },
+  {
+    qAr: '7. ما الخاصية التي تجعل حركة ارتفاع البطاقة عند التحويم ناعمة بدل أن تكون مفاجئة؟',
+    qEn: '7. Which property makes the card hover lift smooth instead of instant?',
+    optsAr: ['transition: 0.3s', 'gap: 25px', 'padding: 20px', 'border: none'],
+    optsEn: ['transition: 0.3s', 'gap: 25px', 'padding: 20px', 'border: none'],
+    ans: 0
+  },
+  {
+    qAr: '8. كم عمودًا تصبح عليه شبكة .menu-container على شاشات التابلت (max-width: 900px)؟',
+    qEn: '8. How many columns does .menu-container display on tablets (max-width: 900px)?',
+    optsAr: ['عمودان (repeat(2, 1fr))', '4 أعمدة', 'عمود واحد', 'تختفي الشبكة'],
+    optsEn: ['2 columns (repeat(2, 1fr))', '4 columns', '1 column', 'Hidden'],
+    ans: 0
+  },
+  {
+    qAr: '9. كيف تتحول أقسام Navbar و Hero و About لتناسب شاشة الموبايل (max-width: 600px)؟',
+    qEn: '9. How do Navbar, Hero, and About adapt on mobile (max-width: 600px)?',
+    optsAr: ['بتحويلها إلى flex-direction: column', 'بزيادة حجم الخط إلى 60px', 'بإضافة grid-template-columns: repeat(4, 1fr)', 'بحذف الـ padding'],
+    optsEn: ['Switching to flex-direction: column', 'Increasing font size to 60px', 'Using 4 grid columns', 'Removing padding'],
+    ans: 0
+  },
+  {
+    qAr: '10. ما فائدة flex-wrap: wrap على .nav-links في شاشات الموبايل؟',
+    qEn: '10. Why use flex-wrap: wrap on .nav-links on mobile screens?',
+    optsAr: ['السماح للروابط بالنزول لسطر جديد إذا ضاقت الشاشة بدل خروجها عن الإطار', 'عكس ترتيب الروابط', 'إخفاء الروابط تمامًا', 'تغيير لون الخلفية'],
+    optsEn: ['Allows links to wrap onto a new line cleanly on narrow screens', 'Reverses link order', 'Hides links', 'Changes background color'],
+    ans: 0
+  }
+];
+
+const userAnswers = {};
+function renderQuiz() {
+  const wrap = document.getElementById('quizContainer');
+  wrap.innerHTML = '';
+  quizData.forEach((item, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    const qText = currentLang === 'ar' ? item.qAr : item.qEn;
+    const opts = currentLang === 'ar' ? item.optsAr : item.optsEn;
+    let htmlStr = `<div class="quiz-q">${qText}</div><div class="quiz-opts">`;
+    opts.forEach((opt, oi) => {
+      let cls = 'quiz-opt';
+      if (userAnswers[qi] !== undefined) {
+        if (oi === item.ans) cls += ' correct';
+        else if (oi === userAnswers[qi]) cls += ' wrong';
+      }
+      htmlStr += `<button type="button" class="${cls}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+    });
+    htmlStr += '</div>';
+    card.innerHTML = htmlStr;
+    wrap.appendChild(card);
+  });
+  updateScore();
+}
+function answerQuiz(qi, oi) {
+  if (userAnswers[qi] !== undefined) return;
+  userAnswers[qi] = oi;
+  renderQuiz();
+}
+function updateScore() {
+  let score = 0;
+  quizData.forEach((item, qi) => { if (userAnswers[qi] === item.ans) score++; });
+  document.getElementById('quizScore').textContent = `${score} / ${quizData.length}`;
+}
+function resetQuiz() {
+  Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+  renderQuiz();
+}
+
+/* ===== SYNTAX HIGHLIGHTER & LINE NUMBERS ===== */
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function highlightLine(rawLine) {
+  const trimmed = rawLine.trim();
+  if (trimmed.startsWith('<!--') || trimmed.startsWith('/*') || trimmed.startsWith('*') && trimmed.endsWith('*/') || trimmed.startsWith('===') || trimmed.startsWith('-->')) {
+    return '<span class="tok-comment">' + escapeHtml(rawLine) + '</span>';
+  }
+  const tokenRe = /(<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/)|(<\/?[a-zA-Z0-9!-]+|\/>|>)|([a-zA-Z-]+)(=)|("[^"]*"|'[^']*')|(@media|@keyframes|display|grid-template-columns|flex-direction|justify-content|align-items|box-sizing|border-radius|object-fit|transform|transition|background|box-shadow)/g;
+  let result = '', lastIdx = 0, m;
+  while ((m = tokenRe.exec(rawLine)) !== null) {
+    if (m.index > lastIdx) result += escapeHtml(rawLine.slice(lastIdx, m.index));
+    if (m[1]) result += '<span class="tok-comment">' + escapeHtml(m[1]) + '</span>';
+    else if (m[2]) result += '<span class="tok-tag">' + escapeHtml(m[2]) + '</span>';
+    else if (m[3]) result += '<span class="tok-attr">' + escapeHtml(m[3]) + '</span>' + escapeHtml(m[4]);
+    else if (m[5]) result += '<span class="tok-val">' + escapeHtml(m[5]) + '</span>';
+    else if (m[6]) result += '<span class="tok-kw">' + escapeHtml(m[6]) + '</span>';
+    lastIdx = tokenRe.lastIndex;
+  }
+  if (lastIdx < rawLine.length) result += escapeHtml(rawLine.slice(lastIdx));
+  return result;
+}
+function formatAllCodeBlocks() {
+  document.querySelectorAll('.code-pre').forEach(pre => {
+    const codeEl = pre.querySelector('code');
+    if (!codeEl) return;
+    const raw = codeEl.textContent.replace(/^\n+|\n+$/g, '');
+    pre.dataset.rawCode = raw;
+    const lines = raw.split('\n');
+    codeEl.innerHTML = lines.map((line, i) =>
+      `<span class="code-line"><span class="code-ln">${i + 1}</span><span class="code-txt">${highlightLine(line) || ' '}</span></span>`
+    ).join('');
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowLeft') stepSlide(currentLang === 'ar' ? 1 : -1);
+  if (e.key === 'ArrowRight') stepSlide(currentLang === 'ar' ? -1 : 1);
+});
+
+renderThemeGrid();
+applyTheme(activeTheme, false);
+formatAllCodeBlocks();
+buildNavStrip();
+renderFlips();
+renderQuiz();
+goToSlide(0);
+</script>
+</body>
+</html>
