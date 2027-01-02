@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-lang="bilingual" data-highlight="on">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 5: Ethical Hacking — Exam-First Study Hub</title>
+<style>
+  :root {
+    --font-ar: 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+    --font-en: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bg: #0a0c10;
+    --bg-2: #0f1218;
+    --surface: #131720;
+    --surface-2: #1a202c;
+    --row-alt: rgba(255, 255, 255, 0.018);
+    --row-hover: rgba(45, 212, 191, 0.06);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+
+    --text-main: #f3f4f6;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --primary: #14b8a6;
+    --primary-strong: #0d9488;
+    --primary-soft: rgba(20, 184, 166, 0.13);
+    --accent: #38bdf8;
+    --accent-2: #2dd4bf;
+    --sky-soft: rgba(56, 189, 248, 0.12);
+    --gold: #fbbf24;
+    --gold-soft: rgba(251, 191, 36, 0.12);
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.12);
+    --danger: #fb7185;
+    --danger-soft: rgba(251, 113, 133, 0.13);
+
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f6f9;
+    --bg-2: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --row-alt: rgba(15, 23, 42, 0.02);
+    --row-hover: rgba(13, 148, 136, 0.05);
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --primary: #0d9488;
+    --primary-strong: #0f766e;
+    --primary-soft: rgba(13, 148, 136, 0.10);
+    --accent: #0284c7;
+    --accent-2: #0d9488;
+    --sky-soft: rgba(2, 132, 199, 0.09);
+    --gold: #b45309;
+    --gold-soft: rgba(217, 119, 6, 0.10);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.10);
+    --danger: #e11d48;
+    --danger-soft: rgba(225, 29, 72, 0.10);
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text-main); font-family: var(--font-ar); line-height: 1.62; overflow-x: hidden; }
+  html[data-lang="en"] body { font-family: var(--font-en); }
+  .ui-en { display: none; }
+  html[data-lang="en"] .ui-ar { display: none; }
+  html[data-lang="en"] .ui-en { display: inline; }
+  html[data-lang="en"] .ar-only { display: none !important; }
+  code { font-family: var(--font-mono); background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: 0.85em; color: var(--accent-2); }
+
+  mark.hl-key { background: var(--sky-soft); color: var(--accent); padding: 0.05em 0.34em; border-radius: 5px; font-weight: 700; }
+  mark.hl-exam { background: var(--gold-soft); color: var(--gold); padding: 0.05em 0.34em; border-radius: 5px; font-weight: 700; border-bottom: 1.5px solid var(--gold); }
+  html[data-highlight="off"] mark.hl-key, html[data-highlight="off"] mark.hl-exam { background: transparent; color: inherit; padding: 0; border-bottom: none; font-weight: 600; }
+
+  .topbar { position: sticky; top: 0; z-index: 100; background: rgba(15, 18, 24, 0.90); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.92); }
+  .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--primary-strong), #0284c7); color: #fff; display: grid; place-items: center; }
+  .nav-pills { display: flex; align-items: center; gap: 4px; background: var(--surface); padding: 4px; border-radius: 11px; border: 1px solid var(--border); overflow-x: auto; }
+  .nav-pill { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .nav-pill.active { background: var(--primary-strong); color: #fff; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+  .seg button { border: none; background: transparent; color: var(--text-muted); font-family: var(--font-en); font-size: 0.73rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+  .seg button.active { background: var(--primary-soft); color: var(--accent-2); }
+  .tool-btn { height: 31px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  .tool-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--accent-2); }
+
+  .progress-strip { max-width: 1180px; margin: 14px auto 0; padding: 0 18px; }
+  .progress-bar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; }
+  .pb-track { flex: 1; min-width: 140px; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .pb-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.25s; }
+  .pb-stats { display: flex; gap: 14px; font-family: var(--font-en); font-weight: 700; color: var(--text-secondary); font-size: 0.79rem; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 16px 18px 72px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .btn-primary { display: inline-flex; align-items: center; gap: 7px; border: none; background: var(--primary-strong); color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 700; padding: 9px 16px; border-radius: 9px; cursor: pointer; }
+  .btn-outline { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: inherit; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 9px; cursor: pointer; }
+  .sm { padding: 6px 12px; font-size: 0.78rem; }
+
+  /* Horizontal Module Switcher */
+  .mod-switcher { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 14px; }
+  .mod-tab-pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); font-family: inherit; font-size: 0.83rem; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+  .mod-tab-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--accent-2); }
+  .pill-count { font-family: var(--font-en); font-size: 0.72rem; background: var(--surface-2); padding: 1px 6px; border-radius: 999px; color: var(--text-muted); }
+
+  .mod-panel { display: none; }
+  .mod-panel.active { display: block; }
+  .mod-hero { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--primary); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mod-range-tag { font-family: var(--font-en); font-size: 0.76rem; font-weight: 800; color: var(--accent-2); text-transform: uppercase; }
+  .mod-hero-title { margin: 3px 0 0; font-size: 1.2rem; font-weight: 800; }
+
+  /* Study Table Cards (EN Left | AR Right) */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .topic-card.completed { border-color: rgba(52, 211, 153, 0.4); }
+  .topic-head { background: var(--surface-2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .topic-head-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .slide-badge { background: var(--primary-strong); color: #fff; font-family: var(--font-en); font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+  .topic-title { margin: 0; font-family: var(--font-en); font-size: 0.96rem; font-weight: 800; }
+  .topic-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .exam-tag { background: var(--gold-soft); color: var(--gold); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .done-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-family: inherit; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .done-btn.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .study-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .study-table th { background: var(--bg-2); border-bottom: 1px solid var(--border-strong); padding: 9px 16px; font-size: 0.75rem; font-weight: 800; }
+  .th-en { width: 53%; text-align: left; font-family: var(--font-en); color: var(--accent); text-transform: uppercase; border-right: 1px solid var(--border); }
+  .th-ar { width: 47%; text-align: right; color: var(--accent-2); }
+  .study-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+  .study-table tbody tr:nth-child(even) { background: var(--row-alt); }
+  .study-table tbody tr:hover { background: var(--row-hover); }
+  .study-table tbody tr:last-child { border-bottom: none; }
+  .study-table td { padding: 11px 16px; vertical-align: top; }
+  .td-en { font-family: var(--font-en); font-size: 0.91rem; line-height: 1.55; text-align: left; border-right: 1px solid var(--border); }
+  .td-ar { font-family: var(--font-ar); font-size: 0.93rem; line-height: 1.62; color: var(--text-secondary); text-align: right; }
+  html[data-lang="en"] .th-en, html[data-lang="en"] .td-en { width: 100%; border-right: none; }
+
+  .card-tip { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--primary-soft); border-top: 1px solid var(--border); font-size: 0.86rem; font-weight: 600; }
+  .orig-ref { border-top: 1px solid var(--border); background: var(--bg-2); font-size: 0.78rem; }
+  .orig-ref summary { padding: 7px 16px; cursor: pointer; color: var(--text-muted); font-weight: 700; list-style: none; }
+  .orig-ref-body { padding: 10px 18px 14px; border-top: 1px solid var(--border); font-family: var(--font-en); font-size: 0.83rem; color: var(--text-secondary); }
+  .mod-footer-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+
+  /* Interactive Labs */
+  .anim-card { background: var(--surface); border: 1px solid var(--primary); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
+  .anim-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .anim-title { font-weight: 800; font-size: 0.93rem; color: var(--accent-2); }
+  .btn-ctrl { border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: inherit; font-size: 0.78rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .btn-ctrl.active { background: var(--primary-soft); border-color: var(--primary); color: var(--accent-2); }
+  .anim-stage { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .ip-octets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .octet-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px; text-align: center; font-family: var(--font-en); }
+  .octet-box strong { display: block; font-size: 1.15rem; color: var(--accent); }
+  .octet-box span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+  .proxy-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .node-box { background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 9px; padding: 10px; text-align: center; font-family: var(--font-en); font-size: 0.82rem; font-weight: 700; }
+  .node-box.lit { border-color: var(--accent-2); background: var(--primary-soft); }
+  .stage-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .st-pill { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-family: var(--font-en); font-size: 0.78rem; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
+  .st-pill.active { background: var(--primary-strong); border-color: var(--primary-strong); color: #fff; }
+  .stage-desc { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: var(--font-en); font-size: 0.88rem; }
+  .dual-lab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lab-pane { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 13px; font-family: var(--font-en); }
+  .pkt-status { padding: 8px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; }
+  .pkt-status.safe { background: var(--success-soft); color: var(--success); }
+  .pkt-status.crash { background: var(--danger-soft); color: var(--danger); }
+  .port-chip { padding: 4px 9px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.76rem; background: var(--surface-2); border: 1px solid var(--border); }
+  .port-chip.ok { color: var(--success); border-color: var(--success); }
+  .port-chip.alert { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); font-weight: 800; }
+
+  /* Exam 5 Parts */
+  .exam-subtabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .exam-subtab { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 10px; text-align: center; cursor: pointer; color: var(--text-secondary); font-family: inherit; }
+  .exam-subtab.active { background: var(--primary-soft); border-color: var(--primary); color: var(--accent-2); }
+  .est-kicker { display: block; font-family: var(--font-en); font-size: 0.7rem; font-weight: 800; opacity: 0.8; text-transform: uppercase; }
+  .est-name { display: block; font-size: 0.84rem; font-weight: 800; margin-top: 2px; }
+  .exam-part-panel { display: none; }
+  .exam-part-panel.active { display: block; }
+  .part-banner { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--gold); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+  .tf-card, .fb-card, .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px 18px; margin-bottom: 12px; direction: ltr; font-family: var(--font-en); }
+  .tf-q, .q-text { font-size: 0.95rem; font-weight: 700; margin: 0 0 11px; }
+  .tf-btns { display: flex; gap: 10px; }
+  .tf-btn { flex: 1; max-width: 150px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: var(--font-en); font-weight: 800; cursor: pointer; }
+  .tf-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+  .tf-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .tf-exp, .q-explain { margin-top: 10px; padding: 10px 13px; background: var(--bg-2); border-inline-start: 3px solid var(--accent-2); border-radius: 7px; font-size: 0.85rem; }
+  .q-explain { display: none; }
+  .q-explain.show { display: block; }
+  .ar-note { margin-top: 5px; font-family: var(--font-ar); direction: rtl; text-align: right; color: var(--accent-2); }
+
+  .word-bank-box { background: var(--surface); border: 1.5px solid var(--primary); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; direction: ltr; font-family: var(--font-en); }
+  .wb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+  .wb-chip { background: var(--surface-2); border: 1px solid var(--border-strong); padding: 6px 8px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; text-align: center; }
+  .wb-chip.used { opacity: 0.4; text-decoration: line-through; }
+  .fb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .fb-select { min-width: 210px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: var(--font-en); font-weight: 700; }
+
+  .mcq-toolbar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+  .q-options { display: grid; gap: 7px; }
+  .q-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: var(--font-en); font-size: 0.87rem; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
+  .q-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+  .q-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .opt-letter { width: 24px; height: 24px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; }
+
+  .sa-card, .case-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; font-family: var(--font-en); }
+  .sa-num, .case-badge { display: inline-block; background: var(--gold-soft); color: var(--gold); font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
+  .sa-scenario, .case-story { background: var(--bg-2); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: 0.91rem; color: var(--text-secondary); margin: 0 0 12px; }
+  .cs-textarea, .cs-input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-main); font-family: var(--font-en); font-size: 0.86rem; margin-bottom: 10px; }
+  .sa-model, .case-model-box { margin-top: 12px; padding: 12px 15px; background: var(--success-soft); border-radius: 9px; font-size: 0.86rem; }
+  .case-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+  .case-table th, .case-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  .case-table th { background: var(--bg-2); color: var(--accent); font-size: 0.8rem; }
+  .cs-model-cell { font-size: 0.83rem; color: var(--success); font-weight: 600; margin-top: 4px; }
+
+  .search-input { width: 100%; max-width: 400px; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-main); font-family: inherit; font-size: 0.88rem; }
+  .wb-study-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+  .wb-study-table th, .wb-study-table td { border-bottom: 1px solid var(--border); padding: 10px 14px; }
+  .wb-study-table th { background: var(--surface-2); font-size: 0.78rem; color: var(--accent-2); }
+  .wb-term { font-family: var(--font-en); color: var(--gold); white-space: nowrap; }
+  .wb-clue { font-family: var(--font-en); font-size: 0.87rem; }
+  .wb-ar { font-size: 0.89rem; color: var(--text-secondary); text-align: right; }
+
+  .fc-shell { max-width: 720px; margin: 0 auto; }
+  .fc-card { position: relative; min-height: 250px; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: var(--radius); padding: 28px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 14px; }
+  .fc-meta { position: absolute; top: 14px; inset-inline: 18px; display: flex; justify-content: space-between; font-family: var(--font-en); font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+  .fc-term { font-family: var(--font-en); font-size: 1.45rem; font-weight: 800; color: var(--accent-2); margin: 8px 0; }
+  .fc-back { width: 100%; margin-top: 12px; }
+  .fc-def-en { font-family: var(--font-en); direction: ltr; text-align: left; background: var(--sky-soft); padding: 12px 14px; border-radius: 9px; margin-bottom: 9px; }
+  .fc-def-ar { direction: rtl; text-align: right; background: var(--primary-soft); padding: 12px 14px; border-radius: 9px; }
+
+  /* Real-World Example Button & Modal */
+  .td-en-wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .td-en-text { flex: 1; min-width: 0; }
+  .ex-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    background: var(--sky-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .ex-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--accent-2);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(20, 184, 166, 0.22);
+  }
+  .ex-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .ex-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(5, 8, 15, 0.72);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .ex-modal-backdrop[hidden] { display: none; }
+  .ex-modal-dialog {
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1.5px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    animation: exPop 0.16s ease-out;
+  }
+  @keyframes exPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .ex-modal-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ex-modal-head-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ex-kicker {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .ex-close-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .ex-close-btn:hover { border-color: var(--danger); color: var(--danger); }
+  .ex-modal-body { padding: 18px 20px; display: grid; gap: 13px; }
+  .ex-modal-title {
+    margin: 0;
+    font-family: var(--font-en);
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--accent-2);
+    text-align: left;
+    direction: ltr;
+  }
+  .ex-box {
+    border-radius: 10px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+  }
+  .ex-box-label {
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ex-box-en {
+    background: var(--sky-soft);
+    border-color: rgba(56, 189, 248, 0.25);
+    font-family: var(--font-en);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-align: left;
+    direction: ltr;
+    color: var(--text-main);
+  }
+  .ex-box-en .ex-box-label { color: var(--accent); }
+  .ex-box-ar {
+    background: var(--primary-soft);
+    border-color: rgba(20, 184, 166, 0.28);
+    font-family: var(--font-ar);
+    font-size: 0.95rem;
+    line-height: 1.68;
+    text-align: right;
+    direction: rtl;
+    color: var(--text-main);
+  }
+  .ex-box-ar .ex-box-label { color: var(--accent-2); }
+  .ex-box-tip {
+    background: var(--gold-soft);
+    border-color: rgba(251, 191, 36, 0.28);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+  .ex-box-tip .ex-box-label { color: var(--gold); }
+  .ex-modal-foot {
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
+    padding: 11px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ex-nav-group { display: flex; align-items: center; gap: 8px; }
+  .ex-counter { font-family: var(--font-en); font-size: 0.78rem; font-weight: 800; color: var(--text-muted); min-width: 48px; text-align: center; }
+
+  @media (max-width: 640px) {
+    .td-en-wrap { flex-wrap: wrap; gap: 7px; }
+  }
+
+  @media (max-width: 900px) {
+    .exam-subtabs { grid-template-columns: repeat(2, 1fr); }
+    .wb-grid { grid-template-columns: repeat(3, 1fr); }
+    .proxy-flow, .dual-lab, .ip-octets { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .study-table { table-layout: auto; }
+    .study-table td { padding: 10px 11px; font-size: 0.85rem; }
+    .brand-title { display: none; }
+    .wb-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">🔐</span>
+      <span class="brand-title">Chapter 5: Ethical Hacking</span>
+    </div>
+    <nav class="nav-pills">
+      <button type="button" class="nav-pill active" data-tab="study">📚 <span class="ui-ar">جداول المذاكرة</span><span class="ui-en">Study Tables</span></button>
+      <button type="button" class="nav-pill" data-tab="exam">📝 <span class="ui-ar">محاكي الامتحان (5 أجزاء)</span><span class="ui-en">Real Exam (5 Parts)</span></button>
+      <button type="button" class="nav-pill" data-tab="wordbank">⚡ <span class="ui-ar">بنك المصطلحات</span><span class="ui-en">Word Bank</span></button>
+      <button type="button" class="nav-pill" data-tab="flashcards">🗂️ <span class="ui-ar">البطاقات</span><span class="ui-en">Flashcards</span></button>
+    </nav>
+    <div class="top-actions">
+      <div class="seg">
+        <button type="button" class="active" id="langBilingual">AR+EN</button>
+        <button type="button" id="langEn">EN</button>
+      </div>
+      <button type="button" class="tool-btn active" id="toggleHighlight" title="Toggle Exam Highlights">🖍️</button>
+      <button type="button" class="tool-btn" id="toggleTheme" title="Toggle Dark/Light">☀️</button>
+    </div>
+  </div>
+</header>
+
+<div class="progress-strip">
+  <div class="progress-bar-card">
+    <strong><span class="ui-ar">تقدمك في الفصل الخامس (18 شريحة):</span><span class="ui-en">Chapter 5 Progress (18 Slides):</span></strong>
+    <div class="pb-track"><div class="pb-fill" id="overallFill"></div></div>
+    <div class="pb-stats">
+      <span id="statSlides">Topics: 0/14</span>
+      <span id="statMcqMini">MCQ: 0/20</span>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- TAB 1: STUDY TABLES -->
+  <section class="tab-panel active" id="tab-study">
+    <div class="mod-switcher">
+      <button type="button" class="mod-tab-pill active" data-select-mod="1">
+        <span class="ui-ar">M1: الأساسيات والتاريخ</span>
+        <span class="ui-en">M1: Basics & History</span>
+        <span class="pill-count" data-pill-prog="1">0/4</span>
+      </button>
+    
+      <button type="button" class="mod-tab-pill" data-select-mod="2">
+        <span class="ui-ar">M2: الاحتياطات و IP</span>
+        <span class="ui-en">M2: Premeasures & IP</span>
+        <span class="pill-count" data-pill-prog="2">0/4</span>
+      </button>
+    
+      <button type="button" class="mod-tab-pill" data-select-mod="3">
+        <span class="ui-ar">M3: خطوات وأنواع الهجمات</span>
+        <span class="ui-en">M3: Lifecycle & Attacks</span>
+        <span class="pill-count" data-pill-prog="3">0/2</span>
+      </button>
+    
+      <button type="button" class="mod-tab-pill" data-select-mod="4">
+        <span class="ui-ar">M4: DoS و Trojan</span>
+        <span class="ui-en">M4: DoS & Trojans</span>
+        <span class="pill-count" data-pill-prog="4">0/4</span>
+      </button>
+    </div>
+    
+      <div class="mod-panel active" id="modPanel-1" data-mod-panel="1">
+        <div class="mod-hero">
+          <div>
+            <span class="mod-range-tag">Module 1 • Slides 1–6</span>
+            <h2 class="mod-hero-title">
+              <span class="ui-ar">مفهوم الاختراق، التاريخ، وأشهر الهاكرز والمهارات الأساسية</span>
+              <span class="ui-en">What is Hacking, Brief History, Famous Hackers & Basic Skills</span>
+            </h2>
+          </div>
+          <button type="button" class="btn-outline sm" data-mark-mod-done="1">✓ <span class="ui-ar">تحديد الوحدة مكتملة</span><span class="ui-en">Complete Module</span></button>
+        </div>
+        
+          <article class="topic-card" id="ch5-s1" data-mod="1">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slides 1–2</span>
+                <h3 class="topic-title" dir="ltr">Ethical Hacking & What is Hacking?</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Definition / T-F Trap</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s1">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Hacking (Def 1)</mark>: Array of activities done to intrude into someone else's personal information space for malicious, unwanted purposes</span><button type="button" class="ex-btn" data-ex-id="ch5-s1-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">تعريف 1: مجموعة أنشطة للتطفل على المساحة المعلوماتية لشخص آخر لأغراض خبيثة أو غير مرغوبة</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Hacking (Def 2)</mark>: Activities aimed at exploiting security flaws to obtain critical information for gaining access to secured networks</span><button type="button" class="ex-btn" data-ex-id="ch5-s1-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">تعريف 2: استغلال الثغرات الأمنية للحصول على معلومات حساسة والوصول إلى شبكات مؤمّنة</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Ethical Hacking Note (Exam Trap!)</mark>: Authorized security testing ONLY — exploiting a flaw without permission is NEVER ethical even with good intentions</span><button type="button" class="ex-btn" data-ex-id="ch5-s1-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">تنبيه امتحان مهم: الاختراق الأخلاقي يشترط إذناً رسمياً مسبقاً؛ استغلال ثغرة دون تصريح غير أخلاقي حتى لو كانت النية حسنة</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: مثل خبير أقفال تستأجره شركة ليختبر أبوابها بإذنها (اختراق أخلاقي)، أما من يكسر القفل بدون إذن ليخبرها بوجود ضعف فهو مخالف قانونياً وأخلاقياً.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><p><strong>ETHICAL HACKING — What is Hacking?</strong></p><ul><li>Hacking refers to an array of activities which are done to intrude some one else's personal information space so as to use it for malicious, unwanted purposes.</li><li>Hacking is a term used to refer to activities aimed at exploiting security flaws to obtain critical information for gaining access to secured networks.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s2" data-mod="1">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slides 3–4</span>
+                <h3 class="topic-title" dir="ltr">A Brief History of Hacking (1980s – 2007)</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Dates & Incidents</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s2">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">1980s</mark>: "Cyberspace" coined • 414 group arrested • Two hacker groups formed • 2600 magazine published</span><button type="button" class="ex-btn" data-ex-id="ch5-s2-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الثمانينات: صياغة مصطلح Cyberspace، اعتقال مجموعة 414، تأسيس مجموعتي هاكرز، ونشر مجلة 2600</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">1990s</mark>: National Crackdown on hackers • Kevin Mitnick arrested • Microsoft's NT OS pierced</span><button type="button" class="ex-btn" data-ex-id="ch5-s2-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">التسعينات: حملة ملاحقة وطنية، اعتقال كيفن ميتنيك، واختراق نظام Windows NT</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">2001 (Major DoS Attack)</mark>: One of the biggest Denial-of-Service attacks targeting eBay, Yahoo!, CNN.com, Amazon and others</span><button type="button" class="ex-btn" data-ex-id="ch5-s2-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">2001: أحد أضخم هجمات حجب الخدمة (DoS) ضد مواقع كبرى مثل eBay وYahoo وCNN وAmazon</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">2007 (Nordea Bank Hack)</mark>: Swedish Bank Nordea hit by "biggest ever" hack — nearly $1 Million stolen in 3 months from 250 customer accounts</span><button type="button" class="ex-btn" data-ex-id="ch5-s2-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">2007: اختراق بنك Nordea السويدي وسرقة قرابة مليون دولار خلال 3 أشهر من 250 حساب عميل</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي للحفظ السريع: اربط 2001 بـ DoS (مواقع كبرى: eBay/Yahoo/CNN/Amazon) واربط 2007 ببنك Nordea السويدي (مليون دولار / 250 حساباً).</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li><strong>1980s:</strong> Cyberspace coined, 414 arrested, Two hacker groups formed, 2600 published.</li><li><strong>1990s:</strong> National Crackdown on hackers, Kevin Mitnick arrested, Microsoft's NT operating system pierced.</li><li><strong>2001:</strong> Biggest denial-of-service attack against eBay, Yahoo!, CNN.com, Amazon and others.</li><li><strong>2007:</strong> Swedish Bank Nordea recorded nearly $1 Million stolen in three months from 250 customer accounts.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s3" data-mod="1">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 5</span>
+                <h3 class="topic-title" dir="ltr">Famous Hackers in History</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Name Recognition</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s3">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Ian Murphy</mark> &amp; <mark class="hl-key">Kevin Mitnick</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s3-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">إيان مورفي (أول من أُدين بجريمة إلكترونية) وكيفن ميتنيك (أشهر هاكر وهندسة اجتماعية)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Johan Helsingius</mark> &amp; <mark class="hl-key">Mark Abene</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s3-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">يوهان هيلسينجيوس (مشغل خدمة بريد مجهول) ومارك أبين (Phiber Optik)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Linus Torvalds</mark> &amp; <mark class="hl-key">Robert Morris</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s3-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">لينوس تورفالدز (مبتكر نواة Linux — بالمعنى الإيجابي للهاكر) وروبرت موريس (صاحب دودة Morris Worm)</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: لاحظ وجود Linus Torvalds بالقائمة لأن كلمة Hacker تاريخياً شملت المبرمجين العباقرة بجانب المخترقين.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><p>Famous Hackers in History: Ian Murphy, Kevin Mitnick, Johan Helsinguis, Linus Torvalds, Mark Abene, Robert Morris.</p></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s4" data-mod="1">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 6</span>
+                <h3 class="topic-title" dir="ltr">Basic Hacking Skills</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 Short Answer / MCQ</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s4">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">1. Learn how to program</mark>: Fundamental hacking skill — without computer languages you cannot do hacking</span><button type="button" class="ex-btn" data-ex-id="ch5-s4-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">1. تعلّم البرمجة: المهارة الأساسية الأولى؛ بدون لغات برمجة لا يمكن فهم الثغرات أو تحليل الأنظمة</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">2. Open-source Unix (Linux / BSD-Unix)</mark>: Single most important step for a newbie is installing and running Linux or BSD-Unix</span><button type="button" class="ex-btn" data-ex-id="ch5-s4-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">2. أنظمة Unix مفتوحة المصدر: أهم خطوة للمبتدئ هي تثبيت واستخدام Linux أو BSD</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">3. World Wide Web &amp; HTML</mark>: Learn how the Web works and write HTML with useful content</span><button type="button" class="ex-btn" data-ex-id="ch5-s4-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">3. فهم الويب وكتابة HTML: معرفة كيفية عمل صفحات ومواقع الإنترنت</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: مختبر الاختراق الأخلاقي يحتاج البرمجة (مثل Python/C) ونظام Linux لفهم كيف تعمل الشبكات والخوادم من الداخل.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Learn how to program (fundamental hacking skill).</li><li>Get one of the open-source Unix's (Linux or BSD-Unix) and learn to use and run it.</li><li>Learn how to use the World Wide Web and write HTML.</li></ul></div>
+            </details>
+          </article>
+        
+        
+        <div class="mod-footer-nav"><span></span><button type="button" class="btn-primary" data-select-mod="2"><span class="ui-ar">الوحدة التالية (M2) ←</span><span class="ui-en">Next Module →</span></button></div>
+      </div>
+    
+      <div class="mod-panel" id="modPanel-2" data-mod-panel="2">
+        <div class="mod-hero">
+          <div>
+            <span class="mod-range-tag">Module 2 • Slides 7–11</span>
+            <h2 class="mod-hero-title">
+              <span class="ui-ar">الاحتياطات المسبقة، عناوين IP، وطرق اكتشافها والحماية منها</span>
+              <span class="ui-en">Hacking Premeasures, IP Addresses, Discovery Methods & Countermeasures</span>
+            </h2>
+          </div>
+          <button type="button" class="btn-outline sm" data-mark-mod-done="2">✓ <span class="ui-ar">تحديد الوحدة مكتملة</span><span class="ui-en">Complete Module</span></button>
+        </div>
+        
+          <article class="topic-card" id="ch5-s5" data-mod="2">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 7</span>
+                <h3 class="topic-title" dir="ltr">Hacking Premeasures (Covering Identity & Logs)</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Case Study</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s5">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Hiding Real Identity</mark>: Attackers first try to prevent the victim from discovering their real identity</span><button type="button" class="ex-btn" data-ex-id="ch5-s5-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">إخفاء الهوية الحقيقية: أول ما يحاول المهاجم فعله هو منع الضحية من معرفة هويته</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">IP Masking / Anonymous Proxy Server</mark>: Only hides from non-technical victims — agencies like FBI/CIA can still trace it</span><button type="button" class="ex-btn" data-ex-id="ch5-s5-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">إخفاء الـ IP عبر Proxy: يخدع المستخدم العادي فقط، لكن الجهات الأمنية مثل FBI وCIA تستطيع تتبعه</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Variable IP (Dial-up)</mark>: Dynamic/changing IP makes simple tracking harder</span><button type="button" class="ex-btn" data-ex-id="ch5-s5-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">استخدام IP متغير: يُصعّب التتبع البسيط مقارنة بالعنوان الثابت</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Clearing Log Files &amp; Firewall</mark>: Attackers delete log files to leave no traces and use firewalls against retaliation</span><button type="button" class="ex-btn" data-ex-id="ch5-s5-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">مسح ملفات السجلات (Log Files) وجدار الحماية: لمحو أي أثر للهجوم ومنع الهجوم المضاد</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: السجلات (Log Files) مثل كاميرا المراقبة داخل السيرفر؛ لذلك يحاول المهاجم مسحها قبل الخروج حتى لا يُكشف.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Make sure the victim will not find out your real identity.</li><li>Hide IP by masking or using an anonymous proxy server (only effective when victim lacks computer knowledge; FBI/CIA can still find you).</li><li>Variable IP via dialup connection.</li><li>Clear log files to leave no traces and use a good firewall.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s6" data-mod="2">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 8</span>
+                <h3 class="topic-title" dir="ltr">IP Addresses — Structure & Role in Attacks</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ (في الامتحان الفعلي!)</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s6">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Unique Network Identity</mark>: Every system connected to a network has a unique Internet Protocol (IP) Address</span><button type="button" class="ex-btn" data-ex-id="ch5-s6-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">هوية فريدة على الشبكة: كل جهاز متصل بالشبكة يملك عنوان IP يميزه بشكل فريد</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">32-bit Address Format</mark>: Divided into 4 fields of 8-bits each (Example: <code>203.94.35.12</code>)</span><button type="button" class="ex-btn" data-ex-id="ch5-s6-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">عنوان 32-bit مقسّم إلى 4 خانات × 8 بت لكل خانة (مثال: 203.94.35.12)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text">All data sent or received is addressed from or to that system</span><button type="button" class="ex-btn" data-ex-id="ch5-s6-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">كل البيانات المرسلة والمستقبلة تُوجَّه بناءً على عنوان الـ IP</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Attacker's First Step</mark>: Finding the target system&rsquo;s IP address (because every device is uniquely identified &amp; targeted through it)</span><button type="button" class="ex-btn" data-ex-id="ch5-s6-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">أول خطوة للمهاجم: معرفة عنوان IP الهدف لأن كل جهاز يُحدد ويُستهدف من خلاله (سؤال فعلي بالامتحان!)</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: عنوان الـ IP يشبه تماماً رقم الشارع والعمارة لمنزلك؛ لا يمكن إرسال طرد (أو استهداف جهاز) دون معرفة عنوانه أولاً.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Every system connected to a network has a unique Internet Protocol (IP) Address which acts as its identity on that network.</li><li>An IP Address is a 32-bit address divided into four fields of 8-bits each. For Example, 203.94.35.12</li><li>All data sent or received by a system will be addressed from or to the system.</li><li>An attacker's first step is to find out the IP Address of the target system.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s7" data-mod="2">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slides 9–10</span>
+                <h3 class="topic-title" dir="ltr">Finding a Remote IP Address & Instant Messengers</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 Fill-in-Blank / Short Answer</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s7">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">4 Methods to Find Remote IP</mark>: 1) Instant Messaging Software, 2) Internet Relay Chat (IRC), 3) Your Website, 4) Email Headers</span><button type="button" class="ex-btn" data-ex-id="ch5-s7-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">4 طرق لاكتشاف IP عن بُعد: برامج المحادثة الفورية، IRC، موقعك الإلكتروني، وترويسة البريد (Email Headers)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Indirect vs. Direct Connection (IM)</mark>: Normally chat goes through a Chat Server (indirect); sending a file or making a call creates a direct connection</span><button type="button" class="ex-btn" data-ex-id="ch5-s7-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">في برامج المحادثة يكون الاتصال غير مباشر عبر الخادم، وعند إرسال ملف أو مكالمة يصبح الاتصال مباشراً</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Command: netstat -n</mark>: Run in command line to display active network connections and IP addresses</span><button type="button" class="ex-btn" data-ex-id="ch5-s7-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">أمر netstat -n: يُكتب في سطر الأوامر لإظهار عناوين IP للاتصالات النشطة على الجهاز</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: أثناء المحادثة العادية يمر الكلام عبر سيرفر الوسيط، لكن عند إرسال ملف مباشرة يظهر عنوان IP الطرف الآخر في قائمة اتصالات netstat -n.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><p>Remote IP found via: Instant Messaging Software, Internet Relay Chat, Website, Email Headers.</p><p>IM Case: Your System — Chat Server — Friend's System (indirect). Establish direct connection (file/call), then run <code>netstat -n</code>.</p></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s8" data-mod="2">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 11</span>
+                <h3 class="topic-title" dir="ltr">Finding IP via Website & Countermeasures</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Countermeasures</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s8">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Website IP Logging</mark>: A website owner can log visitors' IP addresses using Java applets or JavaScript code</span><button type="button" class="ex-btn" data-ex-id="ch5-s8-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">تسجيل IP الزوار: يمكن لصاحب الموقع تسجيل عناوين IP الزائرين بسهولة عبر Java أو JavaScript</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Countermeasure 1 — Proxy Server</mark>: Surf the Internet through a Proxy Server to mask your real IP</span><button type="button" class="ex-btn" data-ex-id="ch5-s8-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الحماية 1: التصفح عبر خادم وسيط (Proxy Server) لإخفاء عنوانك الحقيقي</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Countermeasure 2 — Anonymous Proxy Services</mark>: Use free anonymous surfing proxy services (Example: <code>www.anonymizer.com</code>)</span><button type="button" class="ex-btn" data-ex-id="ch5-s8-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الحماية 2: استخدام خدمات التصفح المجهول المجانية (مثال الشريحة: www.anonymizer.com)</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: البروكسي يعمل كـ 'مندوب' يزور الموقع بدلاً منك؛ فيرى الموقع عنوان المندوب (Proxy IP) ولا يرى عنوان جهازك الحقيقي.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Log visitors' IP addresses using Java applets or JavaScript code.</li><li>Countermeasures: Surf through a Proxy Server; use Free Anonymous Surfing Proxy Services (e.g., www.anonymizer.com).</li></ul></div>
+            </details>
+          </article>
+        
+        
+    <div class="anim-card">
+      <div class="anim-header">
+        <div class="anim-title">🌐 <span class="ui-ar">محاكي تفاعلي 1: تشريح عنوان IP (32-bit) وحماية البروكسي</span><span class="ui-en">Interactive Lab 1: 32-bit IP Anatomy &amp; Proxy Shield</span></div>
+        <button type="button" class="btn-ctrl active" id="proxyToggleBtn">🛡️ <span class="ui-ar">تفعيل البروكسي (Proxy: ON)</span><span class="ui-en">Proxy Shield: ON</span></button>
+      </div>
+      <div class="anim-stage" dir="ltr">
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;font-weight:700;">IPv4 = 32 bits (4 fields × 8 bits each):</div>
+        <div class="ip-octets">
+          <div class="octet-box"><strong>203</strong><span>11001011 (8 bits)</span></div>
+          <div class="octet-box"><strong>94</strong><span>01011110 (8 bits)</span></div>
+          <div class="octet-box"><strong>35</strong><span>00100011 (8 bits)</span></div>
+          <div class="octet-box"><strong>12</strong><span>00001100 (8 bits)</span></div>
+        </div>
+        <div class="proxy-flow" id="proxyFlow">
+          <div class="node-box lit">💻 Your PC<br><span style="font-size:0.75rem;color:var(--accent);">Real IP: 203.94.35.12</span></div>
+          <div class="node-box lit" id="proxyNode">🛡️ Proxy Server<br><span style="font-size:0.75rem;color:var(--accent-2);">Masked IP: 185.12.99.4</span></div>
+          <div class="node-box" id="webLogNode">🌐 Website Log<br><span id="webLoggedIp" style="font-size:0.75rem;color:var(--success);">Sees: 185.12.99.4 (Hidden!)</span></div>
+        </div>
+      </div>
+    </div>
+    
+        <div class="mod-footer-nav"><button type="button" class="btn-outline" data-select-mod="1"><span class="ui-ar">→ الوحدة السابقة (M1)</span><span class="ui-en">← Previous Module</span></button><button type="button" class="btn-primary" data-select-mod="3"><span class="ui-ar">الوحدة التالية (M3) ←</span><span class="ui-en">Next Module →</span></button></div>
+      </div>
+    
+      <div class="mod-panel" id="modPanel-3" data-mod-panel="3">
+        <div class="mod-hero">
+          <div>
+            <span class="mod-range-tag">Module 3 • Slides 12–14</span>
+            <h2 class="mod-hero-title">
+              <span class="ui-ar">اختراق الشبكات، المراحل الخمس للهجوم، وأنواع الهجمات الشائعة</span>
+              <span class="ui-en">Network Hacking, General 5-Step Method & Common Attack Types</span>
+            </h2>
+          </div>
+          <button type="button" class="btn-outline sm" data-mark-mod-done="3">✓ <span class="ui-ar">تحديد الوحدة مكتملة</span><span class="ui-en">Complete Module</span></button>
+        </div>
+        
+          <article class="topic-card" id="ch5-s9" data-mod="3">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slides 12–13</span>
+                <h3 class="topic-title" dir="ltr">General Hacking Methods — The 5-Step Attack Lifecycle</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ (جاء في الامتحان الفعلي!)</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s9">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 1: Identify the target system</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s9-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">المرحلة 1: تحديد النظام المستهدف (مثل معرفة عنوان IP الخاص به)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 2: Gathering Information on the target system</mark> (Reconnaissance)</span><button type="button" class="ex-btn" data-ex-id="ch5-s9-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">المرحلة 2: جمع المعلومات عن النظام والشبكة المستهدفة</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 3: Finding a possible loophole</mark> (vulnerability) in the target system</span><button type="button" class="ex-btn" data-ex-id="ch5-s9-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">المرحلة 3: البحث عن ثغرة أمنية (Loophole / Vulnerability) في النظام</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 4: Exploiting this loophole</mark> using exploit code</span><button type="button" class="ex-btn" data-ex-id="ch5-s9-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">المرحلة 4: استغلال الثغرة باستخدام كود استغلال (Exploit Code)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 5: Removing all traces from the log files</mark> and escaping without a trace</span><button type="button" class="ex-btn" data-ex-id="ch5-s9-r5" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">المرحلة 5: مسح جميع الآثار من ملفات السجلات (Log Files) والهروب دون أثر لتجنب الاكتشاف</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي (سؤال فعلي من صورة الامتحان!): عندما يحذف المهاجم ملفات السجلات (Log Files) قبل المغادرة، فهذه المرحلة 5 لمنع اكتشافه بعد اختراق النظام.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ol><li>Identify the target system.</li><li>Gathering Information on the target system.</li><li>Finding a possible loophole in the target system.</li><li>Exploiting this loophole using exploit code.</li><li>Removing all traces from the log files and escaping without a trace.</li></ol></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s10" data-mod="3">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 14</span>
+                <h3 class="topic-title" dir="ltr">Various Common Types of Attacks</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 Word Bank / MCQ</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s10">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Denial of Services attacks (DoS Attacks)</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s10-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">هجمات حجب الخدمة: إغراق النظام لمنع المستخدمين الشرعيين من الوصول إليه</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Sniffing &amp; Key Logging</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s10-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">التنصت على الشبكة (Sniffing) وتسجيل ضغطات المفاتيح (Key Logging) لسرقة كلمات المرور</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Trojan Attacks</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s10-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">هجمات حصان طروادة: برنامج متنكر يمنح المهاجم تحكماً عن بُعد (RAT)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">IP Spoofing</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s10-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">انتحال عنوان IP: تزوير عنوان المرسل ليبدو كأنه جهاز موثوق</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Buffer Overflows</mark></span><button type="button" class="ex-btn" data-ex-id="ch5-s10-r5" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">تجاوز سعة الذاكرة المؤقتة: إدخال بيانات أكبر من المساحة المخصصة لإحداث خلل أو تنفيذ كود</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: احفظ هذه الأسماء الخمسة بالإنجليزية بدقة لأنها تأتي مباشرة داخل جدول Word Bank في الامتحان!</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Denial of Services attacks (DOS Attacks)</li><li>Threat from Sniffing and Key Logging</li><li>Trojan Attacks</li><li>IP Spoofing</li><li>Buffer Overflows</li><li>All other types of Attacks</li></ul></div>
+            </details>
+          </article>
+        
+        
+    <div class="anim-card">
+      <div class="anim-header">
+        <div class="anim-title">🔄 <span class="ui-ar">محاكي تفاعلي 2: المراحل الخمس للهجوم (Slide 13)</span><span class="ui-en">Interactive Lab 2: 5-Stage Attack Lifecycle</span></div>
+        <button type="button" class="btn-ctrl active" id="nextStageBtn">▶ <span class="ui-ar">المرحلة التالية</span><span class="ui-en">Next Stage</span></button>
+      </div>
+      <div class="anim-stage" dir="ltr">
+        <div class="stage-pills" id="stagePills">
+          <button type="button" class="st-pill active" data-st="0">1. Identify Target</button>
+          <button type="button" class="st-pill" data-st="1">2. Gather Info</button>
+          <button type="button" class="st-pill" data-st="2">3. Find Loophole</button>
+          <button type="button" class="st-pill" data-st="3">4. Exploit</button>
+          <button type="button" class="st-pill" data-st="4">5. Clear Logs</button>
+        </div>
+        <div class="stage-desc" id="stageDesc"></div>
+      </div>
+    </div>
+    
+        <div class="mod-footer-nav"><button type="button" class="btn-outline" data-select-mod="2"><span class="ui-ar">→ الوحدة السابقة (M2)</span><span class="ui-en">← Previous Module</span></button><button type="button" class="btn-primary" data-select-mod="4"><span class="ui-ar">الوحدة التالية (M4) ←</span><span class="ui-en">Next Module →</span></button></div>
+      </div>
+    
+      <div class="mod-panel" id="modPanel-4" data-mod-panel="4">
+        <div class="mod-hero">
+          <div>
+            <span class="mod-range-tag">Module 4 • Slides 15–18</span>
+            <h2 class="mod-hero-title">
+              <span class="ui-ar">هجمات حجب الخدمة (DoS)، Ping of Death، وهجمات Trojan وطرق اكتشافها</span>
+              <span class="ui-en">DoS Attacks, Ping of Death, Trojan (RAT) Working & Countermeasures</span>
+            </h2>
+          </div>
+          <button type="button" class="btn-outline sm" data-mark-mod-done="4">✓ <span class="ui-ar">تحديد الوحدة مكتملة</span><span class="ui-en">Complete Module</span></button>
+        </div>
+        
+          <article class="topic-card" id="ch5-s11" data-mod="4">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 15</span>
+                <h3 class="topic-title" dir="ltr">Denial of Services (DoS) Attacks</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 Fill-in-Blank / Definition</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s11">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Goal of DoS</mark>: Denying valid, legitimate Internet and Network users access to services offered by the target system</span><button type="button" class="ex-btn" data-ex-id="ch5-s11-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">هدف هجوم DoS: منع المستخدمين الشرعيين من الوصول إلى خدمات النظام أو الموقع</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">How it works</mark>: Clogging up so much memory/resources on the target system that it cannot serve legitimate users</span><button type="button" class="ex-btn" data-ex-id="ch5-s11-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">كيف يعمل: إشغال وإغراق ذاكرة وموارد النظام لدرجة يعجز معها عن خدمة المستخدمين الحقيقيين</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: مثل 10,000 شخص يتصلون بمطعم في نفس الثانية ويسدون خطوط الهاتف، فلا يستطيع الزبون الحقيقي طلب الطعام.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>DOS Attacks are aimed at denying valid, legitimate Internet and Network users access to the services offered by the target system.</li><li>A DOS attack clogs up so much memory on the target system that it cannot serve legitimate users.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s12" data-mod="4">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 16</span>
+                <h3 class="topic-title" dir="ltr">DoS Attacks: Ping of Death Attack</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ (جاء في الامتحان الفعلي!)</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s12">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">TCP/IP Maximum Packet Size</mark>: <strong>65,536 bytes</strong></span><button type="button" class="ex-btn" data-ex-id="ch5-s12-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الحد الأقصى المسموح به لحجم الحزمة في بروتوكول TCP/IP هو 65,536 بايت</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Ping of Death Mechanism</mark>: Sending a network packet larger than 65,536 bytes to the target system</span><button type="button" class="ex-btn" data-ex-id="ch5-s12-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">آلية الهجوم: إرسال حزمة بيانات أكبر من الحد الأقصى المسموح به في TCP/IP إلى الجهاز الهدف</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Impact on Target</mark>: As soon as the target receives the oversized packet, it <strong>crashes, reboots, or hangs</strong></span><button type="button" class="ex-btn" data-ex-id="ch5-s12-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الأثر الفوري: بمجرد استلام الحزمة الزائدة يتعطل النظام (Crash) أو يعيد التشغيل (Reboot) أو يتجمد (Hang)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Slide Example</mark>: Oversized ping packet exceeding 65,536 bytes (e.g., 65,540 bytes)</span><button type="button" class="ex-btn" data-ex-id="ch5-s12-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">مثال الشريحة: حزمة Ping بحجم 65,540 بايت (تتجاوز الحد 65,536 بايت)</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي (سؤال 2 من صورة الامتحان!): أي سيناريو يذكر 'packet exceeds maximum size allowed by TCP/IP causing server to crash' ← إجابته فوراً Ping of Death Attack!</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Maximum packet size allowed by TCP/IP is 65,536 bytes.</li><li>In Ping of Death, a packet greater than this max size is sent to the target system.</li><li>Target crashes, reboots, or hangs upon receiving it.</li></ul></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s13" data-mod="4">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 17</span>
+                <h3 class="topic-title" dir="ltr">Trojan Attacks (RAT — Remote Administration Tool)</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 Word Bank (جاء في الامتحان الفعلي!)</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s13">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Trojans act as a RAT</mark> (Remote Administration Tool), allowing remote control and remote access to the attacker</span><button type="button" class="ex-btn" data-ex-id="ch5-s13-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">حصان طروادة يعمل كأداة إدارة عن بُعد (RAT) تمنح المهاجم تحكماً ووصولاً عن بُعد للجهاز</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Step 1 — Disguised Install</mark>: The <strong>Server Part</strong> of the Trojan is installed on the target via trickery or disguise</span><button type="button" class="ex-btn" data-ex-id="ch5-s13-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الخطوة 1: يُثبّت الجزء الخادم (Server Part) على جهاز الضحية بالخداع (مثل لعبة مجانية مزيفة)</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Step 2 — Listening Port</mark>: The Server Part listens on a predefined port for incoming connections</span><button type="button" class="ex-btn" data-ex-id="ch5-s13-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الخطوة 2: يفتح هذا الجزء منفذاً محدداً (Predefined Port) وينتظر اتصال المهاجم</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-key">Step 3 — Attacker Connects</mark>: Attacker connects using the <strong>Client Part</strong> of the Trojan on that port</span><button type="button" class="ex-btn" data-ex-id="ch5-s13-r4" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الخطوة 3: يتصل المهاجم عبر الجزء العميل (Client Part) على نفس المنفذ</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">Step 4 — Full Control</mark>: Attacker gains complete remote control over the target system</span><button type="button" class="ex-btn" data-ex-id="ch5-s13-r5" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">الخطوة 4: يسيطر المهاجم بالكامل على جهاز الضحية كلما اتصل بالإنترنت</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي (سؤال 3 من صورة الامتحان!): طالب حمّل لعبة مجانية من موقع غير موثوق فأبطأت جهازه وسمحت لمهاجم بالدخول عن بُعد سراً ← هذا Trojan!</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><p>Trojans act as a RAT (Remote Administration Tool). Working: 1) Server part installed via trickery/disguise. 2) Listens on predefined port. 3) Attacker connects with Client part. 4) Complete control over target system.</p></div>
+            </details>
+          </article>
+        
+          <article class="topic-card" id="ch5-s14" data-mod="4">
+            <div class="topic-head">
+              <div class="topic-head-left">
+                <span class="slide-badge">Slide 18</span>
+                <h3 class="topic-title" dir="ltr">Trojan Attacks: Detection and Countermeasures</h3>
+              </div>
+              <div class="topic-head-right">
+                <span class="exam-tag">🎯 MCQ / Short Answer</span>
+                <button type="button" class="done-btn" data-complete-slide="ch5-s14">
+                  <span class="chk">○</span>
+                  <span class="ui-ar">تمت</span><span class="ui-en">Done</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="study-table" dir="ltr">
+                <thead>
+                  <tr>
+                    <th class="th-en" dir="ltr">Key Point / Term (English)</th>
+                    <th class="th-ar ar-only" dir="rtl">المعنى والشرح البسيط</th>
+                  </tr>
+                </thead>
+                <tbody>
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">1. Regular Port Scanning</mark>: Port Scan your own system regularly</span><button type="button" class="ex-btn" data-ex-id="ch5-s14-r1" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">1. فحص المنافذ دورياً (Port Scan): افحص منافذ جهازك المفتوحة بانتظام</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">2. Spot Irregular Open Ports</mark>: An unusual open port with no normal service running indicates a possible Trojan</span><button type="button" class="ex-btn" data-ex-id="ch5-s14-r2" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">2. رصد المنافذ الغريبة: وجود منفذ مفتوح غير معتاد بدون خدمة معروفة قد يعني وجود Trojan</td>
+          </tr>
+        
+          <tr>
+            <td class="td-en" dir="ltr"><div class="td-en-wrap"><span class="td-en-text"><mark class="hl-exam">3. Anti-Virus Removal</mark>: Remove a Trojan using normal Anti-Virus software</span><button type="button" class="ex-btn" data-ex-id="ch5-s14-r3" aria-label="Real-world example">💡 <span class="ui-ar">مثال</span><span class="ui-en">Example</span></button></div></td>
+            <td class="td-ar ar-only" dir="rtl">3. الإزالة بمضاد الفيروسات: يمكن إزالة حصان طروادة باستخدام برامج Anti-Virus</td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+            <div class="card-tip ar-only" dir="rtl"><span>💡</span><span>مثال توضيحي: فحص المنافذ (Port Scan) مثل تفقد نوافذ بيتك ليلاً؛ لو وجدت نافذة مفتوحة لم تفتحها أنت (Irregular Port)، فهذا إنذار بوجود دخيل.</span></div>
+            <details class="orig-ref">
+              <summary><span class="ui-ar">📄 النص الأصلي للشريحة</span><span class="ui-en">📄 Original Slide Text</span></summary>
+              <div class="orig-ref-body" dir="ltr"><ul><li>Port Scan your own system regularly.</li><li>If you find an irregular port open where no service normally runs, your system might have a Trojan installed.</li><li>Remove a Trojan using normal Anti-Virus software.</li></ul></div>
+            </details>
+          </article>
+        
+        
+    <div class="anim-card">
+      <div class="anim-header">
+        <div class="anim-title">⚡ <span class="ui-ar">محاكي تفاعلي 3: حد حزمة TCP/IP (Ping of Death) وفاحص المنافذ (Port Scan)</span><span class="ui-en">Interactive Lab 3: TCP/IP Packet Limit &amp; Defensive Port Scanner</span></div>
+      </div>
+      <div class="anim-stage" dir="ltr">
+        <div class="dual-lab">
+          <div class="lab-pane">
+            <div style="font-weight:800;font-size:0.85rem;margin-bottom:6px;color:var(--accent);">A) TCP/IP Packet Size Limit (Max = 65,536 bytes)</div>
+            <label style="font-size:0.8rem;">Packet Size: <strong id="pktSizeVal" style="color:var(--accent-2);">64 bytes</strong></label>
+            <input type="range" id="pktSlider" min="64" max="66000" step="100" value="64" style="width:100%;margin:8px 0;" />
+            <div class="pkt-status safe" id="pktStatus">✓ Normal Packet — Server running smoothly.</div>
+          </div>
+          <div class="lab-pane">
+            <div style="font-weight:800;font-size:0.85rem;margin-bottom:6px;color:var(--accent-2);">B) Defensive Port Scan (Trojan Detection)</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="port-chip ok">Port 80 (HTTP)</span>
+              <span class="port-chip ok">Port 443 (HTTPS)</span>
+              <span class="port-chip" id="roguePort">Port 31337 (Unknown?)</span>
+            </div>
+            <button type="button" class="btn-ctrl active" id="scanPortsBtn">🔍 Run Port Scan</button>
+            <div id="portScanOut" style="font-size:0.8rem;margin-top:8px;color:var(--text-secondary);">Click to scan your system for irregular open ports.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+        <div class="mod-footer-nav"><button type="button" class="btn-outline" data-select-mod="3"><span class="ui-ar">→ الوحدة السابقة (M3)</span><span class="ui-en">← Previous Module</span></button><button type="button" class="btn-primary" data-switch-tab="exam"><span class="ui-ar">ابدأ محاكي الامتحان الحقيقي ←</span><span class="ui-en">Start Real Exam Simulator →</span></button></div>
+      </div>
+    
+  </section>
+
+  <!-- TAB 2: 5-PART REAL EXAM SIMULATOR -->
+  <section class="tab-panel" id="tab-exam">
+    <div class="exam-subtabs">
+      <button type="button" class="exam-subtab active" data-exam-part="tf"><span class="est-kicker">Part 1</span><span class="est-name">True / False (10)</span></button>
+      <button type="button" class="exam-subtab" data-exam-part="fill"><span class="est-kicker">Part 2</span><span class="est-name">Word Bank (10)</span></button>
+      <button type="button" class="exam-subtab" data-exam-part="mcq"><span class="est-kicker">Part 3</span><span class="est-name">MCQ Bank (20)</span></button>
+      <button type="button" class="exam-subtab" data-exam-part="short"><span class="est-kicker">Part 4</span><span class="est-name">Short Answer (4)</span></button>
+      <button type="button" class="exam-subtab" data-exam-part="cases"><span class="est-kicker">Part 5</span><span class="est-name">Case Study (1)</span></button>
+    </div>
+
+    <div class="exam-part-panel active" id="part-tf">
+      <div class="part-banner">
+        <div><strong>Part 1: True or False (10 marks)</strong><div style="font-size:0.82rem;color:var(--text-muted);"><span class="ui-ar">يتضمن أسئلة فعلية من ورقة الامتحان مع أفخاخ الكلمات المطلقة</span><span class="ui-en">Includes real exam-style True/False traps.</span></div></div>
+        <span id="tfScoreBadge" style="font-family:var(--font-en);font-weight:800;color:var(--accent-2);">Score: 0 / 10</span>
+      </div>
+      <div id="tfContainer"></div>
+    </div>
+
+    <div class="exam-part-panel" id="part-fill">
+      <div class="part-banner">
+        <div><strong>Part 2: Fill in the Blanks from Word Bank Table (10 marks)</strong><div style="font-size:0.82rem;color:var(--text-muted);">There are more words than you need. Do not use any word more than once.</div></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="fbScoreBadge" style="font-family:var(--font-en);font-weight:800;color:var(--accent-2);">Score: 0 / 10</span>
+          <button type="button" class="btn-outline sm" id="fbResetBtn">↺ Reset</button>
+        </div>
+      </div>
+      <div class="word-bank-box">
+        <div style="font-size:0.82rem;font-weight:800;color:var(--accent-2);">Word Bank Table (15 terms — 10 needed):</div>
+        <div class="wb-grid" id="wbGrid"></div>
+      </div>
+      <div id="fbContainer"></div>
+    </div>
+
+    <div class="exam-part-panel" id="part-mcq">
+      <div class="mcq-toolbar">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div><strong>Part 3: Scenario &amp; Concept MCQs (20 Questions)</strong><div style="font-size:0.81rem;color:var(--text-muted);" id="mcqStatsLine">Answered: 0/20 • Correct: 0 • Wrong: 0</div></div>
+          <button type="button" class="btn-outline sm" id="mcqResetBtn">↺ Reset MCQs</button>
+        </div>
+      </div>
+      <div id="mcqContainer"></div>
+    </div>
+
+    <div class="exam-part-panel" id="part-short">
+      <div class="part-banner"><div><strong>Part 4: Short Answer Questions (Identify &amp; Justify in 1 Sentence)</strong></div></div>
+      
+  <div class="sa-card" dir="ltr">
+    <div class="sa-num">Question 1 • (2 marks)</div>
+    <p class="sa-scenario">A company's web server suddenly crashes and reboots every time it receives an abnormally huge network packet of 65,540 bytes from an external host.</p>
+    <p class="sa-q"><strong>Question:</strong> Identify the exact attack being used and justify your answer in one sentence.</p>
+    <textarea class="cs-textarea" rows="2" placeholder="Write your 1-sentence answer and justification here..."></textarea>
+    <button type="button" class="btn-outline sm btn-toggle-sa">👁️ Show Model 1-Sentence Answer</button>
+    <div class="sa-model" hidden>
+      <div><strong>Model Answer:</strong> Ping of Death Attack (a type of DoS) — it sends a packet exceeding TCP/IP's maximum allowed size of 65,536 bytes, causing the target system to crash, reboot, or hang.</div>
+      <div class="ar-note ar-only" dir="rtl">💡 هجوم Ping of Death — لأنه يرسل حزمة أكبر من الحد الأقصى المسموح به في TCP/IP (65,536 بايت) مما يسبب انهيار أو إعادة تشغيل الخادم.</div>
+    </div>
+  </div>
+
+  <div class="sa-card" dir="ltr">
+    <div class="sa-num">Question 2 • (2 marks)</div>
+    <p class="sa-scenario">An employee downloads a free screen-saver from an untrusted site. Later, an IT security scan reveals an unusual open port listening for connections even though no legitimate service uses it.</p>
+    <p class="sa-q"><strong>Question:</strong> Identify the likely malware and explain how the attacker uses the two Trojan components in one sentence.</p>
+    <textarea class="cs-textarea" rows="2" placeholder="Write your 1-sentence answer and justification here..."></textarea>
+    <button type="button" class="btn-outline sm btn-toggle-sa">👁️ Show Model 1-Sentence Answer</button>
+    <div class="sa-model" hidden>
+      <div><strong>Model Answer:</strong> A Trojan (RAT) — the disguised Server Part was installed on the employee's PC and listens on a predefined port so the attacker can connect with the Client Part for full remote control.</div>
+      <div class="ar-note ar-only" dir="rtl">💡 حصان طروادة (Trojan / RAT) — حيث ثُبّت الجزء الخادم (Server Part) بالخداع ويستمع على منفذ محدد ليتصل به المهاجم عبر Client Part.</div>
+    </div>
+  </div>
+
+  <div class="sa-card" dir="ltr">
+    <div class="sa-num">Question 3 • (2 marks)</div>
+    <p class="sa-scenario">A user visits a suspicious blog and worries that the site owner can record their real IP address via embedded JavaScript.</p>
+    <p class="sa-q"><strong>Question:</strong> Suggest one practical countermeasure from the lecture slides and explain how it helps in one sentence.</p>
+    <textarea class="cs-textarea" rows="2" placeholder="Write your 1-sentence answer and justification here..."></textarea>
+    <button type="button" class="btn-outline sm btn-toggle-sa">👁️ Show Model 1-Sentence Answer</button>
+    <div class="sa-model" hidden>
+      <div><strong>Model Answer:</strong> Surfing through a Proxy Server (or an anonymous proxy service like www.anonymizer.com) masks the user's real IP address so the website only sees the proxy's address.</div>
+      <div class="ar-note ar-only" dir="rtl">💡 التصفح عبر خادم وسيط (Proxy Server) لإخفاء عنوان IP الحقيقي فلا يرى الموقع إلا عنوان البروكسي.</div>
+    </div>
+  </div>
+
+  <div class="sa-card" dir="ltr">
+    <div class="sa-num">Question 4 • (2 marks)</div>
+    <p class="sa-scenario">After breaking into a university database, an intruder carefully erases all entries from the server's log files before disconnecting.</p>
+    <p class="sa-q"><strong>Question:</strong> Which step of the General Hacking Method is this, and what is the intruder's goal?</p>
+    <textarea class="cs-textarea" rows="2" placeholder="Write your 1-sentence answer and justification here..."></textarea>
+    <button type="button" class="btn-outline sm btn-toggle-sa">👁️ Show Model 1-Sentence Answer</button>
+    <div class="sa-model" hidden>
+      <div><strong>Model Answer:</strong> Step 5 (Removing all traces from log files) — the intruder's goal is to escape without leaving forensic evidence and avoid detection.</div>
+      <div class="ar-note ar-only" dir="rtl">💡 المرحلة الخامسة (مسح آثار ملفات السجلات) — والهدف هو الهروب دون ترك دليل وتجنب الاكتشاف.</div>
+    </div>
+  </div>
+
+    </div>
+
+    <div class="exam-part-panel" id="part-cases">
+      <div class="part-banner"><div><strong>Part 5: Real-World Network Attack Case Study (6 marks)</strong></div></div>
+      
+  <div class="case-card" dir="ltr">
+    <div class="case-badge">Real Exam Format — Chapter 5 Case Study</div>
+    <h3 style="margin:0 0 10px;">Case Study — CampusNet Cyber Incident (6 marks)</h3>
+    <div class="case-story">An attacker targets a university's online registration portal. First, the attacker discovers the server's unique 32-bit IP address (203.94.35.12) and gathers information about the network. Next, the attacker tricks a lab assistant into installing a 'free PDF converter' that secretly installs a disguised remote-access server listening on an irregular open port, giving the attacker remote control. During registration week, the attacker also floods the portal with oversized packets exceeding 65,536 bytes, causing the server to crash and blocking thousands of legitimate students. Finally, before exiting, the attacker deletes all system log files.</div>
+    <div class="case-part">
+      <h4>A. Identify and explain FOUR hacking concepts/attacks shown in this case (2 marks)</h4>
+      <textarea class="cs-textarea" rows="3" placeholder="Type the 4 hacking concepts/attacks you spotted..."></textarea>
+    </div>
+    <div class="case-part">
+      <h4>B. Match each concept to its exact example from the case study (4 marks)</h4>
+      <div class="table-wrap">
+        <table class="case-table">
+          <thead><tr><th>Concept / Attack</th><th>Example from the Case</th></tr></thead>
+          <tbody>
+  <tr>
+    <td><strong>IP Address (Target ID)</strong></td>
+    <td>
+      <input type="text" class="cs-input" placeholder="Write the example from the case..." />
+      <div class="cs-model-cell" hidden>✓ Discovering the server's unique 32-bit address (203.94.35.12) as the first step.</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td><strong>Trojan Attack (RAT)</strong></td>
+    <td>
+      <input type="text" class="cs-input" placeholder="Write the example from the case..." />
+      <div class="cs-model-cell" hidden>✓ Disguised 'free PDF converter' secretly opens an irregular port for remote control.</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td><strong>Ping of Death / DoS</strong></td>
+    <td>
+      <input type="text" class="cs-input" placeholder="Write the example from the case..." />
+      <div class="cs-model-cell" hidden>✓ Sending packets larger than 65,536 bytes, crashing the portal and blocking students.</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td><strong>Removing Traces (Stage 5)</strong></td>
+    <td>
+      <input type="text" class="cs-input" placeholder="Write the example from the case..." />
+      <div class="cs-model-cell" hidden>✓ Deleting all system log files before exiting to avoid detection.</div>
+    </td>
+  </tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+    <button type="button" class="btn-primary sm btn-toggle-case">👁️ Show / Hide Model Answer</button>
+    <div class="case-model-box" hidden>
+      <h5>Model Answer — Part A:</h5>
+      <ul><li><strong>1. Target Identification (IP Address):</strong> Discovering the server's unique 32-bit IP (203.94.35.12) as the attacker's first step.</li><li><strong>2. Trojan Attack (RAT):</strong> Tricking the assistant into installing a disguised Server Part that listens on an irregular port for remote control.</li><li><strong>3. DoS / Ping of Death Attack:</strong> Sending oversized packets (&gt; 65,536 bytes) to crash the server and deny access to legitimate students.</li><li><strong>4. Covering Tracks (Clearing Log Files):</strong> Deleting system log files in Stage 5 to avoid detection and escape without a trace.</li></ul>
+    </div>
+  </div>
+
+    </div>
+  </section>
+
+  <!-- TAB 3: WORD BANK -->
+  <section class="tab-panel" id="tab-wordbank">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+      <h2 style="margin:0;font-size:1.2rem;">⚡ <span class="ui-ar">بنك مصطلحات الفصل الخامس (14 مصطلحاً)</span><span class="ui-en">Chapter 5 High-Yield Word Bank</span></h2>
+      <input type="search" id="wbSearch" class="search-input" placeholder="ابحث عن مصطلح... Search (e.g. Trojan, Ping, RAT)" />
+    </div>
+    <div class="table-wrap">
+      <table class="wb-study-table" dir="ltr">
+        <thead>
+          <tr>
+            <th dir="ltr" style="text-align:left;">Term (EN)</th>
+            <th dir="ltr" style="text-align:left;">Exam Clue</th>
+            <th class="ar-only" dir="rtl" style="text-align:right;">المعنى السريع</th>
+          </tr>
+        </thead>
+        <tbody>
+  <tr class="wb-row" data-search="hacking exploiting security flaws to access secured networks استغلال الثغرات للوصول لشبكات ومعلومات مؤمّنة">
+    <td class="wb-term" dir="ltr"><strong>Hacking</strong></td>
+    <td class="wb-clue" dir="ltr">Exploiting security flaws to access secured networks</td>
+    <td class="wb-ar ar-only" dir="rtl">استغلال الثغرات للوصول لشبكات ومعلومات مؤمّنة</td>
+  </tr>
+
+  <tr class="wb-row" data-search="ip address unique 32-bit identity (4 × 8-bit fields, e.g. 203.94.35.12) الهوية الفريدة لكل جهاز على الشبكة (أول خطوة للمهاجم)">
+    <td class="wb-term" dir="ltr"><strong>IP Address</strong></td>
+    <td class="wb-clue" dir="ltr">Unique 32-bit identity (4 × 8-bit fields, e.g. 203.94.35.12)</td>
+    <td class="wb-ar ar-only" dir="rtl">الهوية الفريدة لكل جهاز على الشبكة (أول خطوة للمهاجم)</td>
+  </tr>
+
+  <tr class="wb-row" data-search="netstat -n command-line tool showing active remote ip connections أمر سطر الأوامر لعرض عناوين ip المتصلة مباشرة">
+    <td class="wb-term" dir="ltr"><strong>netstat -n</strong></td>
+    <td class="wb-clue" dir="ltr">Command-line tool showing active remote IP connections</td>
+    <td class="wb-ar ar-only" dir="rtl">أمر سطر الأوامر لعرض عناوين IP المتصلة مباشرة</td>
+  </tr>
+
+  <tr class="wb-row" data-search="proxy server countermeasure masking real ip from websites (e.g., anonymizer.com) خادم وسيط يخفي عنوان ip الحقيقي أثناء التصفح">
+    <td class="wb-term" dir="ltr"><strong>Proxy Server</strong></td>
+    <td class="wb-clue" dir="ltr">Countermeasure masking real IP from websites (e.g., anonymizer.com)</td>
+    <td class="wb-ar ar-only" dir="rtl">خادم وسيط يخفي عنوان IP الحقيقي أثناء التصفح</td>
+  </tr>
+
+  <tr class="wb-row" data-search="log files records deleted in stage 5 to remove attack traces ملفات السجلات التي يمسحها المهاجم لتجنب الاكتشاف">
+    <td class="wb-term" dir="ltr"><strong>Log Files</strong></td>
+    <td class="wb-clue" dir="ltr">Records deleted in Stage 5 to remove attack traces</td>
+    <td class="wb-ar ar-only" dir="rtl">ملفات السجلات التي يمسحها المهاجم لتجنب الاكتشاف</td>
+  </tr>
+
+  <tr class="wb-row" data-search="dos attack clogs memory/resources to deny legitimate users access هجوم حجب الخدمة لمنع المستخدمين الشرعيين">
+    <td class="wb-term" dir="ltr"><strong>DoS Attack</strong></td>
+    <td class="wb-clue" dir="ltr">Clogs memory/resources to deny legitimate users access</td>
+    <td class="wb-ar ar-only" dir="rtl">هجوم حجب الخدمة لمنع المستخدمين الشرعيين</td>
+  </tr>
+
+  <tr class="wb-row" data-search="ping of death packet > 65,536 bytes (tcp/ip max) → server crashes/reboots حزمة تتجاوز 65,536 بايت تُسقط الخادم فوراً">
+    <td class="wb-term" dir="ltr"><strong>Ping of Death</strong></td>
+    <td class="wb-clue" dir="ltr">Packet > 65,536 bytes (TCP/IP max) → server crashes/reboots</td>
+    <td class="wb-ar ar-only" dir="rtl">حزمة تتجاوز 65,536 بايت تُسقط الخادم فوراً</td>
+  </tr>
+
+  <tr class="wb-row" data-search="trojan (rat) remote administration tool; server part on victim, client on attacker برنامج متنكر يمنح تحكماً عن بُعد عبر منفذ مفتوح">
+    <td class="wb-term" dir="ltr"><strong>Trojan (RAT)</strong></td>
+    <td class="wb-clue" dir="ltr">Remote Administration Tool; Server part on victim, Client on attacker</td>
+    <td class="wb-ar ar-only" dir="rtl">برنامج متنكر يمنح تحكماً عن بُعد عبر منفذ مفتوح</td>
+  </tr>
+
+  <tr class="wb-row" data-search="port scan checking own system regularly for irregular open ports فحص المنافذ بانتظام لاكتشاف وجود trojan">
+    <td class="wb-term" dir="ltr"><strong>Port Scan</strong></td>
+    <td class="wb-clue" dir="ltr">Checking own system regularly for irregular open ports</td>
+    <td class="wb-ar ar-only" dir="rtl">فحص المنافذ بانتظام لاكتشاف وجود Trojan</td>
+  </tr>
+
+  <tr class="wb-row" data-search="ip spoofing faking source ip address to impersonate a trusted system انتحال وتزوير عنوان ip المرسل">
+    <td class="wb-term" dir="ltr"><strong>IP Spoofing</strong></td>
+    <td class="wb-clue" dir="ltr">Faking source IP address to impersonate a trusted system</td>
+    <td class="wb-ar ar-only" dir="rtl">انتحال وتزوير عنوان IP المرسل</td>
+  </tr>
+
+  <tr class="wb-row" data-search="buffer overflows sending excess data to overflow memory buffer تجاوز سعة الذاكرة المؤقتة لإحداث خلل أو اختراق">
+    <td class="wb-term" dir="ltr"><strong>Buffer Overflows</strong></td>
+    <td class="wb-clue" dir="ltr">Sending excess data to overflow memory buffer</td>
+    <td class="wb-ar ar-only" dir="rtl">تجاوز سعة الذاكرة المؤقتة لإحداث خلل أو اختراق</td>
+  </tr>
+
+  <tr class="wb-row" data-search="sniffing / key logging intercepting network traffic / recording keystrokes التنصت على الشبكة وتسجيل ضغطات المفاتيح">
+    <td class="wb-term" dir="ltr"><strong>Sniffing / Key Logging</strong></td>
+    <td class="wb-clue" dir="ltr">Intercepting network traffic / recording keystrokes</td>
+    <td class="wb-ar ar-only" dir="rtl">التنصت على الشبكة وتسجيل ضغطات المفاتيح</td>
+  </tr>
+
+  <tr class="wb-row" data-search="nordea bank (2007) swedish bank hack: ~$1m stolen in 3 months from 250 accounts اختراق بنك nordea السويدي عام 2007">
+    <td class="wb-term" dir="ltr"><strong>Nordea Bank (2007)</strong></td>
+    <td class="wb-clue" dir="ltr">Swedish bank hack: ~$1M stolen in 3 months from 250 accounts</td>
+    <td class="wb-ar ar-only" dir="rtl">اختراق بنك Nordea السويدي عام 2007</td>
+  </tr>
+
+  <tr class="wb-row" data-search="2001 dos attack massive dos against ebay, yahoo!, cnn.com, amazon أضخم هجوم dos عام 2001 ضد مواقع عالمية">
+    <td class="wb-term" dir="ltr"><strong>2001 DoS Attack</strong></td>
+    <td class="wb-clue" dir="ltr">Massive DoS against eBay, Yahoo!, CNN.com, Amazon</td>
+    <td class="wb-ar ar-only" dir="rtl">أضخم هجوم DoS عام 2001 ضد مواقع عالمية</td>
+  </tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: FLASHCARDS -->
+  <section class="tab-panel" id="tab-flashcards">
+    <div class="fc-shell">
+      <div class="fc-card" id="fcCard" tabindex="0" role="button">
+        <div class="fc-meta"><span id="fcModTag">Module 1</span><span id="fcCounter">1 / 11</span></div>
+        <div class="fc-term" id="fcTerm"></div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" id="fcHint"><span class="ui-ar">انقر للقلب وإظهار المعنى</span><span class="ui-en">Click to flip</span></div>
+        <div class="fc-back" id="fcBack" hidden>
+          <div class="fc-def-en" id="fcDefEn"></div>
+          <div class="fc-def-ar ar-only" id="fcDefAr"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button type="button" class="btn-outline" id="fcPrev"><span class="ui-ar">→ السابق</span><span class="ui-en">← Prev</span></button>
+        <button type="button" class="btn-outline" id="fcShuffle">🔀 <span class="ui-ar">عشوائي</span><span class="ui-en">Shuffle</span></button>
+        <button type="button" class="btn-primary" id="fcNext"><span class="ui-ar">التالي ←</span><span class="ui-en">Next →</span></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Real-World Example Modal -->
+<div class="ex-modal-backdrop" id="exampleModal" role="dialog" aria-modal="true" aria-labelledby="exModalTitle" hidden>
+  <div class="ex-modal-dialog">
+    <div class="ex-modal-head">
+      <div class="ex-modal-head-meta">
+        <span class="slide-badge" id="exModalSlide">Slide</span>
+        <span class="ex-kicker">💡 <span class="ui-ar">مثال واقعي</span><span class="ui-en">Real-World Example</span></span>
+      </div>
+      <button type="button" class="ex-close-btn" id="exModalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="ex-modal-body">
+      <h3 class="ex-modal-title" id="exModalTitle"></h3>
+      <div class="ex-box ex-box-en">
+        <div class="ex-box-label">🌍 Real-World Scenario (EN)</div>
+        <div id="exModalEn"></div>
+      </div>
+      <div class="ex-box ex-box-ar ar-only">
+        <div class="ex-box-label">💡 المثال الواقعي بالعربي</div>
+        <div id="exModalAr"></div>
+      </div>
+      <div class="ex-box ex-box-tip">
+        <div class="ex-box-label">🎯 <span class="ui-ar">ربط بالامتحان</span><span class="ui-en">Exam Connection</span></div>
+        <div id="exModalTipEn" dir="ltr" style="font-family:var(--font-en);text-align:left;"></div>
+        <div id="exModalTipAr" class="ar-note ar-only" dir="rtl" style="margin-top:6px;"></div>
+      </div>
+    </div>
+    <div class="ex-modal-foot">
+      <div class="ex-nav-group">
+        <button type="button" class="btn-outline sm" id="exPrevBtn"><span class="ui-ar">→ السابق</span><span class="ui-en">← Prev</span></button>
+        <span class="ex-counter" id="exModalCounter">1 / 1</span>
+        <button type="button" class="btn-outline sm" id="exNextBtn"><span class="ui-ar">التالي ←</span><span class="ui-en">Next →</span></button>
+      </div>
+      <button type="button" class="btn-primary sm" id="exDoneCloseBtn"><span class="ui-ar">إغلاق</span><span class="ui-en">Close</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  const MOD_MAP = {"1": ["ch5-s1", "ch5-s2", "ch5-s3", "ch5-s4"], "2": ["ch5-s5", "ch5-s6", "ch5-s7", "ch5-s8"], "3": ["ch5-s9", "ch5-s10"], "4": ["ch5-s11", "ch5-s12", "ch5-s13", "ch5-s14"]};
+  const TOTAL = 14;
+  const TF_Q = [{"id": 1, "q": "An ethical hacker who discovers a serious vulnerability may ethically exploit it without authorization if the intention is to improve security.", "ans": false, "exp": "False — Ethical hacking strictly requires prior written authorization. Exploiting a system without permission is unauthorized intrusion regardless of good intent.", "ar": "خطأ (سؤال فعلي من صورة الامتحان!): الاختراق الأخلاقي يشترط إذناً رسمياً مسبقاً؛ استغلال ثغرة دون تصريح غير مقبول حتى بحسن نية."}, {"id": 2, "q": "If an organization has strong technical cybersecurity controls, employee security awareness training becomes unnecessary.", "ans": false, "exp": "False — Attacks like Trojans rely on human trickery and disguise (installing fake free games or files), so human awareness training remains essential alongside technical controls.", "ar": "خطأ (سؤال فعلي من صورة الامتحان!): هجمات مثل Trojan تعتمد على خداع البشر، لذا يظل تدريب الموظفين ضرورياً دائماً."}, {"id": 3, "q": "An IPv4 address is a 32-bit address divided into four fields of 8 bits each.", "ans": true, "exp": "True — Slide 8 states an IP address is 32 bits split into four 8-bit fields (e.g., 203.94.35.12).", "ar": "صح: عنوان IP يتكون من 32 بت مقسمة إلى 4 خانات × 8 بت."}, {"id": 4, "q": "Using an anonymous proxy server guarantees that law enforcement agencies like the FBI or CIA can never trace an attacker.", "ans": false, "exp": "False — Slide 7 explicitly warns that proxy masking is only effective against victims with little computer knowledge; agencies like the FBI/CIA can still trace attackers.", "ar": "خطأ (فخ guarantees / never): الشريحة 7 توضح أن البروكسي يخدع المستخدم العادي فقط، أما الجهات الأمنية فتستطيع التتبع."}, {"id": 5, "q": "The maximum packet size allowed to be transmitted by TCP/IP on a network is 65,536 bytes.", "ans": true, "exp": "True — Slide 16 states the TCP/IP maximum packet size is 65,536 bytes, which is the threshold exceeded in a Ping of Death attack.", "ar": "صح: الحد الأقصى لحجم الحزمة في TCP/IP هو 65,536 بايت."}, {"id": 6, "q": "In a Trojan attack, the Client Part is installed on the victim's computer and the Server Part is used by the attacker.", "ans": false, "exp": "False — It is the exact opposite! Slide 17 states the SERVER Part is installed on the target (victim) system and listens on a port, while the attacker connects using the CLIENT Part.", "ar": "خطأ (فخ عكس الأدوار): الجزء الخادم (Server Part) يُثبّت على جهاز الضحية، بينما يستخدم المهاجم الجزء العميل (Client Part) للاتصال به."}, {"id": 7, "q": "When chatting on an instant messenger, a direct connection is always automatically active without sending a file or starting a call.", "ans": false, "exp": "False — Slide 10 explains normal chat goes indirectly through a Chat Server; a direct connection is established when sending a file or using the call feature.", "ar": "خطأ: المحادثة العادية تمر بشكل غير مباشر عبر خادم الدردشة، والاتصال المباشر يحدث عند إرسال ملف أو مكالمة."}, {"id": 8, "q": "A Denial of Service (DoS) attack aims to steal confidential files rather than block legitimate users.", "ans": false, "exp": "False — Slide 15 defines DoS as clogging memory/resources to deny valid, legitimate users access to the target's services.", "ar": "خطأ: هدف DoS هو تعطيل الخدمة ومنع المستخدمين الشرعيين من الوصول إليها عبر إغراق الموارد."}, {"id": 9, "q": "Finding an irregular open port during a routine port scan may indicate that a Trojan is installed on the system.", "ans": true, "exp": "True — Slide 18 lists regular port scanning to spot irregular open ports as a key Trojan detection method.", "ar": "صح: وجود منفذ مفتوح غير معتاد أثناء فحص المنافذ قد يشير لوجود Trojan."}, {"id": 10, "q": "The 2007 Swedish Nordea Bank hack resulted in nearly $1 million being stolen from 250 customer accounts over three months.", "ans": true, "exp": "True — Slide 4 explicitly cites the 2007 Nordea Bank hack ($1 million stolen in 3 months from 250 accounts).", "ar": "صح: حادثة بنك Nordea السويدي عام 2007 مذكورة نصاً في الشريحة 4."}];
+  const WB = ["Trojan", "Denial of Service (DoS)", "Ping of Death", "IP Spoofing", "Buffer Overflows", "Key Logging", "Proxy Server", "Port Scan", "RAT", "netstat -n", "Log Files", "65,536 bytes", "32-bit", "Anti-Virus", "Exploit Code"];
+  const FB_Q = [{"id": 1, "text": "A university student's computer suddenly becomes slow after installing a free game from an untrusted website. Secretly, the software allows an attacker remote access whenever connected to the Internet. The malicious software is a __________.", "ans": "Trojan", "ar": "سؤال فعلي من صورة الامتحان! برنامج متنكر يمنح تحكماً عن بُعد."}, {"id": 2, "text": "An attack aimed at clogging up memory and resources so legitimate users cannot access a system's services is called a __________ attack.", "ans": "Denial of Service (DoS)", "ar": "هجوم حجب الخدمة لإغراق الموارد ومنع المستخدمين الشرعيين."}, {"id": 3, "text": "Sending a network packet larger than the TCP/IP maximum allowed size so the target server crashes or reboots is known as a __________ attack.", "ans": "Ping of Death", "ar": "إرسال حزمة أكبر من الحد المسموح لتعطيل الخادم."}, {"id": 4, "text": "A Trojan acts as a __________ (Remote Administration Tool), giving the attacker complete remote control over the victim's computer.", "ans": "RAT", "ar": "اختصار أداة الإدارة عن بُعد (Remote Administration Tool)."}, {"id": 5, "text": "To hide your real IP address from websites that log visitor IPs via JavaScript, you should surf the Internet through a __________.", "ans": "Proxy Server", "ar": "الخادم الوسيط الذي يخفي عنوانك الحقيقي أثناء التصفح."}, {"id": 6, "text": "To detect whether a Trojan has opened an irregular port on your computer, you should regularly perform a __________.", "ans": "Port Scan", "ar": "فحص المنافذ المفتوحة بانتظام لاكتشاف أي منفذ غريب."}, {"id": 7, "text": "After establishing a direct connection on an instant messenger, the command-line command used to view the remote IP address is __________.", "ans": "netstat -n", "ar": "الأمر المستخدم في سطر الأوامر لعرض عناوين IP النشطة."}, {"id": 8, "text": "In the final stage of an attack, an attacker deletes traces from the __________ to avoid detection.", "ans": "Log Files", "ar": "ملفات السجلات التي يحذفها المهاجم لمحو آثاره."}, {"id": 9, "text": "The maximum network packet size permitted by TCP/IP is __________.", "ans": "65,536 bytes", "ar": "الحد الأقصى المسموح به لحجم حزمة TCP/IP."}, {"id": 10, "text": "Once a Trojan is detected on a computer, it can typically be removed using normal __________ software.", "ans": "Anti-Virus", "ar": "برامج مضاد الفيروسات لإزالة حصان طروادة."}];
+  const MCQS = [{"id": 1, "mod": 3, "slide": "Slide 13", "q": "A security analyst discovers that an attacker first identified the company's public IP address, collected information about the network, exploited a software vulnerability, and finally deleted all log files before leaving. Which stage demonstrates the attacker's attempt to avoid detection after compromising the system?", "opts": ["Gathering information", "Exploiting the vulnerability", "Removing traces from the log files", "Identifying the target system"], "ans": 2, "exp": "Deleting log files is Stage 5 (Removing all traces from log files and escaping without a trace) to avoid post-compromise detection.", "ar": "سؤال فعلي من صورة الامتحان (Q1)! حذف ملفات السجلات هو المرحلة الخامسة لتجنب الاكتشاف."}, {"id": 2, "mod": 4, "slide": "Slide 16", "q": "An attacker sends an unusually large network packet that exceeds the maximum packet size allowed by TCP/IP, causing the target server to crash immediately. Which attack is described?", "opts": ["Trojan Attack", "IP Spoofing", "Key Logging", "Ping of Death Attack"], "ans": 3, "exp": "A Ping of Death sends a packet exceeding TCP/IP's 65,536-byte limit, causing the target to crash, reboot, or hang.", "ar": "سؤال فعلي من صورة الامتحان (Q2)! تجاوز الحد الأقصى لحزمة TCP/IP يسبب انهيار الخادم = Ping of Death."}, {"id": 3, "mod": 2, "slide": "Slide 8", "q": "Which of the following best explains why an attacker attempts to discover a target's IP address before launching an attack?", "opts": ["Because the IP address is needed to encrypt communications.", "Because an IP address automatically reveals the user's password.", "Because an IP address determines the operating system.", "Because every networked device is uniquely identified by its IP address and can be targeted through it."], "ans": 3, "exp": "Slide 8 explains an IP address acts as a system's unique identity on the network, making discovering it the attacker's first step.", "ar": "سؤال فعلي من صورة الامتحان (Q3)! عنوان IP هو الهوية الفريدة لكل جهاز على الشبكة ويُستهدف من خلاله."}, {"id": 4, "mod": 1, "slide": "Slide 2", "q": "Which statement best defines Hacking according to the lecture slides?", "opts": ["Installing antivirus software to protect personal files", "Exploiting security flaws to obtain critical information and gain access to secured networks", "Designing web pages using HTML for educational content", "Backing up server log files daily"], "ans": 1, "exp": "Slide 2 defines hacking as intruding into personal information space for malicious purposes or exploiting security flaws to access secured networks.", "ar": "الاختراق هو استغلال الثغرات الأمنية للوصول إلى معلومات حساسة أو شبكات مؤمّنة."}, {"id": 5, "mod": 1, "slide": "Slide 4", "q": "In 2001, one of the biggest Denial-of-Service attacks in history targeted which group of websites?", "opts": ["Nordea Bank and local universities", "eBay, Yahoo!, CNN.com, and Amazon", "Only government tax portals", "Microsoft NT workstations only"], "ans": 1, "exp": "Slide 4 highlights the 2001 massive DoS attack against eBay, Yahoo!, CNN.com, Amazon, and others.", "ar": "هجوم 2001 الضخم استهدف eBay وYahoo وCNN وAmazon."}, {"id": 6, "mod": 1, "slide": "Slide 4", "q": "What happened in the 2007 Nordea Bank (Sweden) hack?", "opts": ["The bank's website was shut down for 10 minutes", "Nearly $1 million was stolen in 3 months from 250 customer accounts", "The bank upgraded to Linux servers", "No money was lost because firewalls blocked it"], "ans": 1, "exp": "Slide 4 records nearly $1 Million stolen over three months from 250 customer accounts at Swedish bank Nordea.", "ar": "سرقة قرابة مليون دولار خلال 3 أشهر من 250 حساب عميل في بنك Nordea السويدي."}, {"id": 7, "mod": 1, "slide": "Slide 6", "q": "According to Slide 6, what is considered the 'fundamental hacking skill' without which you cannot do hacking?", "opts": ["Buying expensive hardware", "Learning how to program (computer languages)", "Using social media", "Memorizing IP addresses"], "ans": 1, "exp": "Slide 6 explicitly states: 'Learn how to program. This, of course, is the fundamental hacking skill.'", "ar": "تعلّم البرمجة ولغات الكمبيوتر هو المهارة الأساسية الأولى."}, {"id": 8, "mod": 1, "slide": "Slide 6", "q": "What is described as the single most important step a newbie can take toward acquiring hacker skills?", "opts": ["Installing and running an open-source Unix such as Linux or BSD-Unix", "Deleting all log files on their laptop", "Disabling their firewall permanently", "Buying a dial-up modem"], "ans": 0, "exp": "Slide 6 names getting and running Linux or BSD-Unix as the single most important step for a newbie.", "ar": "تثبيت وتشغيل نظام Unix مفتوح المصدر مثل Linux أو BSD."}, {"id": 9, "mod": 2, "slide": "Slide 8", "q": "How is a standard IPv4 address (such as 203.94.35.12) structured?", "opts": ["16-bit address divided into two 8-bit fields", "32-bit address divided into four 8-bit fields", "64-bit address divided into eight 8-bit fields", "128-bit address divided into four 32-bit fields"], "ans": 1, "exp": "Slide 8: An IP Address is a 32-bit address divided into four fields of 8-bits each.", "ar": "عنوان 32-bit مقسّم إلى 4 حقول كل منها 8-bit."}, {"id": 10, "mod": 2, "slide": "Slide 9", "q": "Which of the following is NOT listed as one of the four methods to find a remote IP address in Slide 9?", "opts": ["Through Instant Messaging Software", "Through Email Headers", "Through Your Website", "Through Printing a Word Document"], "ans": 3, "exp": "The 4 methods on Slide 9 are Instant Messaging, IRC, Your Website, and Email Headers.", "ar": "الطرق الأربع هي: المحادثات الفورية، IRC، الموقع الإلكتروني، وترويسة البريد الإلكتروني."}, {"id": 11, "mod": 2, "slide": "Slide 10", "q": "When chatting on an instant messenger, why must a direct connection (via file transfer or call) be established before running 'netstat -n'?", "opts": ["Because normal chat passes indirectly through a Chat Server", "Because netstat -n only works during voice calls", "Because firewalls block chat servers", "Because IP addresses disappear after 5 seconds"], "ans": 0, "exp": "Slide 10 shows normal IM traffic goes Your System → Chat Server → Friend's System; a direct transfer/call connects directly to the friend's IP.", "ar": "لأن المحادثة العادية تمر عبر خادم الدردشة بشكل غير مباشر، والاتصال المباشر يكشف IP الطرف الآخر."}, {"id": 12, "mod": 2, "slide": "Slide 11", "q": "How can a website easily log the IP addresses of all its visitors, and what is the main countermeasure?", "opts": ["Using Anti-Virus; countermeasure is Port Scanning", "Using Java applets or JavaScript; countermeasure is surfing through a Proxy Server", "Using Ping of Death; countermeasure is rebooting", "Using Key Loggers; countermeasure is HTML"], "ans": 1, "exp": "Slide 11 states websites log IPs via Java applets or JavaScript, and the countermeasure is surfing via a Proxy Server or anonymous proxy service (e.g., www.anonymizer.com).", "ar": "الموقع يسجل الـ IP بـ Java أو JavaScript، والحماية هي استخدام Proxy Server."}, {"id": 13, "mod": 2, "slide": "Slide 7", "q": "Why does Slide 7 caution attackers about relying on an anonymous proxy server to hide their IP?", "opts": ["Proxies slow down HTML rendering", "It only works against non-technical victims; agencies like FBI/CIA can still trace them", "Proxies automatically delete log files", "Proxies convert 32-bit IPs to 64-bit"], "ans": 1, "exp": "Slide 7 warns that IP masking/proxies only work when the victim lacks computer knowledge; FBI and CIA can still find the attacker.", "ar": "البروكسي يخدع الضحية غير التقنية فقط، أما الجهات الأمنية مثل FBI وCIA فتستطيع تتبع المهاجم."}, {"id": 14, "mod": 3, "slide": "Slide 13", "q": "What is the correct order of the 5 General Hacking Methods listed on Slide 13?", "opts": ["Exploit → Identify → Gather Info → Find Loophole → Clear Logs", "Identify Target → Gather Info → Find Loophole → Exploit Loophole → Remove Traces from Logs", "Clear Logs → Gather Info → Identify Target → Exploit → Find Loophole", "Find Loophole → Identify Target → Exploit → Gather Info → Clear Logs"], "ans": 1, "exp": "Slide 13 lists: 1) Identify target, 2) Gather info, 3) Find loophole, 4) Exploit loophole, 5) Remove traces from log files.", "ar": "الترتيب الصحيح: تحديد الهدف ← جمع المعلومات ← إيجاد ثغرة ← الاستغلال ← مسح السجلات."}, {"id": 15, "mod": 4, "slide": "Slide 15", "q": "How does a Denial of Service (DoS) attack prevent legitimate users from accessing a service?", "opts": ["By installing a RAT on every visitor's browser", "By clogging up so much memory/resources on the target system that it cannot serve legitimate users", "By changing the user's password via email headers", "By scanning open ports every day"], "ans": 1, "exp": "Slide 15: A DoS attack clogs up memory/resources on the target system so it cannot serve valid, legitimate users.", "ar": "يُغرق ذاكرة وموارد النظام المستهدف حتى يعجز عن تلبية طلبات المستخدمين الشرعيين."}, {"id": 16, "mod": 4, "slide": "Slide 16", "q": "What is the maximum packet size allowed by TCP/IP before a Ping of Death condition occurs?", "opts": ["1,024 bytes", "32,768 bytes", "65,536 bytes", "100,000 bytes"], "ans": 2, "exp": "Slide 16 explicitly states the maximum TCP/IP packet size is 65,536 bytes.", "ar": "الحد الأقصى هو 65,536 بايت."}, {"id": 17, "mod": 4, "slide": "Slide 17", "q": "What does the acronym RAT stand for in the context of Trojan attacks?", "opts": ["Random Access Terminal", "Remote Administration Tool", "Router Address Table", "Rapid Attack Technique"], "ans": 1, "exp": "Slide 17: Trojans act as a RAT (Remote Administration Tool) allowing remote control and access.", "ar": "RAT تعني Remote Administration Tool (أداة إدارة عن بُعد)."}, {"id": 18, "mod": 4, "slide": "Slide 17", "q": "In a Trojan attack, which component is installed on the victim's computer and listens on a predefined port?", "opts": ["The Client Part", "The Server Part", "The Proxy Part", "The Firewall Part"], "ans": 1, "exp": "Slide 17: The Server Part of the Trojan is installed on the target system via trickery/disguise and listens on a predefined port; the attacker connects using the Client Part.", "ar": "الجزء الخادم (Server Part) يُثبّت على جهاز الضحية ويستمع على منفذ محدد، والمهاجم يتصل بالـ Client Part."}, {"id": 19, "mod": 4, "slide": "Slide 18", "q": "During a routine self-check, a user notices an irregular port open on their PC where no known service is running. According to Slide 18, what might this indicate?", "opts": ["A Ping of Death is currently underway", "A Trojan might be installed on the system", "Their IP address has changed to 64-bit", "Their proxy server is working properly"], "ans": 1, "exp": "Slide 18 states: If you find an irregular port open where you usually do not have a service running, your system might have a Trojan installed.", "ar": "وجود منفذ مفتوح غير معتاد بدون خدمة معروفة قد يشير إلى وجود Trojan."}, {"id": 20, "mod": 4, "slide": "Slide 18", "q": "Which two countermeasures are recommended on Slide 18 to detect and remove Trojans?", "opts": ["Regular Port Scanning and Anti-Virus software", "Disabling TCP/IP and using dial-up", "Writing HTML pages and clearing log files", "IP Spoofing and Key Logging"], "ans": 0, "exp": "Slide 18 recommends regularly port scanning your system and removing Trojans with normal Anti-Virus software.", "ar": "فحص المنافذ بانتظام (Port Scan) وإزالة الـ Trojan باستخدام Anti-Virus."}];
+  const FC = [{"mod": 1, "slide": "Slide 2", "term": "Hacking", "def_en": "Exploiting security flaws to obtain critical information and gain access to secured networks (or intruding for malicious purposes).", "def_ar": "استغلال الثغرات الأمنية للحصول على معلومات حساسة والوصول لشبكات مؤمّنة."}, {"mod": 1, "slide": "Slide 4", "term": "2001 DoS vs. 2007 Nordea", "def_en": "2001: Massive DoS on eBay, Yahoo!, CNN, Amazon. 2007: Swedish Nordea Bank lost ~$1M in 3 months from 250 accounts.", "def_ar": "2001: هجوم DoS على مواقع كبرى | 2007: سرقة مليون دولار من 250 حساباً ببنك Nordea."}, {"mod": 1, "slide": "Slide 6", "term": "3 Basic Hacking Skills", "def_en": "1) Learn how to program (fundamental), 2) Open-source Unix (Linux/BSD), 3) World Wide Web & HTML.", "def_ar": "1) البرمجة (الأساس)، 2) Linux/BSD، 3) الويب وHTML."}, {"mod": 2, "slide": "Slide 8", "term": "IP Address (32-bit)", "def_en": "Unique network identity divided into four 8-bit fields (e.g., 203.94.35.12); finding it is the attacker's 1st step.", "def_ar": "عنوان فريد 32-bit (4 خانات × 8 بت)؛ اكتشافه هو الخطوة الأولى للمهاجم."}, {"mod": 2, "slide": "Slides 9–10", "term": "netstat -n", "def_en": "Command run after creating a direct IM connection (file/call) to reveal the remote friend's IP address.", "def_ar": "أمر سطر الأوامر لإظهار IP الطرف الآخر بعد إنشاء اتصال مباشر."}, {"mod": 2, "slide": "Slide 11", "term": "Proxy Server Countermeasure", "def_en": "Surfing via a Proxy Server (e.g., www.anonymizer.com) hides your real IP from websites using Java/JavaScript.", "def_ar": "التصفح عبر بروكسي يخفي عنوان IP الحقيقي عن المواقع."}, {"mod": 3, "slide": "Slide 13", "term": "5-Step General Hacking Method", "def_en": "1) Identify target → 2) Gather info → 3) Find loophole → 4) Exploit loophole → 5) Remove traces from log files.", "def_ar": "1) تحديد الهدف ← 2) جمع المعلومات ← 3) إيجاد ثغرة ← 4) استغلالها ← 5) مسح السجلات."}, {"mod": 4, "slide": "Slide 15", "term": "Denial of Service (DoS)", "def_en": "Clogging memory/resources on a target system so legitimate users are denied access to its services.", "def_ar": "إغراق موارد النظام لمنع المستخدمين الشرعيين من الوصول للخدمة."}, {"mod": 4, "slide": "Slide 16", "term": "Ping of Death (65,536 bytes)", "def_en": "Sending a packet exceeding TCP/IP's 65,536-byte maximum, causing the target to crash, reboot, or hang.", "def_ar": "إرسال حزمة أكبر من 65,536 بايت مما يسبب انهيار أو تجمد الخادم."}, {"mod": 4, "slide": "Slide 17", "term": "Trojan (RAT) Working", "def_en": "Server Part installed on victim via trickery → listens on predefined port → Attacker connects with Client Part → full control.", "def_ar": "يُثبّت Server Part على الضحية ويفتح منفذاً ليتصل به المهاجم عبر Client Part."}, {"mod": 4, "slide": "Slide 18", "term": "Trojan Detection & Removal", "def_en": "Port Scan regularly to spot irregular open ports, and remove Trojans with normal Anti-Virus software.", "def_ar": "فحص المنافذ بانتظام لرصد أي منفذ غريب، والإزالة بمضاد الفيروسات."}];
+
+  const state = {
+    theme: lsGet('ch5_theme', 'dark'),
+    lang: lsGet('ch5_lang', 'bilingual'),
+    hl: lsGet('ch5_hl', 'on'),
+    mod: lsGet('ch5_mod', 1),
+    done: lsGet('ch5_done', {}),
+    tf: lsGet('ch5_tf', {}),
+    fb: lsGet('ch5_fb', {}),
+    mcq: lsGet('ch5_mcq', {})
+  };
+
+  const htmlEl = document.documentElement;
+  function applyPrefs() {
+    htmlEl.setAttribute('data-theme', state.theme);
+    htmlEl.setAttribute('data-lang', state.lang);
+    htmlEl.setAttribute('dir', state.lang === 'en' ? 'ltr' : 'rtl');
+    htmlEl.setAttribute('data-highlight', state.hl);
+    document.getElementById('toggleTheme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('toggleHighlight').classList.toggle('active', state.hl === 'on');
+    document.getElementById('langBilingual').classList.toggle('active', state.lang === 'bilingual');
+    document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
+  }
+  document.getElementById('toggleTheme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; lsSet('ch5_theme', state.theme); applyPrefs(); });
+  document.getElementById('toggleHighlight').addEventListener('click', () => { state.hl = state.hl === 'on' ? 'off' : 'on'; lsSet('ch5_hl', state.hl); applyPrefs(); });
+  document.getElementById('langBilingual').addEventListener('click', () => { state.lang = 'bilingual'; lsSet('ch5_lang', 'bilingual'); applyPrefs(); });
+  document.getElementById('langEn').addEventListener('click', () => { state.lang = 'en'; lsSet('ch5_lang', 'en'); applyPrefs(); });
+  applyPrefs();
+
+  function switchTab(t) {
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + t));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  function selectMod(n) {
+    state.mod = n; lsSet('ch5_mod', n);
+    document.querySelectorAll('.mod-tab-pill').forEach(p => p.classList.toggle('active', Number(p.dataset.selectMod) === n));
+    document.querySelectorAll('.mod-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.modPanel) === n));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  selectMod(state.mod);
+
+  document.addEventListener('click', (e) => {
+    const m = e.target.closest('[data-select-mod]');
+    if (m) { selectMod(Number(m.dataset.selectMod)); return; }
+    const st = e.target.closest('[data-switch-tab]');
+    if (st) { switchTab(st.dataset.switchTab); return; }
+    const d = e.target.closest('[data-complete-slide]');
+    if (d) {
+      const id = d.dataset.completeSlide;
+      if (state.done[id]) delete state.done[id]; else state.done[id] = true;
+      lsSet('ch5_done', state.done); syncProgress(); return;
+    }
+    const mm = e.target.closest('[data-mark-mod-done]');
+    if (mm) {
+      (MOD_MAP[Number(mm.dataset.markModDone)] || []).forEach(id => state.done[id] = true);
+      lsSet('ch5_done', state.done); syncProgress(); return;
+    }
+    const sa = e.target.closest('.btn-toggle-sa');
+    if (sa) { const b = sa.nextElementSibling; if (b) b.hidden = !b.hidden; return; }
+    const cs = e.target.closest('.btn-toggle-case');
+    if (cs) {
+      const card = cs.closest('.case-card');
+      const box = card.querySelector('.case-model-box');
+      const show = box.hidden;
+      box.hidden = !show;
+      card.querySelectorAll('.cs-model-cell').forEach(c => c.hidden = !show);
+    }
+  });
+
+  function syncProgress() {
+    const cnt = Object.keys(state.done).length;
+    document.getElementById('overallFill').style.width = Math.round((cnt / TOTAL) * 100) + '%';
+    document.getElementById('statSlides').textContent = 'Topics: ' + cnt + '/' + TOTAL;
+    Object.keys(MOD_MAP).forEach(k => {
+      const ids = MOD_MAP[k], md = ids.filter(id => state.done[id]).length;
+      const el = document.querySelector('[data-pill-prog="' + k + '"]');
+      if (el) el.textContent = md + '/' + ids.length;
+    });
+    document.querySelectorAll('.topic-card').forEach(c => {
+      const isD = Boolean(state.done[c.id]);
+      c.classList.toggle('completed', isD);
+      const b = c.querySelector('.done-btn');
+      if (b) { b.classList.toggle('done', isD); b.querySelector('.chk').textContent = isD ? '✓' : '○'; }
+    });
+  }
+
+  /* Lab 1: Proxy Shield */
+  let proxyOn = true;
+  const proxyBtn = document.getElementById('proxyToggleBtn');
+  if (proxyBtn) {
+    proxyBtn.addEventListener('click', () => {
+      proxyOn = !proxyOn;
+      proxyBtn.classList.toggle('active', proxyOn);
+      proxyBtn.innerHTML = proxyOn ? '🛡️ <span class="ui-ar">البروكسي: مُفعّل (ON)</span><span class="ui-en">Proxy Shield: ON</span>' : '⚠️ <span class="ui-ar">البروكسي: مُغلق (OFF)</span><span class="ui-en">Proxy Shield: OFF</span>';
+      document.getElementById('proxyNode').style.opacity = proxyOn ? '1' : '0.35';
+      const w = document.getElementById('webLoggedIp');
+      w.textContent = proxyOn ? 'Sees: 185.12.99.4 (Hidden!)' : 'Sees: 203.94.35.12 (EXPOSED!)';
+      w.style.color = proxyOn ? 'var(--success)' : 'var(--danger)';
+    });
+  }
+
+  /* Lab 2: 5-Stage Lifecycle */
+  const stages = [
+    '<strong>Stage 1 — Identify Target:</strong> Discover the target system&rsquo;s unique 32-bit IP address (e.g., 203.94.35.12).',
+    '<strong>Stage 2 — Gathering Information:</strong> Collect network details, open services, and system configuration.',
+    '<strong>Stage 3 — Finding a Loophole:</strong> Locate a security vulnerability or weakness in the target system.',
+    '<strong>Stage 4 — Exploiting the Loophole:</strong> Use exploit code to take advantage of the discovered flaw.',
+    '<strong>Stage 5 — Removing Traces from Log Files:</strong> Delete system log entries to avoid detection and escape without a trace.'
+  ];
+  let stIdx = 0;
+  function renderStage() {
+    document.querySelectorAll('.st-pill').forEach((p, i) => p.classList.toggle('active', i === stIdx));
+    document.getElementById('stageDesc').innerHTML = stages[stIdx];
+  }
+  document.getElementById('stagePills').addEventListener('click', (e) => {
+    const p = e.target.closest('.st-pill'); if (!p) return;
+    stIdx = Number(p.dataset.st); renderStage();
+  });
+  document.getElementById('nextStageBtn').addEventListener('click', () => { stIdx = (stIdx + 1) % stages.length; renderStage(); });
+  renderStage();
+
+  /* Lab 3: Packet Limit & Port Scanner */
+  const pktSlider = document.getElementById('pktSlider');
+  pktSlider.addEventListener('input', () => {
+    const v = Number(pktSlider.value);
+    document.getElementById('pktSizeVal').textContent = v.toLocaleString() + ' bytes';
+    const st = document.getElementById('pktStatus');
+    if (v > 65536) {
+      st.className = 'pkt-status crash';
+      st.textContent = '💥 Exceeds 65,536-byte TCP/IP limit → Ping of Death! Target crashes/reboots.';
+    } else {
+      st.className = 'pkt-status safe';
+      st.textContent = '✓ Within 65,536-byte TCP/IP limit — Server handles packet safely.';
+    }
+  });
+  document.getElementById('scanPortsBtn').addEventListener('click', () => {
+    const rp = document.getElementById('roguePort');
+    rp.classList.add('alert');
+    rp.textContent = '⚠️ Port 31337 (Irregular Open Port!)';
+    document.getElementById('portScanOut').innerHTML = '<strong style="color:var(--danger);">Alert:</strong> Irregular open port detected with no known service — possible <strong>Trojan (RAT)</strong>! Run Anti-Virus to remove.';
+  });
+
+  /* Exam Sub-tabs */
+  document.querySelectorAll('.exam-subtab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.exam-subtab').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.exam-part-panel').forEach(p => p.classList.toggle('active', p.id === 'part-' + b.dataset.examPart));
+  }));
+
+  /* Part 1: T/F */
+  const tfC = document.getElementById('tfContainer');
+  function renderTF() {
+    let sc = 0;
+    tfC.innerHTML = TF_Q.map(q => {
+      const p = state.tf[q.id], has = p !== undefined;
+      if (has && p === q.ans) sc++;
+      return '<div class="tf-card"><p class="tf-q">Q' + q.id + '. ' + q.q + '</p><div class="tf-btns">' +
+        '<button type="button" class="tf-btn' + (has ? (q.ans === true ? ' correct' : (p === true ? ' wrong' : '')) : '') + '" data-tf-id="' + q.id + '" data-tf-val="true">True</button>' +
+        '<button type="button" class="tf-btn' + (has ? (q.ans === false ? ' correct' : (p === false ? ' wrong' : '')) : '') + '" data-tf-id="' + q.id + '" data-tf-val="false">False</button></div>' +
+        (has ? '<div class="tf-exp"><strong>' + (p === q.ans ? '✓ Correct!' : '✕ Incorrect.') + '</strong> ' + q.exp + '<div class="ar-note ar-only">' + q.ar + '</div></div>' : '') + '</div>';
+    }).join('');
+    document.getElementById('tfScoreBadge').textContent = 'Score: ' + sc + ' / ' + TF_Q.length;
+  }
+  tfC.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tf-id]'); if (!b) return;
+    state.tf[Number(b.dataset.tfId)] = (b.dataset.tfVal === 'true'); lsSet('ch5_tf', state.tf); renderTF();
+  });
+  renderTF();
+
+  /* Part 2: Fill-in-Blank */
+  function renderFB() {
+    const used = new Set(Object.values(state.fb).filter(Boolean));
+    document.getElementById('wbGrid').innerHTML = WB.map(w => '<div class="wb-chip' + (used.has(w) ? ' used' : '') + '">' + w + '</div>').join('');
+    let sc = 0;
+    document.getElementById('fbContainer').innerHTML = FB_Q.map(it => {
+      const val = state.fb[it.id] || '', ok = val && val.toLowerCase() === it.ans.toLowerCase();
+      if (ok) sc++;
+      const opts = ['<option value="">-- Select from Word Bank --</option>'].concat(WB.map(w => '<option value="' + w + '"' + (val === w ? ' selected' : '') + '>' + w + '</option>')).join('');
+      const st = val ? (ok ? '<span style="color:var(--success);font-weight:700;">✓ Correct (' + it.ans + ')</span>' : '<span style="color:var(--danger);font-weight:700;">✕ Try again (' + it.ar + ')</span>') : '';
+      return '<div class="fb-card"><div style="font-weight:700;">' + it.id + ') ' + it.text + '</div><div class="fb-row"><select class="fb-select" data-fb-id="' + it.id + '">' + opts + '</select>' + st + '</div></div>';
+    }).join('');
+    document.getElementById('fbScoreBadge').textContent = 'Score: ' + sc + ' / ' + FB_Q.length;
+  }
+  document.getElementById('fbContainer').addEventListener('change', (e) => {
+    const s = e.target.closest('[data-fb-id]'); if (!s) return;
+    state.fb[Number(s.dataset.fbId)] = s.value; lsSet('ch5_fb', state.fb); renderFB();
+  });
+  document.getElementById('fbResetBtn').addEventListener('click', () => { state.fb = {}; lsSet('ch5_fb', {}); renderFB(); });
+  renderFB();
+
+  /* Part 3: MCQs */
+  const mcqC = document.getElementById('mcqContainer');
+  function renderMcq() {
+    let ans = 0, cor = 0, wrg = 0;
+    const letters = ['A', 'B', 'C', 'D'];
+    mcqC.innerHTML = MCQS.map(q => {
+      const p = state.mcq[q.id], has = p !== undefined;
+      if (has) { ans++; if (p === q.ans) cor++; else wrg++; }
+      const opts = q.opts.map((t, i) => {
+        let c = 'q-opt';
+        if (has) { if (i === q.ans) c += ' correct'; else if (i === p) c += ' wrong'; }
+        return '<button type="button" class="' + c + '" data-qid="' + q.id + '" data-idx="' + i + '"' + (has ? ' disabled' : '') + '><span class="opt-letter">' + letters[i] + '</span><span>' + t + '</span></button>';
+      }).join('');
+      return '<div class="q-card"><div class="q-meta"><span>Question ' + q.id + ' / ' + MCQS.length + '</span><span>Module ' + q.mod + ' • ' + q.slide + '</span></div><div class="q-text">' + q.q + '</div><div class="q-options">' + opts + '</div><div class="q-explain' + (has ? ' show' : '') + '"><strong>Explanation:</strong> ' + q.exp + '<div class="ar-note ar-only">💡 ' + q.ar + '</div></div></div>';
+    }).join('');
+    document.getElementById('mcqStatsLine').textContent = 'Answered: ' + ans + '/20 • Correct: ' + cor + ' • Wrong: ' + wrg;
+    document.getElementById('statMcqMini').textContent = 'MCQ: ' + ans + '/20';
+  }
+  mcqC.addEventListener('click', (e) => {
+    const b = e.target.closest('.q-opt'); if (!b || b.disabled) return;
+    state.mcq[Number(b.dataset.qid)] = Number(b.dataset.idx); lsSet('ch5_mcq', state.mcq); renderMcq();
+  });
+  document.getElementById('mcqResetBtn').addEventListener('click', () => { state.mcq = {}; lsSet('ch5_mcq', {}); renderMcq(); });
+  renderMcq();
+
+  /* Word Bank Search */
+  document.getElementById('wbSearch').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.wb-row').forEach(r => r.style.display = r.dataset.search.includes(q) ? '' : 'none');
+  });
+
+  /* Flashcards */
+  let fcDeck = FC.slice(), fcIdx = 0, fcFlip = false;
+  function renderFC() {
+    const c = fcDeck[fcIdx];
+    document.getElementById('fcModTag').textContent = 'Module ' + c.mod + ' • ' + c.slide;
+    document.getElementById('fcCounter').textContent = (fcIdx + 1) + ' / ' + fcDeck.length;
+    document.getElementById('fcTerm').textContent = c.term;
+    document.getElementById('fcDefEn').textContent = c.def_en;
+    document.getElementById('fcDefAr').textContent = c.def_ar;
+    document.getElementById('fcBack').hidden = !fcFlip;
+    document.getElementById('fcHint').style.display = fcFlip ? 'none' : 'block';
+  }
+  document.getElementById('fcCard').addEventListener('click', () => { fcFlip = !fcFlip; renderFC(); });
+  document.getElementById('fcPrev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; fcFlip = false; renderFC(); });
+  document.getElementById('fcNext').addEventListener('click', () => { fcIdx = (fcIdx + 1) % fcDeck.length; fcFlip = false; renderFC(); });
+  document.getElementById('fcShuffle').addEventListener('click', () => {
+    for (let i = fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]]; }
+    fcIdx = 0; fcFlip = false; renderFC();
+  });
+  /* Real-World Examples Modal for Every Study Term */
+  const TERM_EXAMPLES = {"ch5-s1-r1": {"slide": "Slides 1–2", "title": "Hacking (Definition 1 — Malicious Intrusion)", "en": "Someone guesses or steals a classmate's Instagram or university email password, logs into their private account without permission, and reads their personal messages or posts embarrassing content.", "ar": "شخص يسرق أو يخمّن كلمة مرور حساب بريد إلكتروني أو حساب إنستغرام لشخص آخر، ويدخل مساحته الشخصية بدون إذن لقراءة رسائله الخاصة أو نشر محتوى مسيء.", "tip_en": "Focus on the keywords: intruding into someone's personal information space for malicious, unwanted purposes.", "tip_ar": "اربط التعريف الأول بكلمة التطفل على المساحة الشخصية (personal information space) لأغراض خبيثة."}, "ch5-s1-r2": {"slide": "Slides 1–2", "title": "Hacking (Definition 2 — Exploiting Security Flaws)", "en": "An attacker discovers an unpatched login bug on an online store's server and exploits that flaw to bypass authentication and enter the company's secured customer database.", "ar": "مهاجم يكتشف ثغرة برمجية غير مُحدّثة في صفحة تسجيل الدخول لمتجر إلكتروني، فيستغلها لتجاوز الحماية والدخول إلى قاعدة بيانات العملاء المؤمّنة.", "tip_en": "Focus on the keywords: exploiting security flaws to obtain critical information and gain access to secured networks.", "tip_ar": "التعريف الثاني يركز على استغلال الثغرات الأمنية (exploiting security flaws) للوصول إلى شبكات مؤمّنة."}, "ch5-s1-r3": {"slide": "Slides 1–2", "title": "Ethical Hacking (Authorization Rule)", "en": "A bank signs a formal written contract with a cybersecurity specialist to test its mobile banking app for weaknesses. By contrast, a student who breaks into the university portal without written permission—even just to warn IT—is NOT an ethical hacker.", "ar": "بنك يوقّع عقداً وإذناً رسمياً مع خبير أمن سيبراني لاختبار تطبيق البنك واكتشاف الثغرات قبل المجرمين. أما طالب يخترق بوابة الجامعة بدون إذن رسمي بحجة تنبيه الإدارة، فهذا ليس اختراقاً أخلاقياً أبداً.", "tip_en": "Exam Trap: Good intentions NEVER make unauthorized hacking ethical. Prior permission is mandatory.", "tip_ar": "فخ امتحان شهير: النية الحسنة لا تجعل الاختراق أخلاقياً أبداً؛ الإذن المسبق شرط أساسي."}, "ch5-s2-r1": {"slide": "Slides 3–4", "title": "1980s — Early Hacking Era", "en": "In 1983, a group of teenagers in Milwaukee called the '414s' (named after their phone area code) broke into dozens of high-profile computers including a cancer center and a nuclear lab, prompting the first major media attention and hacker publications like 2600 Magazine.", "ar": "في عام 1983 قامت مجموعة شباب تُعرف باسم 414s (نسبة لكود منطقتهم الهاتفية) باختراق عشرات الحواسيب الكبرى، وهو ما لفت الأنظار عالمياً لمفهوم الفضاء السيبراني (Cyberspace) وظهور مجلة 2600 الشهيرة.", "tip_en": "Remember 1980s = 'Cyberspace' coined, 414 group arrested, 2600 magazine published.", "tip_ar": "احفظ الثمانينات: مصطلح Cyberspace + اعتقال مجموعة 414 + مجلة 2600."}, "ch5-s2-r2": {"slide": "Slides 3–4", "title": "1990s — Crackdown & Kevin Mitnick", "en": "During the 1990s, as businesses moved onto corporate networks and Windows NT servers, law enforcement launched nationwide crackdowns and famously arrested Kevin Mitnick in 1995 after years of high-profile phone and corporate network intrusions.", "ar": "في التسعينات ومع انتشار شبكات الشركات وخوادم Windows NT، شنت السلطات حملة ملاحقة وطنية للهاكرز وكان أبرزها اعتقال كيفن ميتنيك عام 1995 بعد اختراقات واسعة لشبكات شركات الاتصالات.", "tip_en": "Remember 1990s = National Crackdown, Kevin Mitnick arrested, Microsoft NT OS pierced.", "tip_ar": "احفظ التسعينات: الحملة الوطنية + اعتقال Kevin Mitnick + اختراق Windows NT."}, "ch5-s2-r3": {"slide": "Slides 3–4", "title": "2001 — Major Denial-of-Service (DoS) Attack", "en": "Massive waves of fake traffic flooded major websites like Amazon, eBay, Yahoo!, and CNN.com simultaneously, taking them offline for hours so millions of regular shoppers and readers couldn't load the pages.", "ar": "موجات هائلة من الطلبات الوهمية أغرقت مواقع عالمية كبرى مثل Amazon وeBay وYahoo وCNN.com في وقت واحد، فتوقفت عن العمل لساعات ولم يتمكن ملايين المستخدمين العاديين من فتحها.", "tip_en": "Link 2001 directly to: Major DoS attack on eBay, Yahoo!, CNN.com, Amazon.", "tip_ar": "اربط عام 2001 مباشرة بـ هجوم DoS الضخم ضد eBay وYahoo وCNN وAmazon."}, "ch5-s2-r4": {"slide": "Slides 3–4", "title": "2007 — Swedish Nordea Bank Hack", "en": "Cybercriminals used phishing emails containing Trojan malware to steal online banking credentials from customers of Sweden's Nordea Bank, quietly draining nearly $1 million across 250 accounts over 3 months.", "ar": "استخدم مهاجمون رسائل احتيالية تحتوي على برمجيات خبيثة لسرقة بيانات الدخول لعملاء بنك Nordea السويدي، وتمكنوا من سحب قرابة مليون دولار تدريجياً من 250 حساباً خلال 3 أشهر.", "tip_en": "Memorize the exact figures: 2007 • Nordea Bank (Sweden) • ~$1 Million • 3 months • 250 accounts.", "tip_ar": "احفظ الأرقام بدقة للامتحان: 2007 • بنك Nordea السويدي • مليون دولار • 3 أشهر • 250 حساباً."}, "ch5-s3-r1": {"slide": "Slide 5", "title": "Ian Murphy & Kevin Mitnick", "en": "Ian Murphy ('Captain Zap') broke into AT&T computers in 1981 to change billing clocks so people got cheap night rates during the day. Kevin Mitnick famously used social engineering—calling employees and pretending to be IT support—to get passwords.", "ar": "إيان مورفي اخترق حواسيب شركة AT&T لتغيير ساعات الفوترة ليحصل الناس على أسعار مكالمات ليلية رخيصة نهاراً، بينما اشتهر كيفن ميتنيك بخداع الموظفين هاتفياً (الهندسة الاجتماعية) للحصول على كلمات المرور.", "tip_en": "Both appear on Slide 5's 'Famous Hackers in History' list—recognize their names in MCQs.", "tip_ar": "تذكّر الاسمين ضمن قائمة أشهر الهاكرز في التاريخ (Slide 5) لأسئلة الاختيار من متعدد."}, "ch5-s3-r2": {"slide": "Slide 5", "title": "Johan Helsingius & Mark Abene", "en": "Johan Helsingius ran 'anon.penet.fi', one of the Internet's first anonymous email remailers, while Mark Abene ('Phiber Optik') was a skilled teenager who explored telecom networks and became a symbol of early hacker culture.", "ar": "يوهان هيلسينجيوس أدار أول خدمة شهيرة لإرسال البريد الإلكتروني المجهول على الإنترنت، بينما اشتهر مارك أبين باستكشاف شبكات الاتصالات في سن مبكرة وأصبح من أبرز وجوه ثقافة الهاكرز.", "tip_en": "Recognize Johan Helsingius and Mark Abene as part of the 6 names on Slide 5.", "tip_ar": "تعرّف على الاسمين ضمن الأسماء الستة المذكورة في شريحة أشهر الهاكرز."}, "ch5-s3-r3": {"slide": "Slide 5", "title": "Linus Torvalds & Robert Morris", "en": "Linus Torvalds created the Linux operating system kernel in 1991—representing the positive, builder meaning of 'hacker'. Robert Morris wrote the 1988 Morris Worm, which accidentally spread across ~10% of the early Internet.", "ar": "لينوس تورفالدز ابتكر نواة نظام لينكس (Linux) — وهو يمثل المعنى الإيجابي الأصلي لكلمة هاكر (المبرمج العبقري). أما روبرت موريس فكتب دودة الإنترنت الشهيرة Morris Worm عام 1988 التي عطلت نحو 10% من الإنترنت آنذاك.", "tip_en": "Notice Linus Torvalds is included because 'hacker' originally meant a brilliant systems programmer.", "tip_ar": "لاحظ وجود لينوس تورفالدز لأن مصطلح هاكر تاريخياً شمل المبرمجين المبدعين وليس المخربين فقط."}, "ch5-s4-r1": {"slide": "Slide 6", "title": "Skill 1: Learn How to Program", "en": "When a security tester audits a login form, knowing Python or C lets them read the source code, spot where user input isn't checked properly, and write a small test script to verify whether a vulnerability is real.", "ar": "عندما يفحص مختبر الأمن السيبراني صفحة تسجيل دخول، فإن إتقانه للبرمجة (مثل Python أو C) يمكّنه من قراءة الكود واكتشاف نقاط الضعف وكتابة سكريبت صغير للتأكد من وجود الثغرة.", "tip_en": "Slide 6 calls programming the 'fundamental hacking skill'—without it you cannot do hacking.", "tip_ar": "الشريحة 6 تصف البرمجة بأنها المهارة الأساسية الأولى (fundamental hacking skill)."}, "ch5-s4-r2": {"slide": "Slide 6", "title": "Skill 2: Open-Source Unix (Linux / BSD-Unix)", "en": "Most web servers and cybersecurity toolkits (like Kali Linux) run on Linux. Installing Linux lets a beginner inspect system files, network sockets, and open-source code directly instead of being locked behind a closed OS.", "ar": "معظم خوادم الإنترنت وأدوات الأمن السيبراني (مثل Kali Linux) تعمل على نظام لينكس؛ لذلك تثبيت لينكس يتيح للمبتدئ فهم كيفية عمل الشبكات والنظام من الداخل بحرية.", "tip_en": "Exam keyword: 'Single most important step for a newbie' = installing & running Linux or BSD-Unix.", "tip_ar": "عبارة امتحان مهمة: أهم خطوة للمبتدئ (single most important step for a newbie) هي تثبيت Linux أو BSD-Unix."}, "ch5-s4-r3": {"slide": "Slide 6", "title": "Skill 3: World Wide Web & HTML", "en": "Before testing a website for security bugs, you need to know how browsers request pages, how HTML forms send usernames and passwords, and how hidden fields or scripts work inside a webpage.", "ar": "قبل اختبار أمان أي موقع ويب، يجب أن تفهم كيف يعمل المتصفح وكيف تُرسل نماذج HTML البيانات (مثل اسم المستخدم وكلمة المرور) إلى الخادم.", "tip_en": "Remember all 3 Basic Hacking Skills together: 1) Programming, 2) Linux/BSD-Unix, 3) Web & HTML.", "tip_ar": "احفظ المهارات الثلاث معاً: البرمجة، أنظمة Linux/BSD، والويب وHTML."}, "ch5-s5-r1": {"slide": "Slide 7", "title": "Premeasure: Hiding Real Identity", "en": "Just as a burglar wears a mask and gloves before entering a store so security cameras can't identify them, an attacker avoids using their personal home Wi-Fi or real name before probing a target network.", "ar": "تماماً مثل اللص الذي يرتدي قناعاً وقفازات قبل دخول متجر حتى لا تتعرف عليه الكاميرات، يتجنب المهاجم استخدام اتصاله الشخصي المباشر أو هويته الحقيقية قبل بدء الهجوم.", "tip_en": "First premeasure in Slide 7: ensure the victim cannot discover the attacker's real identity.", "tip_ar": "أول احتياط يأخذه المهاجم هو منع الضحية من الوصول لهويته الحقيقية."}, "ch5-s5-r2": {"slide": "Slide 7", "title": "IP Masking / Anonymous Proxy Server Limits", "en": "An attacker routes traffic through a public proxy server so a small shop's website logs only the proxy's IP. However, if the FBI subpoenas the proxy provider's connection records, investigators can still trace the traffic back to the attacker's real home IP.", "ar": "يمرر المهاجم اتصاله عبر خادم بروكسي فيظهر للموقع الصغير عنوان البروكسي فقط. لكن إذا تدخلت جهة أمنية مثل FBI وطلبت سجلات مزود البروكسي، يمكنها تتبع الاتصال والوصول للـ IP الحقيقي للمهاجم.", "tip_en": "True/False Trap: Proxies do NOT guarantee immunity from FBI/CIA—they only fool non-technical victims.", "tip_ar": "فخ صح/خطأ: البروكسي لا يضمن أبداً الاختفاء عن الجهات الأمنية مثل FBI/CIA بل يخدع المستخدم العادي فقط."}, "ch5-s5-r3": {"slide": "Slide 7", "title": "Variable IP (Dynamic / Dial-up Connection)", "en": "Every time a user disconnects and reconnects on an old dial-up modem (or resets a mobile data connection), the ISP assigns a different IP address—like switching rental cars every day to make casual tracking harder.", "ar": "في كل مرة ينقطع فيها الاتصال الهاتفي القديم (Dial-up) أو يعاد تشغيل بيانات الهاتف، يمنح مزود الخدمة عنوان IP جديداً — مثل شخص يبدل سيارة الإيجار كل يوم ليصعّب تتبعه البسيط.", "tip_en": "Variable/dynamic IP makes basic tracking harder than a static IP, though ISP logs still exist.", "tip_ar": "تغيّر عنوان الـ IP يصعّب التتبع السطحي مقارنة بالعنوان الثابت."}, "ch5-s5-r4": {"slide": "Slide 7", "title": "Clearing Log Files & Using a Firewall", "en": "After accessing a server, an intruder erases the server's login history (like wiping security camera footage) so admins don't see when they entered, and keeps a firewall active on their own machine to block counter-probes.", "ar": "بعد دخول السيرفر، يمسح المخترق ملفات السجلات (مثل مسح تسجيلات كاميرات المراقبة) حتى لا يكتشف المدير وقت الدخول، ويستخدم جدار حماية على جهازه لمنع أي هجوم مضاد.", "tip_en": "Log files = audit trail of connections & actions. Clearing them leaves no obvious traces.", "tip_ar": "ملفات السجلات (Log Files) هي سجل الأدلة؛ مسحها يهدف لمحو أي أثر."}, "ch5-s6-r1": {"slide": "Slide 8", "title": "IP Address — Unique Network Identity", "en": "On a university Wi-Fi network with 500 laptops, each laptop receives its own unique IP address—just like every apartment in a huge building has a unique apartment number so deliveries reach the right door.", "ar": "في شبكة واي فاي جامعية عليها 500 جهاز، يحصل كل جهاز على عنوان IP فريد خاص به — تماماً مثل رقم الشقة الفريد في عمارة كبيرة حتى تصل الطرود للشقة الصحيحة دون خطأ.", "tip_en": "Key phrase: 'Unique identity on that network'.", "tip_ar": "العبارة المفتاحية: هوية فريدة على الشبكة (unique identity on that network)."}, "ch5-s6-r2": {"slide": "Slide 8", "title": "32-bit IP Address Format (4 × 8 bits)", "en": "An IPv4 address like 203.94.35.12 has four numbers separated by dots. Each number represents 8 bits (ranging from 0 to 255), giving 4 × 8 = 32 bits total.", "ar": "عنوان مثل 203.94.35.12 يتكون من 4 أرقام تفصلها نقاط؛ كل رقم يمثل 8 بت (من 0 إلى 255)، ليكون المجموع 4 × 8 = 32 بت بالضبط.", "tip_en": "Memorize: 32-bit total = 4 fields × 8 bits each (Example: 203.94.35.12).", "tip_ar": "احفظ الرقمين للامتحان: 32-bit مقسمة إلى 4 حقول × 8 بت لكل حقل."}, "ch5-s6-r3": {"slide": "Slide 8", "title": "Data Addressed From/To the IP", "en": "When you open a webpage, every request packet carries your IP as the 'From' address and the web server's IP as the 'To' address—just like a postal envelope needs both a sender and recipient address so the reply comes back to you.", "ar": "عندما تفتح موقعاً على الإنترنت، تحمل كل حزمة بيانات عنوان IP جهازك كـ (مُرسل) وعنوان السيرفر كـ (مُستقبل) — مثل ظرف البريد الذي يحمل عنوان المرسل والمرسل إليه لتصل الإجابة إلى جهازك.", "tip_en": "All network traffic sent or received is routed using these source and destination IP addresses.", "tip_ar": "كل البيانات المرسلة والمستقبلة تُوجَّه عبر عناوين IP المرسل والمستقبل."}, "ch5-s6-r4": {"slide": "Slide 8", "title": "Attacker's First Step — Finding Target IP", "en": "Before a penetration tester (or attacker) can scan ports or test a company's web server, they first look up the server's public IP address—because without knowing the target's address, you don't know where to send packets.", "ar": "قبل أن يبدأ مختبر الاختراق أو المهاجم فحص منافذ سيرفر شركة ما، يجب أولاً معرفة عنوان IP العام للسيرفر؛ فبدون معرفة العنوان لا يمكن توجيه أي اتصال أو فحص نحوه.", "tip_en": "Real Exam MCQ: Attackers seek the IP first because every device is uniquely identified and targeted through it.", "tip_ar": "سؤال امتحان فعلي! أول خطوة هي معرفة الـ IP لأن كل جهاز يُحدد ويُستهدف من خلاله."}, "ch5-s7-r1": {"slide": "Slides 9–10", "title": "4 Methods to Find a Remote IP Address", "en": "An investigator can discover a sender's IP by inspecting the hidden 'Received:' lines inside an email's full header, checking server logs when someone visits their website, or during a direct peer-to-peer chat/IRC file transfer.", "ar": "يمكن معرفة عنوان IP شخص عن بُعد بفتح الترويسة الكاملة (Email Header) لرسالة بريد إلكتروني، أو فحص سجل زوار موقعك الإلكتروني، أو عبر نقل ملف مباشر في برامج المحادثة أو IRC.", "tip_en": "Memorize all 4 methods: 1) Instant Messaging, 2) IRC, 3) Your Website, 4) Email Headers.", "tip_ar": "احفظ الطرق الأربع بالترتيب: المحادثة الفورية، IRC، الموقع الإلكتروني، وترويسة البريد."}, "ch5-s7-r2": {"slide": "Slides 9–10", "title": "Indirect vs. Direct Connection in Instant Messaging", "en": "Sending text messages in a chat app is like passing notes through a teacher (the Chat Server)—your friend's IP stays hidden. Starting a direct peer-to-peer file transfer or direct call connects both devices directly, exposing each other's IP.", "ar": "إرسال رسالة نصية في برنامج محادثة يشبه تمرير ورقة عبر وسيط (خادم الدردشة) فلا يظهر عنوان صديقك، أما إرسال ملف مباشرة أو بدء مكالمة مباشرة فينشئ اتصالاً مباشراً بين الجهازين يكشف عنوان الـ IP.", "tip_en": "Normal IM = Indirect (via Chat Server). File transfer / Call = Direct connection.", "tip_ar": "المحادثة العادية غير مباشرة عبر السيرفر؛ إرسال الملف أو المكالمة يجعلها مباشرة."}, "ch5-s7-r3": {"slide": "Slides 9–10", "title": "Command: netstat -n", "en": "While transferring a large file directly to a contact, opening Windows Command Prompt and typing 'netstat -n' prints a live table of active numeric IP addresses and ports currently connected to your computer.", "ar": "أثناء إرسال ملف مباشر لشخص ما، إذا فتحت موجه الأوامر (CMD) وكتبت الأمر netstat -n سيظهر لك جدول فوري بكل عناوين IP الرقمية والمنافذ المتصلة بجهازك في تلك اللحظة.", "tip_en": "Word Bank favorite: 'netstat -n' displays active numeric network connections and remote IPs.", "tip_ar": "مصطلح مهم في بنك الكلمات: الأمر netstat -n يعرض الاتصالات النشطة وعناوين IP الرقمية."}, "ch5-s8-r1": {"slide": "Slide 11", "title": "Website IP Logging (Java / JavaScript)", "en": "When you click a link to a personal blog or custom tracking page, a small script on the site automatically records your visitor IP address, browser type, and visit time in the site owner's analytics log.", "ar": "عندما تضغط على رابط مدونة أو صفحة ويب، يمكن لكود JavaScript أو Java صغير في الصفحة أن يسجل فوراً عنوان IP جهازك ووقت زيارتك في سجل صاحب الموقع.", "tip_en": "Slide 11 mentions Java applets and JavaScript as ways a website logs visitors' IPs.", "tip_ar": "الشريحة 11 تذكر أن المواقع تسجل IP الزوار عبر Java applets أو JavaScript."}, "ch5-s8-r2": {"slide": "Slide 11", "title": "Countermeasure 1 — Proxy Server", "en": "Instead of visiting a website directly from your home IP (203.94.35.12), your browser sends the request to a Proxy Server (185.12.99.4), which fetches the page for you—so the website only records the proxy's address.", "ar": "بدلاً من زيارة الموقع مباشرة بعنوانك الحقيقي (203.94.35.12)، يرسل متصفحك الطلب إلى خادم بروكسي (185.12.99.4) فيجلب الصفحة لك؛ وبذلك لا يرى الموقع إلا عنوان البروكسي.", "tip_en": "Proxy Server acts as a middleman that masks your real IP from visited websites.", "tip_ar": "البروكسي يعمل كوسيط يحجب عنوانك الحقيقي عن المواقع التي تزورها."}, "ch5-s8-r3": {"slide": "Slide 11", "title": "Countermeasure 2 — Anonymous Proxy Services", "en": "A privacy-conscious user who doesn't want to configure network settings manually visits a web-based anonymous surfing portal (like www.anonymizer.com cited in the lecture), types the destination URL there, and browses without exposing their IP.", "ar": "مستخدم يريد تصفح موقع بحماية سريعة دون تعديل إعدادات جهازه، فيفتح خدمة تصفح مجهول مجانية (مثل www.anonymizer.com المذكور في المحاضرة) ويدخل رابط الموقع من داخلها لإخفاء هويته.", "tip_en": "Remember the exact slide example: www.anonymizer.com.", "tip_ar": "احفظ مثال الشريحة النصي: www.anonymizer.com."}, "ch5-s9-r1": {"slide": "Slides 12–13", "title": "Stage 1: Identify the Target System", "en": "An attacker decides to target a company's online store and starts by finding its domain name and public IP address (e.g., 203.94.35.12) so they know the exact server they are focusing on.", "ar": "يحدد المهاجم النظام الذي سيستهدفه — مثل متجر إلكتروني معين — ويبدأ بمعرفة اسم النطاق وعنوان IP العام للخادم (مثل 203.94.35.12).", "tip_en": "Stage 1 is always identifying who/what the target system is.", "tip_ar": "المرحلة الأولى دائماً هي تحديد النظام المستهدف."}, "ch5-s9-r2": {"slide": "Slides 12–13", "title": "Stage 2: Gathering Information (Reconnaissance)", "en": "Before touching any lock, a burglar watches the store's opening hours and alarm brand. Similarly, an attacker collects details on the target's operating system, web server version, and open ports.", "ar": "قبل لمس أي قفل، يراقب اللص مواعيد المتجر ونوع جهاز الإنذار. وبالمثل يجمع المهاجم معلومات عن نظام تشغيل الخادم وإصدار البرامج والمنافذ المفتوحة عليه.", "tip_en": "Stage 2 = Gathering information (Reconnaissance) about the target's setup and services.", "tip_ar": "المرحلة الثانية هي جمع المعلومات الاستطلاعية عن النظام المستهدف."}, "ch5-s9-r3": {"slide": "Slides 12–13", "title": "Stage 3: Finding a Possible Loophole (Vulnerability)", "en": "From the gathered info, the attacker notices the server is running an outdated version of web software known to have a password-bypass bug—that specific weakness is the loophole.", "ar": "من المعلومات التي جمعها، يكتشف المهاجم أن السيرفر يعمل بإصدار قديم من برنامج ويب يحتوي على ثغرة أمنية معروفة غير مُعالَجة — هذه النقطة هي الثغرة (Loophole).", "tip_en": "Stage 3 = Discovering the weakness/loophole (NOT exploiting it yet!).", "tip_ar": "المرحلة الثالثة هي اكتشاف الثغرة فقط (قبل استغلالها)."}, "ch5-s9-r4": {"slide": "Slides 12–13", "title": "Stage 4: Exploiting the Loophole", "en": "Now the attacker runs a tailored exploit script against that outdated web server to actually break in and gain unauthorized administrator access.", "ar": "الآن يشغّل المهاجم كود الاستغلال (Exploit Code) ضد تلك الثغرة ليخترق الخادم فعلياً ويحصل على صلاحيات وصول غير مصرح بها.", "tip_en": "Stage 4 = Active exploitation using exploit code to break into the system.", "tip_ar": "المرحلة الرابعة هي التنفيذ الفعلي واستغلال الثغرة عبر Exploit Code."}, "ch5-s9-r5": {"slide": "Slides 12–13", "title": "Stage 5: Removing All Traces from Log Files", "en": "After copying the target data, the attacker opens the server's security and access log files and deletes the entries showing their IP address and login timestamps so IT administrators won't notice the breach.", "ar": "بعد نسخ البيانات، يفتح المهاجم ملفات سجلات النظام (Log Files) ويحذف السطور التي تسجل وقت دخوله وعنوانه حتى لا يكتشف مسؤولو النظام حدوث الاختراق.", "tip_en": "Real Exam MCQ: Deleting log files = Stage 5 (attempting to avoid detection after compromise).", "tip_ar": "سؤال امتحان فعلي! حذف ملفات السجلات هو المرحلة الخامسة لتجنب الاكتشاف بعد الاختراق."}, "ch5-s10-r1": {"slide": "Slide 14", "title": "Denial of Services (DoS) Attacks", "en": "On the day university exam results are released, an attacker floods the university portal with millions of fake page requests per second until the server freezes and real students can't view their grades.", "ar": "يوم إعلان نتائج الجامعة، يغرق مهاجم موقع النتائج بملايين الطلبات الوهمية في الثانية حتى يتوقف الخادم تماماً ولا يستطيع الطلاب الحقيقيون فتح نتائجهم.", "tip_en": "DoS = blocking legitimate users by exhausting server memory/resources.", "tip_ar": "هجوم DoS يهدف لتعطيل الخدمة عن المستخدمين الحقيقيين بإغراق الموارد."}, "ch5-s10-r2": {"slide": "Slide 14", "title": "Sniffing & Key Logging", "en": "Sniffing: Someone on an unsecured café Wi-Fi intercepts unencrypted traffic to read what others send. Key Logging: Hidden software on a shared library PC records every keystroke a user types, capturing their banking password.", "ar": "التنصت (Sniffing): شخص على شبكة واي فاي مقهى غير مشفرة يلتقط البيانات المرسلة. تسجيل المفاتيح (Key Logging): برنامج خفي على جهاز مشترك يسجل كل حرف يضغطه المستخدم لسرقة كلمة مروره.", "tip_en": "Sniffing captures network traffic; Key Logging records keyboard keystrokes.", "tip_ar": "فرّق بينهما: Sniffing يتنصت على الشبكة، وKey Logging يسجل ضغطات لوحة المفاتيح."}, "ch5-s10-r3": {"slide": "Slide 14", "title": "Trojan Attacks", "en": "A user downloads what looks like a 'Free Video Editor' from a shady website. It appears harmless, but secretly installs a backdoor allowing a remote attacker to browse their files and turn on their webcam.", "ar": "مستخدم يحمّل برنامجاً يبدو كـ 'محرر فيديو مجاني' من موقع غير موثوق، لكنه يثبت في الخفاء باباً خلفياً يسمح لمهاجم بالتحكم الكامل في الجهاز عن بُعد.", "tip_en": "Named after the Greek Trojan Horse: disguised as useful software to sneak inside.", "tip_ar": "سُمي بحصان طروادة لأنه يتنكر في شكل برنامج مفيد ليتسلل داخل الجهاز."}, "ch5-s10-r4": {"slide": "Slide 14", "title": "IP Spoofing", "en": "An attacker sends network packets with a forged 'From' IP address matching a company's trusted internal admin workstation—like putting a bank's return address on a fake letter so the recipient trusts and opens it.", "ar": "يرسل المهاجم حزم بيانات بعنوان مرسل مزوّر يطابق عنوان IP جهاز المدير الموثوق داخل الشركة — مثل كتابة عنوان بنك على ظرف رسالة مزيفة لخداع المستلم وجعله يثق بها.", "tip_en": "IP Spoofing = faking/forging the source IP address to impersonate a trusted machine.", "tip_ar": "IP Spoofing يعني انتحال وتزوير عنوان IP المرسل ليبدو موثوقاً."}, "ch5-s10-r5": {"slide": "Slide 14", "title": "Buffer Overflows", "en": "Imagine a form box designed to hold only a 10-character username, but the program never checks the length. An attacker pastes 5,000 characters—overflowing into adjacent memory—to crash the app or force it to run malicious instructions.", "ar": "تخيّل خانة برمجية مخصصة لاستيعاب 10 أحرف فقط دون فحص الطول، فيُدخل المهاجم 5000 حرف فتفيض البيانات إلى الذاكرة المجاورة وتسبب انهيار البرنامج أو تنفيذ كود خبيث.", "tip_en": "Buffer Overflow = pouring more data into a memory buffer than it can hold.", "tip_ar": "تجاوز الذاكرة المؤقتة (Buffer Overflow) = إدخال بيانات أكبر من السعة المخصصة في الذاكرة."}, "ch5-s11-r1": {"slide": "Slide 15", "title": "Goal of a DoS Attack", "en": "An e-commerce competitor launches a DoS attack on a rival shop's website on Black Friday. No customer passwords are stolen, yet the shop loses sales because real shoppers only see 'Service Unavailable'.", "ar": "منافس غير شريف يشن هجوم DoS على موقع متجر إلكتروني يوم التخفيضات الكبرى؛ لا تُسرق أي بيانات عملاء، لكن المتجر يتعطل ويخسر المبيعات لأن الزبائن الشرعيين لا يستطيعون الدخول.", "tip_en": "DoS targets Availability (denying legitimate users), NOT stealing files.", "tip_ar": "هجوم DoS يستهدف إتاحة الخدمة (منع المستخدمين الشرعيين) وليس سرقة الملفات."}, "ch5-s11-r2": {"slide": "Slide 15", "title": "How a DoS Attack Works (Resource Exhaustion)", "en": "Like 500 prank callers calling a small clinic's phone line non-stop and never hanging up, a DoS flood fills up the server's RAM and connection slots so genuine requests get stuck waiting and time out.", "ar": "مثل 500 متصل وهمي يتصلون بخط عيادة صغير دون توقف ولا يغلقون الخط؛ فتمتلئ ذاكرة السيرفر وموارده تماماً ويعجز عن الرد على الطلبات الحقيقية.", "tip_en": "Key phrase from Slide 15: 'clogs up so much memory on the target system that it cannot serve legitimate users'.", "tip_ar": "العبارة المحورية: إغراق ذاكرة وموارد النظام (clogs up memory) حتى يعجز عن خدمة المستخدمين الشرعيين."}, "ch5-s12-r1": {"slide": "Slide 16", "title": "TCP/IP Maximum Packet Size (65,536 bytes)", "en": "Just as a highway tunnel has a strict height limit of 4.5 meters for trucks, the TCP/IP networking standard sets a strict maximum packet size of 65,536 bytes (~64 KB) for data packets.", "ar": "تماماً مثل نفق سيارات له حد أقصى صارم للارتفاع لا يجوز للشاحنات تجاوزه، يحدد بروتوكول TCP/IP حداً أقصى صارماً لحجم حزمة البيانات وهو 65,536 بايت.", "tip_en": "Must-memorize exam number: 65,536 bytes!", "tip_ar": "رقم أساسي للحفظ في الامتحان: 65,536 بايت!"}, "ch5-s12-r2": {"slide": "Slide 16", "title": "Ping of Death Mechanism", "en": "An attacker splits a huge ping message (larger than 65,536 bytes) into smaller fragments and sends them across the network. When the victim's computer reassembles the fragments, the total size exceeds the 65,536-byte limit and overflows its memory buffer.", "ar": "يرسل المهاجم حزمة Ping ضخمة تتجاوز 65,536 بايت مُقسّمة إلى أجزاء؛ وعندما يعيد جهاز الضحية تجميعها يتجاوز الحجم الحد المسموح في TCP/IP مما يُحدث خللاً فورياً في النظام.", "tip_en": "Oversized packet (> 65,536 bytes) sent to target = Ping of Death Attack.", "tip_ar": "إرسال حزمة تتجاوز 65,536 بايت = هجوم Ping of Death."}, "ch5-s12-r3": {"slide": "Slide 16", "title": "Impact of Ping of Death (Crash / Reboot / Hang)", "en": "The moment an unpatched legacy server finishes reassembling that oversized packet, its operating system hits a fatal memory error—displaying a blue screen, freezing completely (hang), or instantly rebooting.", "ar": "بمجرد أن يستلم خادم غير محمي تلك الحزمة الزائدة ويعيد تجميعها، يصاب نظام التشغيل بخطأ قاتل فيتوقف فوراً (Crash) أو يتجمد (Hang) أو يعيد التشغيل (Reboot).", "tip_en": "Remember the 3 exact outcomes from Slide 16: crashes, reboots, or hangs.", "tip_ar": "احفظ النتائج الثلاث من الشريحة 16: ينهار (crashes)، يعيد التشغيل (reboots)، أو يتجمد (hangs)."}, "ch5-s12-r4": {"slide": "Slide 16", "title": "Slide Example (65,540-byte Packet)", "en": "If an exam question describes an attacker sending a 65,540-byte packet to a company server, notice that 65,540 > 65,536 by just 4 bytes—that tiny excess is enough to trigger a Ping of Death.", "ar": "إذا ذكر سؤال الامتحان إرسال حزمة حجمها 65,540 بايت إلى خادم شركة، لاحظ أنها تتجاوز الحد 65,536 بـ 4 بايت فقط — وهذه الزيادة البسيطة كافية لإحداث هجوم Ping of Death.", "tip_en": "Any packet size > 65,536 bytes (like 65,540 bytes) is a direct clue for Ping of Death.", "tip_ar": "أي رقم أكبر من 65,536 بايت (مثل 65,540 بايت) هو إشارة مباشرة لـ Ping of Death."}, "ch5-s13-r1": {"slide": "Slide 17", "title": "Trojan as a RAT (Remote Administration Tool)", "en": "IT helpdesks legitimately use remote-desktop tools to fix your PC from another office. A Trojan works the same way as a RAT (Remote Administration Tool), except it runs secretly without your consent to hand control to an attacker.", "ar": "يستخدم الدعم الفني أدوات التحكم عن بُعد لإصلاح جهازك بإذنك؛ وحصان طروادة يعمل بنفس الفكرة كأداة إدارة عن بُعد (RAT)، لكنه يعمل في الخفاء دون علمك لمنح المهاجم السيطرة.", "tip_en": "Memorize acronym: RAT = Remote Administration Tool.", "tip_ar": "احفظ الاختصار: RAT = Remote Administration Tool (أداة إدارة عن بُعد)."}, "ch5-s13-r2": {"slide": "Slide 17", "title": "Trojan Step 1 — Disguised Server Part Installed", "en": "A student downloads a pirated 'Free Exam Helper.exe' from an unknown forum. When double-clicked, it quietly installs the Trojan's Server Part inside the student's Windows system folder.", "ar": "طالب يحمّل ملفاً مقرصناً من موقع غير موثوق؛ وبمجرد تشغيله يُثبّت في الخفاء الجزء الخادم (Server Part) من حصان طروادة داخل جهاز الطالب.", "tip_en": "Critical Exam Trap: The SERVER Part is installed on the VICTIM's computer!", "tip_ar": "فخ امتحان مهم جداً: الجزء الخادم (Server Part) يُثبّت على جهاز الضحية وليس المهاجم!"}, "ch5-s13-r3": {"slide": "Slide 17", "title": "Trojan Step 2 — Listening on a Predefined Port", "en": "Once installed, the hidden Server Part secretly opens an unusual network port (such as port 31337) and waits quietly in the background—like someone inside a house unlocking a hidden back window at night.", "ar": "بعد التثبيت، يفتح الجزء الخادم منفذاً شبكياً محدداً مسبقاً (مثل المنفذ 31337) وينتظر اتصال المهاجم في الخفاء — مثل شخص فتح نافذة خلفية سرية داخل المنزل بانتظار دخول شريكه.", "tip_en": "The Server Part listens on a predefined port waiting for the attacker's connection.", "tip_ar": "الجزء الخادم يستمع على منفذ محدد (predefined port) بانتظار اتصال المهاجم."}, "ch5-s13-r4": {"slide": "Slide 17", "title": "Trojan Step 3 — Attacker Connects with Client Part", "en": "From another city, the attacker opens the Trojan's Client Part software, enters the victim's IP address and that predefined port number, and immediately connects through the hidden opening.", "ar": "من مدينة أخرى، يفتح المهاجم الجزء العميل (Client Part) على جهازه، ويدخل عنوان IP الضحية ورقم المنفذ المفتوح، فيتصل بجهاز الضحية فوراً عبر ذلك المنفذ.", "tip_en": "Victim = Server Part • Attacker = Client Part. Never mix them up!", "tip_ar": "تذكّر القاعدة الذهبية: الضحية عليه Server Part، والمهاجم يستخدم Client Part."}, "ch5-s13-r5": {"slide": "Slide 17", "title": "Trojan Step 4 — Complete Remote Control", "en": "Now whenever the student's laptop is online, the attacker can copy private documents, view the screen, install more malware, or slow down the computer—all remotely without the student realizing.", "ar": "الآن كلما اتصل جهاز الطالب بالإنترنت، يستطيع المهاجم نسخ الملفات، ومشاهدة الشاشة، وتثبيت برامج أخرى، مما يجعل الجهاز بطيئاً وتحت سيطرة كاملة عن بُعد.", "tip_en": "Matches the real exam Word Bank question: slow PC after free game + secret remote access = Trojan.", "tip_ar": "يطابق سؤال الامتحان الفعلي: بطء الجهاز بعد لعبة مجانية + تحكم سري عن بُعد = Trojan."}, "ch5-s14-r1": {"slide": "Slide 18", "title": "Countermeasure 1 — Regular Port Scanning", "en": "An IT administrator runs a port-scanning tool on office PCs every week to see which network ports are open—just like a security guard walking around a building every night checking that no doors were left unlocked.", "ar": "يقوم مسؤول الشبكة بفحص منافذ أجهزة المكتب أسبوعياً باستخدام أداة فحص منافذ (Port Scan) — تماماً مثل حارس أمن يتفقد أبواب المبنى كل ليلة للتأكد من عدم وجود باب مفتوح.", "tip_en": "Slide 18's first defense against Trojans: Port Scan your own system regularly.", "tip_ar": "أول وسيلة اكتشاف في الشريحة 18: فحص المنافذ بانتظام (Regular Port Scanning)."}, "ch5-s14-r2": {"slide": "Slide 18", "title": "Countermeasure 2 — Spotting Irregular Open Ports", "en": "On a normal laptop, standard ports like 80 (HTTP) or 443 (HTTPS) are expected. If a scan suddenly shows an unrecognized port like 31337 open with no known program using it, that is a strong warning sign of a Trojan.", "ar": "على جهاز عادي، نتوقع وجود منافذ معروفة مثل 80 أو 443. لكن لو أظهر الفحص منفذاً غريباً مثل 31337 مفتوحاً دون وجود برنامج معروف يستخدمه، فهذا إنذار قوي بوجود Trojan.", "tip_en": "Exam clue: 'Irregular open port where no service normally runs' → possible Trojan installed.", "tip_ar": "دليل امتحان مباشر: منفذ مفتوح غير معتاد بدون خدمة معروفة ← احتمال وجود Trojan."}, "ch5-s14-r3": {"slide": "Slide 18", "title": "Countermeasure 3 — Anti-Virus Removal", "en": "After the irregular port reveals a suspicious file, the user runs an updated Anti-Virus full system scan, which identifies the Trojan's Server Part, quarantines it, and deletes it so the port closes.", "ar": "بعد اكتشاف المنفذ الغريب، يشغّل المستخدم فحصاً شاملاً ببرنامج مضاد الفيروسات (Anti-Virus) المُحدّث، فيرصد ملف الـ Trojan ويعزله ويحذفه ليُغلق المنفذ ويعود الجهاز آمناً.", "tip_en": "Two-step defense on Slide 18: Detect via Port Scan → Remove via Anti-Virus software.", "tip_ar": "خطوتا الحماية في الشريحة 18: الاكتشاف عبر Port Scan ← الإزالة عبر Anti-Virus."}};
+  const exModal = document.getElementById('exampleModal');
+  const exTitleEl = document.getElementById('exModalTitle');
+  const exSlideEl = document.getElementById('exModalSlide');
+  const exEnEl = document.getElementById('exModalEn');
+  const exArEl = document.getElementById('exModalAr');
+  const exTipEnEl = document.getElementById('exModalTipEn');
+  const exTipArEl = document.getElementById('exModalTipAr');
+  const exCounterEl = document.getElementById('exModalCounter');
+  const exPrevBtn = document.getElementById('exPrevBtn');
+  const exNextBtn = document.getElementById('exNextBtn');
+  let activeCardExIds = [];
+  let activeExPos = 0;
+
+  function renderActiveExample() {
+    const id = activeCardExIds[activeExPos];
+    const item = TERM_EXAMPLES[id];
+    if (!item) return;
+    exSlideEl.textContent = item.slide;
+    exTitleEl.textContent = item.title;
+    exEnEl.textContent = item.en;
+    exArEl.textContent = item.ar;
+    exTipEnEl.textContent = item.tip_en;
+    exTipArEl.textContent = item.tip_ar;
+    exCounterEl.textContent = (activeExPos + 1) + ' / ' + activeCardExIds.length;
+    exPrevBtn.disabled = activeCardExIds.length <= 1;
+    exNextBtn.disabled = activeCardExIds.length <= 1;
+  }
+
+  function openExampleModal(exId, triggerBtn) {
+    const card = triggerBtn ? triggerBtn.closest('.topic-card') : null;
+    if (card) {
+      activeCardExIds = Array.from(card.querySelectorAll('[data-ex-id]')).map(b => b.dataset.exId);
+    } else {
+      activeCardExIds = Object.keys(TERM_EXAMPLES);
+    }
+    activeExPos = Math.max(0, activeCardExIds.indexOf(exId));
+    renderActiveExample();
+    exModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeExampleModal() {
+    exModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ex-id]');
+    if (btn) { openExampleModal(btn.dataset.exId, btn); return; }
+  });
+  document.getElementById('exModalClose').addEventListener('click', closeExampleModal);
+  document.getElementById('exDoneCloseBtn').addEventListener('click', closeExampleModal);
+  exModal.addEventListener('click', (e) => { if (e.target === exModal) closeExampleModal(); });
+  exPrevBtn.addEventListener('click', () => {
+    if (!activeCardExIds.length) return;
+    activeExPos = (activeExPos - 1 + activeCardExIds.length) % activeCardExIds.length;
+    renderActiveExample();
+  });
+  exNextBtn.addEventListener('click', () => {
+    if (!activeCardExIds.length) return;
+    activeExPos = (activeExPos + 1) % activeCardExIds.length;
+    renderActiveExample();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (exModal.hidden) return;
+    if (e.key === 'Escape') closeExampleModal();
+    else if (e.key === 'ArrowRight') {
+      activeExPos = (activeExPos + 1) % activeCardExIds.length;
+      renderActiveExample();
+    } else if (e.key === 'ArrowLeft') {
+      activeExPos = (activeExPos - 1 + activeCardExIds.length) % activeCardExIds.length;
+      renderActiveExample();
+    }
+  });
+
+  renderFC();
+  syncProgress();
+})();
+</script>
+</body>
+</html>
